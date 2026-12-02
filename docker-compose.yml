@@ -3,7 +3,7 @@
 services:
   pgsql:
     image: postgres:18-alpine
-    restart: unless-stopped
+    restart: "no"
     ports:
       # Loopback only — not published to the network.
       - "127.0.0.1:${PGSQL_PORT:-5434}:5432"
@@ -25,7 +25,7 @@ services:
 
   meilisearch:
     image: getmeili/meilisearch:v1.16@sha256:c0c45cb82a96221d7c855d1cc36ca04ff4b3ce6330fbd8df5ba82e86e632a053
-    restart: unless-stopped
+    restart: "no"
     ports:
       # Loopback only — not published to the network.
       - "127.0.0.1:${MEILISEARCH_PORT:-7700}:7700"
