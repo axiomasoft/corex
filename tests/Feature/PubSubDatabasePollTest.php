@@ -41,7 +41,7 @@ beforeEach(function (): void {
     pubsubPg()->statement('CREATE SCHEMA public');
     DB::purge(PUBSUB_DB_POLL_TEST_CONNECTION);
 
-    $this->migrateSchemaSets(['axiomasoft/corex:tenant'], PUBSUB_DB_POLL_TEST_CONNECTION);
+    $this->migrateSchemaSets(['corex/core:tenant'], PUBSUB_DB_POLL_TEST_CONNECTION);
     $this->previousPubSubConnection = DB::getDefaultConnection();
     DB::setDefaultConnection(PUBSUB_DB_POLL_TEST_CONNECTION);
     $contexts = LocalWorkContexts::install($this->app);

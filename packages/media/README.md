@@ -1,4 +1,4 @@
-# axiomasoft/corex-media
+# corex/media
 
 Private media references, attachment policy and conversions for CoreX, backed by Vaulter's content-addressed storage. `MediaPolicy` denies every action until the host explicitly permits it. The package exposes no public storage URLs.
 
@@ -42,12 +42,12 @@ Public failures are `CoreX\Media\Exceptions\MediaAccessDenied`, `MediaFileInUse`
 
 ## Installation and configuration
 
-Install `axiomasoft/corex-media`; it requires `axiomasoft/vaulter-core` and `axiomasoft/vaulter-media` and registers their providers. Bind `MediaPolicy` and configure Vaulter's private disk (`vaulter-media.disk`). The CoreX active connection and `vaulter.database.connection` must resolve to the **same Laravel Connection instance**; operations fail before I/O on a mismatch. Resolve services anew after switching tenant connections. A `TenantStorage` adapter is not used by this package.
+Install `corex/media`; it requires `vaulter/core` and `vaulter/media` and registers their providers. Bind `MediaPolicy` and configure Vaulter's private disk (`vaulter-media.disk`). The CoreX active connection and `vaulter.database.connection` must resolve to the **same Laravel Connection instance**; operations fail before I/O on a mismatch. Resolve services anew after switching tenant connections. A `TenantStorage` adapter is not used by this package.
 
 Vaulter dedup scopes use the trusted account id. CoreX pins use `corex.media.file` with the media UUID and `corex.media.conversion` with the conversion id. Install both owners' schemas on the same tenant database. Never write Vaulter tables directly or interpret its opaque blob ids as paths.
 
 ## Schema installation
 
-Install Vaulter's registered `axiomasoft/vaulter-core:core` and `axiomasoft/vaulter-media:media` sets on the configured Vaulter connection using Vaulter's schema tooling. The Media capability declares `axiomasoft/corex-media` as a Packman module and owns the version 3 tenant set `axiomasoft/corex-media:tenant`. Enable it through `Packman\Modules\Contracts\Lifecycle\ModuleLifecycle` in the verified tenant context with the required operator grant. Packman owns the Media migration journal.
+Install Vaulter's registered `vaulter/core:core` and `vaulter/media:media` sets on the configured Vaulter connection using Vaulter's schema tooling. The Media capability declares `corex/media` as a Packman module and owns the version 3 tenant set `corex/media:tenant`. Enable it through `Packman\Modules\Contracts\Lifecycle\ModuleLifecycle` in the verified tenant context with the required operator grant. Packman owns the Media migration journal.
 
 This unreleased baseline uses `blob_id` in `med_files` and `med_conversions`, and records account ownership in `med_files`. It replaces the former private filesystem keys; there is no compatibility backend. Existing development databases must be recreated. Retention, legal holds, backup and storage-provider guarantees remain host responsibilities.

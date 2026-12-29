@@ -473,7 +473,7 @@ final readonly class SqlBulkOperationStore implements BulkOperationStore
 
     private function enlist(DataScope $scope, BulkOperationDefinition $definition): void
     {
-        $this->admission?->enlist($scope, $this->connection, new ModuleRef('axiomasoft/corex-operations'), ...BulkReferences::targets($definition));
+        $this->admission?->enlist($scope, $this->connection, new ModuleRef('corex/operations'), ...BulkReferences::targets($definition));
     }
 
     private function logicalScope(DataScope $scope): string

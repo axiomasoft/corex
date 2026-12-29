@@ -21,7 +21,7 @@
             "kind": "framework",
             "reason": "AzGuard invokes the registered panel provider to assemble the CoreX policy and permission.",
             "root": {
-                "path": "vendor/axiomasoft/azguard/packages/core/src/Panels/Internal/PanelRegistry.php",
+                "path": "vendor/azguard/core/packages/core/src/Panels/Internal/PanelRegistry.php",
                 "anchor": "$this->provider($providerClass)->panel($builder)"
             },
             "expires": null
@@ -33,7 +33,7 @@
             "kind": "framework",
             "reason": "AzGuard resolves the CoreX panel policy through the container before invoking its bound decision method.",
             "root": {
-                "path": "vendor/axiomasoft/azguard/packages/core/src/Policies/Internal/PolicyDecider.php",
+                "path": "vendor/azguard/core/packages/core/src/Policies/Internal/PolicyDecider.php",
                 "anchor": "$policy = $this->container->make($class)"
             },
             "expires": null
@@ -45,7 +45,7 @@
             "kind": "framework",
             "reason": "AzGuard invokes the decision callback selected from the policy registered by the CoreX matrix panel.",
             "root": {
-                "path": "vendor/axiomasoft/azguard/packages/core/src/Policies/Internal/PolicyDecider.php",
+                "path": "vendor/azguard/core/packages/core/src/Policies/Internal/PolicyDecider.php",
                 "anchor": "$this->invoker->invoke(callback: $callback, inputs: $inputs)"
             },
             "expires": null
@@ -198,7 +198,7 @@
             "kind": "framework",
             "reason": "The package provider tags this exact SchemaSetProvider; Packman TaggedSchemaSets invokes sets() to collect the owner schema declarations.",
             "root": {
-                "path": "vendor/axiomasoft/packman-schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
+                "path": "vendor/packman/schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
                 "anchor": "$provider->sets()"
             },
             "expires": null
@@ -388,7 +388,7 @@
             "kind": "framework",
             "reason": "The package provider tags this exact SchemaSetProvider; Packman TaggedSchemaSets invokes sets() to collect the owner schema declarations.",
             "root": {
-                "path": "vendor/axiomasoft/packman-schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
+                "path": "vendor/packman/schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
                 "anchor": "$provider->sets()"
             },
             "expires": null
@@ -478,7 +478,7 @@
             "kind": "framework",
             "reason": "Foundation binds this adapter to ActorResolverInterface; Packman lifecycle asks the current actor when producing audited module transitions.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Internal/Lifecycle/DatabaseModuleLifecycle.php",
+                "path": "vendor/packman/modules/packages/modules/src/Internal/Lifecycle/DatabaseModuleLifecycle.php",
                 "anchor": "$this->actorResolver?->current()"
             },
             "expires": null
@@ -490,7 +490,7 @@
             "kind": "framework",
             "reason": "Foundation binds this adapter to FeatureFlagsInterface; Packman module activation defines declared flag defaults through this method.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Internal/Lifecycle/DatabaseModuleLifecycle.php",
+                "path": "vendor/packman/modules/packages/modules/src/Internal/Lifecycle/DatabaseModuleLifecycle.php",
                 "anchor": "$flags->define($definition)"
             },
             "expires": null
@@ -502,7 +502,7 @@
             "kind": "framework",
             "reason": "The package provider tags this exact SchemaSetProvider; Packman TaggedSchemaSets invokes sets() to collect the owner schema declarations.",
             "root": {
-                "path": "vendor/axiomasoft/packman-schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
+                "path": "vendor/packman/schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
                 "anchor": "$provider->sets()"
             },
             "expires": null
@@ -553,7 +553,7 @@
             "kind": "framework",
             "reason": "The package provider tags this exact SchemaSetProvider; Packman TaggedSchemaSets invokes sets() to collect the owner schema declarations.",
             "root": {
-                "path": "vendor/axiomasoft/packman-schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
+                "path": "vendor/packman/schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
                 "anchor": "$provider->sets()"
             },
             "expires": null
@@ -565,7 +565,7 @@
             "kind": "framework",
             "reason": "Composer extra.packman.module registers this exact ModuleDefinition; Packman discovery invokes manifest() when compiling the installed module graph.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Internal/Discovery/ModuleDiscovery.php",
+                "path": "vendor/packman/modules/packages/modules/src/Internal/Discovery/ModuleDiscovery.php",
                 "anchor": "$module->manifest()"
             },
             "expires": null
@@ -629,7 +629,7 @@
             "kind": "framework",
             "reason": "The kernel tags this exact ManifestSectionCompiler; Packman invokes its compile method while ordering, normalizing and compiling registered manifest sections.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
+                "path": "vendor/packman/modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
                 "anchor": "$section->compile("
             },
             "expires": null
@@ -641,7 +641,7 @@
             "kind": "framework",
             "reason": "The kernel tags this exact ManifestSectionCompiler; Packman invokes its mode method while ordering, normalizing and compiling registered manifest sections.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
+                "path": "vendor/packman/modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
                 "anchor": "$section->mode()"
             },
             "expires": null
@@ -653,7 +653,7 @@
             "kind": "framework",
             "reason": "The kernel tags this exact ManifestSectionCompiler; Packman invokes its normalize method while ordering, normalizing and compiling registered manifest sections.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
+                "path": "vendor/packman/modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
                 "anchor": "->normalize(manifest: $manifest"
             },
             "expires": null
@@ -665,7 +665,7 @@
             "kind": "framework",
             "reason": "The kernel tags this exact ManifestSectionCompiler; Packman invokes its phase method while ordering, normalizing and compiling registered manifest sections.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
+                "path": "vendor/packman/modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
                 "anchor": "$a->phase()"
             },
             "expires": null
@@ -690,7 +690,7 @@
             "kind": "framework",
             "reason": "The package provider tags this exact SchemaSetProvider; Packman TaggedSchemaSets invokes sets() to collect the owner schema declarations.",
             "root": {
-                "path": "vendor/axiomasoft/packman-schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
+                "path": "vendor/packman/schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
                 "anchor": "$provider->sets()"
             },
             "expires": null
@@ -949,7 +949,7 @@
             "kind": "framework",
             "reason": "The package provider tags this exact SchemaSetProvider; Packman TaggedSchemaSets invokes sets() to collect the owner schema declarations.",
             "root": {
-                "path": "vendor/axiomasoft/packman-schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
+                "path": "vendor/packman/schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
                 "anchor": "$provider->sets()"
             },
             "expires": null
@@ -961,7 +961,7 @@
             "kind": "framework",
             "reason": "Composer extra.packman.module registers this exact ModuleDefinition; Packman discovery invokes manifest() when compiling the installed module graph.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Internal/Discovery/ModuleDiscovery.php",
+                "path": "vendor/packman/modules/packages/modules/src/Internal/Discovery/ModuleDiscovery.php",
                 "anchor": "$module->manifest()"
             },
             "expires": null
@@ -999,7 +999,7 @@
             "kind": "framework",
             "reason": "This concrete adapter implements PackageRegistrar, which requires the exact register method even when that half of the lifecycle is empty. Its other lifecycle hook is explicitly composed by the owning provider.",
             "root": {
-                "path": "vendor/axiomasoft/packman/packages/core/src/Foundation/Contracts/PackageRegistrar.php",
+                "path": "vendor/packman/core/packages/core/src/Foundation/Contracts/PackageRegistrar.php",
                 "anchor": "public function register(Application $app): void;"
             },
             "expires": null
@@ -1102,7 +1102,7 @@
             "kind": "framework",
             "reason": "The package provider tags this exact SchemaSetProvider; Packman TaggedSchemaSets invokes sets() to collect the owner schema declarations.",
             "root": {
-                "path": "vendor/axiomasoft/packman-schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
+                "path": "vendor/packman/schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
                 "anchor": "$provider->sets()"
             },
             "expires": null
@@ -1191,7 +1191,7 @@
             "kind": "framework",
             "reason": "This public testing fixture implements ModuleRegistry; Packman boot enumerates all declared modules through the registry port, including substituted host test fixtures.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Laravel/ModulesBootRegistrar.php",
+                "path": "vendor/packman/modules/packages/modules/src/Laravel/ModulesBootRegistrar.php",
                 "anchor": "$registry->all()"
             },
             "expires": null
@@ -1320,7 +1320,7 @@
             "kind": "framework",
             "reason": "The package provider tags this exact SchemaSetProvider; Packman TaggedSchemaSets invokes sets() to collect the owner schema declarations.",
             "root": {
-                "path": "vendor/axiomasoft/packman-schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
+                "path": "vendor/packman/schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
                 "anchor": "$provider->sets()"
             },
             "expires": null
@@ -1332,7 +1332,7 @@
             "kind": "framework",
             "reason": "Composer extra.packman.module registers this exact ModuleDefinition; Packman discovery invokes manifest() when compiling the installed module graph.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Internal/Discovery/ModuleDiscovery.php",
+                "path": "vendor/packman/modules/packages/modules/src/Internal/Discovery/ModuleDiscovery.php",
                 "anchor": "$module->manifest()"
             },
             "expires": null
@@ -1357,7 +1357,7 @@
             "kind": "framework",
             "reason": "The package provider tags this exact SchemaSetProvider; Packman TaggedSchemaSets invokes sets() to collect the owner schema declarations.",
             "root": {
-                "path": "vendor/axiomasoft/packman-schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
+                "path": "vendor/packman/schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
                 "anchor": "$provider->sets()"
             },
             "expires": null
@@ -1446,7 +1446,7 @@
             "kind": "framework",
             "reason": "The package provider tags this exact SchemaSetProvider; Packman TaggedSchemaSets invokes sets() to collect the owner schema declarations.",
             "root": {
-                "path": "vendor/axiomasoft/packman-schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
+                "path": "vendor/packman/schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
                 "anchor": "$provider->sets()"
             },
             "expires": null
@@ -1536,7 +1536,7 @@
             "kind": "framework",
             "reason": "The package provider tags this exact SchemaSetProvider; Packman TaggedSchemaSets invokes sets() to collect the owner schema declarations.",
             "root": {
-                "path": "vendor/axiomasoft/packman-schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
+                "path": "vendor/packman/schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
                 "anchor": "$provider->sets()"
             },
             "expires": null
@@ -2737,7 +2737,7 @@
             "kind": "framework",
             "reason": "The operation/tool package tags this exact ManifestSectionCompiler; Packman invokes its compile method while ordering, normalizing and compiling registered manifest sections.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
+                "path": "vendor/packman/modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
                 "anchor": "$section->compile("
             },
             "expires": null
@@ -2749,7 +2749,7 @@
             "kind": "framework",
             "reason": "The operation/tool package tags this exact ManifestSectionCompiler; Packman invokes its mode method while ordering, normalizing and compiling registered manifest sections.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
+                "path": "vendor/packman/modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
                 "anchor": "$section->mode()"
             },
             "expires": null
@@ -2761,7 +2761,7 @@
             "kind": "framework",
             "reason": "The operation/tool package tags this exact ManifestSectionCompiler; Packman invokes its normalize method while ordering, normalizing and compiling registered manifest sections.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
+                "path": "vendor/packman/modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
                 "anchor": "->normalize(manifest: $manifest"
             },
             "expires": null
@@ -2773,7 +2773,7 @@
             "kind": "framework",
             "reason": "The operation/tool package tags this exact ManifestSectionCompiler; Packman invokes its phase method while ordering, normalizing and compiling registered manifest sections.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
+                "path": "vendor/packman/modules/packages/modules/src/Internal/Compiler/RegistryCompiler.php",
                 "anchor": "$a->phase()"
             },
             "expires": null
@@ -2837,7 +2837,7 @@
             "kind": "framework",
             "reason": "The package provider tags this exact SchemaSetProvider; Packman TaggedSchemaSets invokes sets() to collect the owner schema declarations.",
             "root": {
-                "path": "vendor/axiomasoft/packman-schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
+                "path": "vendor/packman/schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
                 "anchor": "$provider->sets()"
             },
             "expires": null
@@ -2849,7 +2849,7 @@
             "kind": "framework",
             "reason": "This concrete adapter implements PackageRegistrar, which requires the exact register method even when that half of the lifecycle is empty. Its other lifecycle hook is explicitly composed by the owning provider.",
             "root": {
-                "path": "vendor/axiomasoft/packman/packages/core/src/Foundation/Contracts/PackageRegistrar.php",
+                "path": "vendor/packman/core/packages/core/src/Foundation/Contracts/PackageRegistrar.php",
                 "anchor": "public function register(Application $app): void;"
             },
             "expires": null
@@ -2874,7 +2874,7 @@
             "kind": "framework",
             "reason": "The package provider tags this exact SchemaSetProvider; Packman TaggedSchemaSets invokes sets() to collect the owner schema declarations.",
             "root": {
-                "path": "vendor/axiomasoft/packman-schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
+                "path": "vendor/packman/schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
                 "anchor": "$provider->sets()"
             },
             "expires": null
@@ -2886,7 +2886,7 @@
             "kind": "framework",
             "reason": "Composer extra.packman.module registers this exact ModuleDefinition; Packman discovery invokes manifest() when compiling the installed module graph.",
             "root": {
-                "path": "vendor/axiomasoft/packman-modules/packages/modules/src/Internal/Discovery/ModuleDiscovery.php",
+                "path": "vendor/packman/modules/packages/modules/src/Internal/Discovery/ModuleDiscovery.php",
                 "anchor": "$module->manifest()"
             },
             "expires": null
@@ -3069,7 +3069,7 @@
             "kind": "framework",
             "reason": "The package provider tags this exact SchemaSetProvider; Packman TaggedSchemaSets invokes sets() to collect the owner schema declarations.",
             "root": {
-                "path": "vendor/axiomasoft/packman-schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
+                "path": "vendor/packman/schema/packages/schema/src/Internal/Migration/TaggedSchemaSets.php",
                 "anchor": "$provider->sets()"
             },
             "expires": null

@@ -204,7 +204,7 @@ it('compiles the actual declarations of every schema-owning package', function (
         new CrmSchemaSets,
     ]);
     expect($sets->all())->toHaveCount(21)
-        ->and($sets->get('axiomasoft/corex-access:tenant-cloud')->requires)->toBe(['axiomasoft/corex-tenancy']);
+        ->and($sets->get('corex/access:tenant-cloud')->requires)->toBe(['corex/tenancy']);
 });
 
 it('checks all dedicated connections before running the first set', function (): void {

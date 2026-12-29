@@ -73,7 +73,7 @@ if ($fixture !== null) {
 
     require $root.'/vendor/autoload.php';
     $surface = (new SurfaceScanner)->scan($root);
-    $symbols = $surface->manifests['axiomasoft/corex-custom-fields']['symbols'] ?? [];
+    $symbols = $surface->manifests['corex/custom-fields']['symbols'] ?? [];
     foreach ([
         'Values\\Contracts\\FieldValues' => 'spi-call',
         'Schemas\\Contracts\\FieldCatalogue' => 'spi-call',

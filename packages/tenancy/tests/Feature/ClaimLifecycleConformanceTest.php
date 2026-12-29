@@ -158,7 +158,7 @@ beforeEach(function (): void {
     DB::statement('DROP SCHEMA IF EXISTS public CASCADE');
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
-    $this->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    $this->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
     $suffix = bin2hex(random_bytes(8));
     $this->claimDatabases = ['tpl_claim_'.$suffix.'_test', 'acc_claim_archive_'.$suffix.'_test', 'acc_claim_lab_'.$suffix.'_test', 'acc_claim_restore_'.$suffix.'_test'];
     foreach ($this->claimDatabases as $index => $name) {

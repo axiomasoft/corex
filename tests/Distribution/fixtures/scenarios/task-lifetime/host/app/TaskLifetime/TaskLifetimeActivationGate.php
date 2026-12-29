@@ -18,7 +18,7 @@ final class TaskLifetimeActivationGate implements ModuleActivationGate
     {
         $this->checks++;
 
-        return $edition === 'restricted' || ($module === 'axiomasoft/corex-tasks' && ! $this->workspaceEdition)
+        return $edition === 'restricted' || ($module === 'corex/tasks' && ! $this->workspaceEdition)
             ? ModuleActivationDecision::deny('Host declined edition', 'upgrade')
             : ModuleActivationDecision::allow();
     }

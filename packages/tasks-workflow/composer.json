@@ -1,19 +1,19 @@
 {
-    "name": "axiomasoft/corex-tasks-workflow",
+    "name": "corex/tasks-workflow",
     "description": "Optional durable Workflow capture when a CoreX task completes.",
     "type": "library",
     "license": "MIT",
     "require": {
-        "axiomasoft/corex": "^2.0@dev",
-        "axiomasoft/corex-tasks": "^2.0@dev",
-        "axiomasoft/corex-workflow": "^2.0@dev",
-        "axiomasoft/packman": "^0.1",
-        "axiomasoft/packman-modules": "^0.1.1",
+        "corex/core": "^2.0",
+        "corex/tasks": "^2.0",
+        "corex/workflow": "^2.0",
+        "packman/core": "^0.1",
+        "packman/modules": "^0.1.1",
         "illuminate/contracts": "^13.0",
         "illuminate/database": "^13.0",
         "illuminate/support": "^13.0",
         "laravel/framework": "^13.0",
-        "php": "^8.4"
+        "php": ">=8.5 <8.7"
     },
     "autoload": {
         "psr-4": {
@@ -56,7 +56,7 @@
             "url": "../core",
             "options": {
                 "versions": {
-                    "axiomasoft/corex": "2.0.x-dev"
+                    "corex/core": "2.0.x-dev"
                 },
                 "reference": "config"
             }
@@ -66,7 +66,7 @@
             "url": "../tasks",
             "options": {
                 "versions": {
-                    "axiomasoft/corex-tasks": "2.0.x-dev"
+                    "corex/tasks": "2.0.x-dev"
                 },
                 "reference": "config"
             }
@@ -76,7 +76,7 @@
             "url": "../workflow",
             "options": {
                 "versions": {
-                    "axiomasoft/corex-workflow": "2.0.x-dev"
+                    "corex/workflow": "2.0.x-dev"
                 },
                 "reference": "config"
             }
@@ -93,7 +93,7 @@
     "require-dev": {
         "orchestra/testbench": "^11.3",
         "orchestra/testbench-core": "^11.5",
-        "axiomasoft/packman-schema": "^0.1",
+        "packman/schema": "^0.1",
         "mockery/mockery": "^1.6",
         "phpunit/phpunit": "^13.3"
     }

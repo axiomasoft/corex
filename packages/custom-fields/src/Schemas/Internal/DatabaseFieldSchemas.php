@@ -43,7 +43,7 @@ final readonly class DatabaseFieldSchemas implements FieldSchemas
             return $db->transaction(function () use ($db, $scope, $change, $expected): SchemaPlan {
                 $this->current->assert(scope: $scope, connection: $db);
                 $this->access->manage(scope: $scope, entity: $change->entity);
-                ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'axiomasoft/corex-custom-fields', kind: 'schema-plan', witness: ['entity' => $change->entity->value, 'change' => $change]);
+                ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'corex/custom-fields', kind: 'schema-plan', witness: ['entity' => $change->entity->value, 'change' => $change]);
                 $head = $this->heads->row(db: $db, scope: $scope, entity: $change->entity, allowManifestChange: true);
 
                 if ($head->effective_revision !== $expected->value) {
@@ -89,7 +89,7 @@ final readonly class DatabaseFieldSchemas implements FieldSchemas
                 $head = $this->heads->row(db: $db, scope: $scope, entity: $entity, exclusive: true, allowManifestChange: true);
                 $row = (clone $query)->lockForUpdate()->first() ?? throw new SchemaConflict('unknown-plan');
                 $body = SchemaRows::decode($row->plan);
-                ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'axiomasoft/corex-custom-fields', kind: 'schema-apply', witness: ['entity' => $entity->value, 'plan' => $body]);
+                ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'corex/custom-fields', kind: 'schema-apply', witness: ['entity' => $entity->value, 'plan' => $body]);
 
                 if ($row->plan_digest !== $expected->value || $expected->value !== SchemaRows::digest(['fields.plan.v2', SchemaRows::logical($scope), SchemaRows::fence($scope), $body])
                     || ($key->deadline !== null && $key->deadline <= $this->clock->now())) {

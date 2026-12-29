@@ -24,7 +24,7 @@ beforeEach(function (): void {
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
 
-    $this->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    $this->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
 
     config(['session.driver' => 'database']);
 });
@@ -91,12 +91,12 @@ function makeAccountTSS(array $overrides = []): Account
 
 /** Golden-template chain (also exercised by WorkspaceResolverTest) — the tenant `sessions`
  *  migration coexists with `users`/`wsp_*`, whose cross-package FK migration needs
- *  axiomasoft/corex's `sys_departments` to already exist on the same (now-switched) connection. */
+ *  corex/core's `sys_departments` to already exist on the same (now-switched) connection. */
 function migrateTenantSessionsTSS(): void
 {
-    resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex:tenant'], 'tenant');
+    resolve(SchemaMigrator::class)->migrateSets(['corex/core:tenant'], 'tenant');
 
-    resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex-tenancy:tenant'], 'tenant');
+    resolve(SchemaMigrator::class)->migrateSets(['corex/tenancy:tenant'], 'tenant');
 }
 
 /** Runs the middleware with the given session and returns the HTTP status it ended with. */

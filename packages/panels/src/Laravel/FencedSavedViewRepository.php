@@ -74,7 +74,7 @@ final readonly class FencedSavedViewRepository implements SavedViewRepository
 
         return $db->transaction(function () use ($db, $scope, $inventory, $context, $operation, $id, $input, $write): mixed {
             $targets = $inventory->targets($scope, $context, $operation, $id, $input);
-            $this->app->make(ReferenceAdmission::class)->enlist($scope, $db, new ModuleRef('axiomasoft/packman-panels'), ...$targets);
+            $this->app->make(ReferenceAdmission::class)->enlist($scope, $db, new ModuleRef('packman/panels'), ...$targets);
 
             return $write();
         });

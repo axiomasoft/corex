@@ -1,12 +1,12 @@
-# axiomasoft/corex-panels
+# corex/panels
 
-Trusted CoreX context integration for `axiomasoft/packman-panels`. Packman owns panel
+Trusted CoreX context integration for `packman/panels`. Packman owns panel
 catalogues, descriptors, admission and saved views. This package registers that engine and
 projects authenticated CoreX user invocations into its context types.
 
 ## Installation
 
-Install `axiomasoft/corex-panels` and register `CoreX\Panels\PanelsServiceProvider`.
+Install `corex/panels` and register `CoreX\Panels\PanelsServiceProvider`.
 The provider registers Packman's provider once. The application supplies its panel providers
 and saved-view access policy through Packman's public contracts.
 
@@ -49,7 +49,7 @@ A descriptor or saved view is not a cached authorization grant.
 
 ## Schema installation
 
-`axiomasoft/packman-panels:tenant` owns `sys_saved_view_scopes` and `sys_saved_views`.
+`packman/panels:tenant` owns `sys_saved_view_scopes` and `sys_saved_views`.
 Run `php artisan packman:schema:migrate --scope=tenant --database=<tenant>` on the intended
 connection. CoreX registers no duplicate schema or migrations for these tables.
 

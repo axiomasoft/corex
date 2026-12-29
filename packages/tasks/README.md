@@ -36,13 +36,13 @@ composer lint:check
 
 ## Installation
 
-Install with `composer require axiomasoft/corex-tasks` from the approved CoreX channel and register the module through Packman Modules. Prepare the tenant database with UUID primary keys in `users.id` and `wsp_workspaces.id` before enabling Tasks. CoreX Tenancy provides these tables in `axiomasoft/corex-tenancy:tenant`. A standalone host can supply the same columns through its own migrations. Enabling Tasks then applies the module’s owned schema. Bind the three task access ports before invoking writes. Completion and planning also require the host’s current work principal and a verified tenant writer.
+Install with `composer require corex/tasks` from the approved CoreX channel and register the module through Packman Modules. Prepare the tenant database with UUID primary keys in `users.id` and `wsp_workspaces.id` before enabling Tasks. CoreX Tenancy provides these tables in `corex/tenancy:tenant`. A standalone host can supply the same columns through its own migrations. Enabling Tasks then applies the module’s owned schema. Bind the three task access ports before invoking writes. Completion and planning also require the host’s current work principal and a verified tenant writer.
 
 ## Completing and reading tasks
 
 Commands and events expose scalar `TaskView`, `StageView`, `ProjectView` and `SprintView` values. Consumers read through `TaskRead`, `ProjectRead` and `SprintRead`. Eloquent models belong to the package.
 
-Tasks declares the `tsk.task/completed` event through Packman. Register one `TaskCompletionCapture` with `TaskCompletionCapture::TAG` to contribute an action. The optional `axiomasoft/corex-tasks-workflow` package supplies the Workflow integration.
+Tasks declares the `tsk.task/completed` event through Packman. Register one `TaskCompletionCapture` with `TaskCompletionCapture::TAG` to contribute an action. The optional `corex/tasks-workflow` package supplies the Workflow integration.
 
 `CompleteTaskCommand` and a move to a stage that automatically sets Done check the current scope and lock the task. Before the first completion the contributor receives a `TaskCompletionCandidate` and the same active connection. A `created` or `existing` `TaskCompletionAdmission` verifies the digest, intent reference and definition version. Tasks commits the result with the status change. Conflicts or failures roll both writes back.
 
@@ -61,4 +61,4 @@ validated replay and safe mapping.
 
 Register the package provider, then run `php artisan packman:schema:migrate --scope=tenant --database=<tenant>`. Module sets are installed by `ModuleLifecycle::enable()`; template preparation includes them with `--modules`. Inspect the journal with `packman:schema:status`.
 
-Fresh installations use `axiomasoft/corex-tasks:tenant` v2.
+Fresh installations use `corex/tasks:tenant` v2.

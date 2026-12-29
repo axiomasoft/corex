@@ -23,7 +23,7 @@ beforeEach(function (): void {
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
 
-    $this->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    $this->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
 
     // Host identification with its explicit cache; options are lazy, so rebuild the snapshot.
     config([

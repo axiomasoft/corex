@@ -198,7 +198,7 @@ it('rechecks policy before publishing uploaded bytes and when an authorized hand
 it('publishes media as a standalone CoreX module', function (): void {
     $manifest = (new MediaModule)->manifest();
 
-    expect($manifest->composerName)->toBe('axiomasoft/corex-media')
+    expect($manifest->composerName)->toBe('corex/media')
         ->and($manifest->tablePrefix)->toBe('med');
 });
 

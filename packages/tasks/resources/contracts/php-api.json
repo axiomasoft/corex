@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-tasks",
+    "package": "corex/tasks",
     "symbols": {
         "CoreX\\Tasks\\Access\\Contracts\\TaskAccess": {
             "kind": "interface",

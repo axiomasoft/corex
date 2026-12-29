@@ -11,7 +11,7 @@ it('keeps an unqualified template row untrusted until its physical owner attests
     DB::statement('DROP SCHEMA IF EXISTS public CASCADE');
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
-    $this->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    $this->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
 
     $id = (string) Str::uuid();
     DB::table('root_templates')->insert([

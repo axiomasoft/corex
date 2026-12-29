@@ -80,7 +80,7 @@ final class WebhookManagementTest extends TestCase
         $this->selectSchema();
         $this->connection = DB::connection('api_tenant');
 
-        $this->migrateSchemaSets(['axiomasoft/corex-webhooks:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
+        $this->migrateSchemaSets(['corex/webhooks:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
         $this->clock = new FrozenClock(new DateTimeImmutable('2026-09-26T15:00:00.000000+00:00'));
         $this->contexts = new ContextFixture;
         $this->contexts->initialize(new AccountRef('account-a', 'account-a', 'active', [], []));
@@ -287,7 +287,7 @@ final class WebhookManagementTest extends TestCase
         ?string $effect,
     ): Operation {
         return new Operation(
-            module: 'axiomasoft/corex-operations',
+            module: 'corex/operations',
             id: 'webhook-contract-fixture',
             version: 'v2',
             method: $method,

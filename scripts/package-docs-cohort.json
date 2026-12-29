@@ -1,91 +1,91 @@
 {
   "packages": [
     {
-      "name": "axiomasoft/corex-access",
+      "name": "corex/access",
       "path": "packages/access"
     },
     {
-      "name": "axiomasoft/corex-custom-fields",
+      "name": "corex/custom-fields",
       "path": "packages/custom-fields"
     },
     {
-      "name": "axiomasoft/corex",
+      "name": "corex/core",
       "path": "packages/core"
     },
     {
-      "name": "axiomasoft/corex-intl",
+      "name": "corex/intl",
       "path": "packages/intl"
     },
     {
-      "name": "axiomasoft/corex-media",
+      "name": "corex/media",
       "path": "packages/media"
     },
     {
-      "name": "axiomasoft/corex-notifications",
+      "name": "corex/notifications",
       "path": "packages/notifications"
     },
     {
-      "name": "axiomasoft/corex-operations",
+      "name": "corex/operations",
       "path": "packages/operations"
     },
     {
-      "name": "axiomasoft/corex-panels",
+      "name": "corex/panels",
       "path": "packages/panels"
     },
     {
-      "name": "axiomasoft/corex-recurrence",
+      "name": "corex/recurrence",
       "path": "packages/recurrence"
     },
     {
-      "name": "axiomasoft/corex-search",
+      "name": "corex/search",
       "path": "packages/search"
     },
     {
-      "name": "axiomasoft/corex-search-custom-fields",
+      "name": "corex/search-custom-fields",
       "path": "packages/search-custom-fields"
     },
     {
-      "name": "axiomasoft/corex-search-intl",
+      "name": "corex/search-intl",
       "path": "packages/search-intl"
     },
     {
-      "name": "axiomasoft/corex-search-meilisearch",
+      "name": "corex/search-meilisearch",
       "path": "packages/search-meilisearch"
     },
     {
-      "name": "axiomasoft/corex-tasks",
+      "name": "corex/tasks",
       "path": "packages/tasks"
     },
     {
-      "name": "axiomasoft/corex-tasks-workflow",
+      "name": "corex/tasks-workflow",
       "path": "packages/tasks-workflow"
     },
     {
-      "name": "axiomasoft/corex-recurring-tasks",
+      "name": "corex/recurring-tasks",
       "path": "packages/recurring-tasks"
     },
     {
-      "name": "axiomasoft/corex-tenancy",
+      "name": "corex/tenancy",
       "path": "packages/tenancy"
     },
     {
-      "name": "axiomasoft/corex-import-export",
+      "name": "corex/import-export",
       "path": "packages/import-export"
     },
     {
-      "name": "axiomasoft/corex-scheduler",
+      "name": "corex/scheduler",
       "path": "packages/scheduler"
     },
     {
-      "name": "axiomasoft/corex-workflow",
+      "name": "corex/workflow",
       "path": "packages/workflow"
     },
     {
-      "name": "axiomasoft/corex-tools",
+      "name": "corex/tools",
       "path": "packages/tools"
     },
     {
-      "name": "axiomasoft/corex-webhooks",
+      "name": "corex/webhooks",
       "path": "packages/webhooks"
     }
   ]

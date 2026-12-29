@@ -1,9 +1,9 @@
 {
     "schema": "packman-error-codes/1",
-    "package": "axiomasoft/corex-intl",
+    "package": "corex/intl",
     "codes": [
         {
-            "package": "axiomasoft/corex-intl",
+            "package": "corex/intl",
             "enum": "CoreX\\Intl\\Errors\\Enums\\IntlErrorCode",
             "case": "AccessDeniedException",
             "code": "intl.access_denied_exception",
@@ -14,7 +14,7 @@
             "category": "authorization"
         },
         {
-            "package": "axiomasoft/corex-intl",
+            "package": "corex/intl",
             "enum": "CoreX\\Intl\\Errors\\Enums\\IntlErrorCode",
             "case": "InvalidLocaleException",
             "code": "intl.invalid_locale_exception",
@@ -25,7 +25,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-intl",
+            "package": "corex/intl",
             "enum": "CoreX\\Intl\\Errors\\Enums\\IntlErrorCode",
             "case": "InvalidRateException",
             "code": "intl.invalid_rate_exception",
@@ -36,7 +36,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-intl",
+            "package": "corex/intl",
             "enum": "CoreX\\Intl\\Errors\\Enums\\IntlErrorCode",
             "case": "OperationConflictException",
             "code": "intl.operation_conflict_exception",
@@ -47,7 +47,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-intl",
+            "package": "corex/intl",
             "enum": "CoreX\\Intl\\Errors\\Enums\\IntlErrorCode",
             "case": "SchemaMismatchException",
             "code": "intl.schema_mismatch_exception",
@@ -58,7 +58,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-intl",
+            "package": "corex/intl",
             "enum": "CoreX\\Intl\\Errors\\Enums\\IntlErrorCode",
             "case": "SnapshotExpiredException",
             "code": "intl.snapshot_expired_exception",
@@ -69,7 +69,7 @@
             "category": "not_found"
         },
         {
-            "package": "axiomasoft/corex-intl",
+            "package": "corex/intl",
             "enum": "CoreX\\Intl\\Errors\\Enums\\IntlErrorCode",
             "case": "UnsupportedFormattingException",
             "code": "intl.unsupported_formatting_exception",

@@ -86,7 +86,7 @@ final class CostInvocationTest extends TestCase
         $this->tenants->initialize(new AccountRef('account-a', 'account-a', 'active', [], []));
         $this->principal = new IdentityFixture;
         Schema::dropIfExists('sys_api_idempotency');
-        $this->migrateSchemaSets(['axiomasoft/corex-operations:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
+        $this->migrateSchemaSets(['corex/operations:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
     }
 
     protected function tearDown(): void
@@ -275,8 +275,8 @@ final class CostInvocationTest extends TestCase
         }
 
         try {
-            $this->migrateSchemaSets(['axiomasoft/corex-operations:tenant'], 'cost_receipt_tenant');
-            $this->migrateSchemaSets(['axiomasoft/corex-operations:budget'], null);
+            $this->migrateSchemaSets(['corex/operations:tenant'], 'cost_receipt_tenant');
+            $this->migrateSchemaSets(['corex/operations:budget'], null);
             $tenant->getSchemaBuilder()->create('cost_receipt_effects', static fn (Blueprint $table) => $table->string('name'));
             $observer->unprepared(<<<'SQL'
                 CREATE FUNCTION fail_settlement_once() RETURNS trigger LANGUAGE plpgsql AS $$

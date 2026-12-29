@@ -143,8 +143,8 @@ final class Deployment implements DeploymentOwners
                             }
                         } while ($cursor !== null);
                     }
-                    foreach (['axiomasoft/corex', 'axiomasoft/corex-tenancy', 'axiomasoft/corex-custom-fields',
-                        'axiomasoft/corex-search', 'axiomasoft/packman-panels', ExternalResources::OWNER] as $required) {
+                    foreach (['corex/core', 'corex/tenancy', 'corex/custom-fields',
+                        'corex/search', 'packman/panels', ExternalResources::OWNER] as $required) {
                         if (! isset($seen[$required])) {
                             throw new RuntimeException('Missing owner '.$required);
                         }

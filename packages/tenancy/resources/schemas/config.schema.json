@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "axiomasoft/corex-tenancy configuration",
+    "title": "corex/tenancy configuration",
     "type": "object",
     "properties": {
         "corex-tenancy": {

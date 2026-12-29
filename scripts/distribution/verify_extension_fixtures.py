@@ -23,8 +23,8 @@ from consumer_repository import assert_dist_install, repositories
 
 ROOT = Path(__file__).resolve().parents[2]
 FIELD_SEARCH_HOST = {
-    "axiomasoft/corex-panels": "^2.0",
-    "axiomasoft/corex-search-custom-fields": "^2.0",
+    "corex/panels": "^2.0",
+    "corex/search-custom-fields": "^2.0",
 }
 FIXTURES = (
     {

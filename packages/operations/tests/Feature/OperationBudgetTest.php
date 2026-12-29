@@ -43,7 +43,7 @@ final class OperationBudgetTest extends TestCase
         $this->selectSchema('api_budget', 'api_tenant_stub');
         $this->connection = DB::connection('api_budget');
 
-        $this->migrateSchemaSets(['axiomasoft/corex-operations:budget'], null);
+        $this->migrateSchemaSets(['corex/operations:budget'], null);
         $this->clock = new FrozenClock(new DateTimeImmutable('2026-09-25T10:00:00.000000+00:00'));
     }
 
@@ -234,7 +234,7 @@ final class OperationBudgetTest extends TestCase
         try {
             $this->selectSchema('api_pg_budget', 'api_tenant_stub');
 
-            $this->migrateSchemaSets(['axiomasoft/corex-operations:budget'], null);
+            $this->migrateSchemaSets(['corex/operations:budget'], null);
             $children = $this->forkReservations();
 
             foreach ($children as $child) {

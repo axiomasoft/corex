@@ -9,8 +9,8 @@ use CoreX\Context\Internal\NullTenancyManager;
 /**
  * boxed TenancyManager binding: no
  * root-DB/stancl requirement, SingleAccountResolver's constant context flows
- * through unchanged, no Stancl class is ever instantiated (axiomasoft/corex-tenancy is
- * not a dependency of axiomasoft/corex or this test suite — a `use Stancl\*` here
+ * through unchanged, no Stancl class is ever instantiated (corex/tenancy is
+ * not a dependency of corex/core or this test suite — a `use Stancl\*` here
  * would be a hard composer error, not just a runtime skip; see also
  * `grep -r 'use Stancl' packages/core` in the item's Validation).
  */

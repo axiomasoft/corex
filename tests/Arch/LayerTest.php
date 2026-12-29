@@ -80,10 +80,10 @@ test('foundation packages declare no upward composer dependencies', function () 
     expect($offenders)->toBe([]);
 });
 
-// (2a) axiomasoft/corex is the L0 agnostic platform: its composer require-graph must
+// (2a) corex/core is the L0 agnostic platform: its composer require-graph must
 // contain no sibling monorepo package (the item's own criterion — "core без
 // require corex/*"). This is a package fact, not a namespace fact.
-test('axiomasoft/corex declares no monorepo package dependencies', function (): void {
+test('corex/core declares no monorepo package dependencies', function (): void {
     $composer = json_decode(
         (string) file_get_contents(SourceScanner::packagePath('core', 'composer.json')),
         associative: true,
@@ -92,7 +92,7 @@ test('axiomasoft/corex declares no monorepo package dependencies', function (): 
 
     $monorepoRequires = array_values(array_filter(
         array_keys($composer['require'] ?? []),
-        static fn (string $pkg): bool => str_starts_with($pkg, 'axiomasoft/corex-') || str_starts_with($pkg, 'flex/'),
+        static fn (string $pkg): bool => str_starts_with($pkg, 'corex/') || str_starts_with($pkg, 'flex/'),
     ));
 
     expect($monorepoRequires)->toBe([]);
@@ -101,7 +101,7 @@ test('axiomasoft/corex declares no monorepo package dependencies', function (): 
 // (2b) Source-level counterpart of 2a: core imports no namespace of any sibling
 // package (tenant contracts live in core's own Context module) and no Flex\*.
 // The sibling list is derived from the same composer.json scan as above.
-test('axiomasoft/corex source imports no sibling package namespace', function () use ($foundationNamespaces): void {
+test('corex/core source imports no sibling package namespace', function () use ($foundationNamespaces): void {
     $siblings = array_merge(...array_values(array_diff_key($foundationNamespaces, ['core' => true])));
     $alternatives = implode('|', array_map(static fn (string $prefix): string => preg_quote($prefix, '/'), [...$siblings, 'Flex\\']));
 
@@ -152,7 +152,7 @@ test('foundation packages carry no flex product literals', function () use ($fou
 
     // Whole-file allowance, by filename, for history that must not be rewritten.
     $allowedFile = [
-        // CHANGELOG entries record the `flex/modules` → `axiomasoft/corex` and
+        // CHANGELOG entries record the `flex/modules` → `corex/core` and
         // `flex:modules:*` → `modules:*` renames themselves.
         // Scrubbing the old names would make the changelog false.
         'CHANGELOG.md',

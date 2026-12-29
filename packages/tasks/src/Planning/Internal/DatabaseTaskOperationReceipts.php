@@ -69,7 +69,7 @@ final readonly class DatabaseTaskOperationReceipts implements TaskOperationRecei
         }
 
         $this->workScope->assert(scope: $identity->scope, connection: $connection);
-        ReferenceWrites::enlist(connection: $connection, scope: $identity->scope, producer: 'axiomasoft/corex-tasks', kind: 'task-receipt', witness: ['kind' => $identity->kind]);
+        ReferenceWrites::enlist(connection: $connection, scope: $identity->scope, producer: 'corex/tasks', kind: 'task-receipt', witness: ['kind' => $identity->kind]);
         $fence = $receipt->originalFence;
 
         try {

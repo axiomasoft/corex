@@ -33,8 +33,8 @@ it('discovers CRM composer metadata and manages its schema through the standard 
     $this->app->forgetInstance(ApiSchemaConnections::class);
     AccountFixture::migrate();
     expect(Schema::hasTable('crm_companies'))->toBeFalse();
-    $this->migrateSchemaSets(['axiomasoft/corex:tenant', 'axiomasoft/packman-modules:tenant', 'axiomasoft/corex-operations:tenant', 'axiomasoft/corex-intl:tenant'], DB::getDefaultConnection());
-    $this->migrateSchemaSets(['axiomasoft/corex-operations:budget']);
+    $this->migrateSchemaSets(['corex/core:tenant', 'packman/modules:tenant', 'corex/operations:tenant', 'corex/intl:tenant'], DB::getDefaultConnection());
+    $this->migrateSchemaSets(['corex/operations:budget']);
 
     $consumer = database_path('consumer');
     mkdir($consumer.'/vendor/composer', 0700, true);

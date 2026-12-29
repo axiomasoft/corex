@@ -143,7 +143,7 @@ final readonly class MediaOperationStore
     public function completePurge(PurgeClaim $claim): void
     {
         $this->blobs->transaction(connection: $this->connection, callback: function () use ($claim): void {
-            $this->admission->enlist($claim->scope, $this->connection, new ModuleRef('axiomasoft/corex-media'));
+            $this->admission->enlist($claim->scope, $this->connection, new ModuleRef('corex/media'));
             $file = $this->connection->table('med_files')->where($this->conversionIdentity($claim->scope))->where('id', $claim->fileId)->where('account_id', $this->blobs->accountId())->lockForUpdate()->first();
             $operation = $this->connection->table('med_operations')->where('id', $claim->operationId)->lockForUpdate()->first();
 
@@ -223,7 +223,7 @@ final readonly class MediaOperationStore
     public function enlist(ModuleRef ...$targets): DataScope
     {
         $scope = $this->currentConversionScope();
-        $this->admission->enlist($scope, $this->connection, new ModuleRef('axiomasoft/corex-media'), ...$targets);
+        $this->admission->enlist($scope, $this->connection, new ModuleRef('corex/media'), ...$targets);
 
         return $scope;
     }
@@ -388,7 +388,7 @@ final readonly class MediaOperationStore
                 return false;
             }
 
-            $this->admission->enlist($claim->scope, $this->connection, new ModuleRef('axiomasoft/corex-media'), ...ReferenceWrites::targets(scope: $claim->scope, producer: 'axiomasoft/corex-media', kind: 'conversion-profile', witness: ['profile' => $claim->profileKey, 'digest' => $claim->profileDigest]));
+            $this->admission->enlist($claim->scope, $this->connection, new ModuleRef('corex/media'), ...ReferenceWrites::targets(scope: $claim->scope, producer: 'corex/media', kind: 'conversion-profile', witness: ['profile' => $claim->profileKey, 'digest' => $claim->profileDigest]));
             $blob = $this->blobs->commit(bytes: $bytes, accountId: $claim->accountId);
             $this->blobs->pin(blobId: $blob->id, ownerType: 'corex.media.conversion', referenceKey: (string) $claim->conversionId);
             $this->connection->table('med_conversions')->where('id', $claim->conversionId)->update([

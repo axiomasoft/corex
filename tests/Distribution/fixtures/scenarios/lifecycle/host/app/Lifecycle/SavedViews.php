@@ -22,7 +22,7 @@ use RuntimeException;
 
 final class SavedViews implements SavedViewInventory
 {
-    private const string OWNER = 'axiomasoft/packman-panels';
+    private const string OWNER = 'packman/panels';
 
     public function connection(DataScope $scope): ConnectionInterface
     {

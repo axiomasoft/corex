@@ -49,7 +49,7 @@ final readonly class SettingsPreferenceRepository implements PreferenceRepositor
         $recipient = $this->recipient($scope);
 
         return $this->connection->transaction(function () use ($scope, $recipient, $input): NotificationPreference {
-            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'axiomasoft/corex-notifications', kind: 'preference', witness: ['recipient' => $recipient, 'preference' => $input]);
+            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'corex/notifications', kind: 'preference', witness: ['recipient' => $recipient, 'preference' => $input]);
             $this->current->assert(scope: $scope, connection: $this->connection);
             $this->connection->table('ntf_recipient_state')->insertOrIgnore($recipient + ['preference_revision' => '1']);
             $state = $this->connection->table('ntf_recipient_state')->where($recipient)->lockForUpdate()->firstOrFail();

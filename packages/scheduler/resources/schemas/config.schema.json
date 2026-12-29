@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "axiomasoft/corex-scheduler configuration",
+    "title": "corex/scheduler configuration",
     "type": "object",
     "properties": {
         "corex-scheduler": {

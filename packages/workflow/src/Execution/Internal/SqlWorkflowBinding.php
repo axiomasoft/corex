@@ -70,7 +70,7 @@ final readonly class SqlWorkflowBinding implements WorkflowBinding
             'principal_id' => $request->scope->principalId,
         ], stamp: $stamp);
 
-        ReferenceWrites::enlist(connection: $connection, scope: $request->scope, producer: 'axiomasoft/corex-workflow', kind: 'workflow-capture', witness: ['package' => $request->module, 'entity' => $request->entityHandle, 'version' => $request->versionRef, 'provider' => $provider->namespace]);
+        ReferenceWrites::enlist(connection: $connection, scope: $request->scope, producer: 'corex/workflow', kind: 'workflow-capture', witness: ['package' => $request->module, 'entity' => $request->entityHandle, 'version' => $request->versionRef, 'provider' => $provider->namespace]);
 
         return $this->intents->capture(connection: $connection, request: $request, provider: $provider, payload: $stored);
     }

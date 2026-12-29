@@ -21,7 +21,7 @@ final class WorkflowModule extends ModuleDefinition implements WithSchema
     #[Override]
     public function manifest(): ModuleManifest
     {
-        return ModuleManifest::make('axiomasoft/corex-workflow')
+        return ModuleManifest::make('corex/workflow')
             ->title('Workflow')
             ->description('Optional durable workflow engine binding.')
             ->tablePrefix($this->tablePrefix());

@@ -20,7 +20,7 @@ final class RecurringTasksModule extends ModuleDefinition implements WithSchema
     #[Override]
     public function manifest(): ModuleManifest
     {
-        return ModuleManifest::make('axiomasoft/corex-recurring-tasks')
+        return ModuleManifest::make('corex/recurring-tasks')
             ->title('Recurring Tasks')
             ->description('Recurrence-to-task materialization with durable wakeups.')
             ->tablePrefix($this->tablePrefix());

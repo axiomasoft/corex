@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-webhooks",
+    "package": "corex/webhooks",
     "symbols": {
         "CoreX\\Webhooks\\Contracts\\WebhookDeliveryStore": {
             "kind": "interface",

@@ -126,7 +126,7 @@ final class ContractSnapshotTest extends TestCase
         return resolve(ModuleCompilation::class)->compile([
             ModuleManifest::make('example/notes')->title('Notes')->tablePrefix('nts')->extends($declarations),
         ], installedPackages: [], installedVersions: [
-            'axiomasoft/corex' => new InstalledPackageVersion('axiomasoft/corex', '1.0.0', 'p13-fixture'),
+            'corex/core' => new InstalledPackageVersion('corex/core', '1.0.0', 'p13-fixture'),
             'example/notes' => new InstalledPackageVersion('example/notes', '1.0.0', 'p13-fixture'),
         ]);
     }

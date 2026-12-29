@@ -32,9 +32,9 @@ it('forgets only explicit message ids for the selected consumer', function (): v
     });
     $retention = new InboxRetention(connection: DB::connection(), current: resolve(CurrentWorkScope::class), table: 'sys_inbox_messages');
 
-    expect($retention->forget(scope: messagingWorkScope(), consumer: new ConsumerId('webhooks', 1), source: 'axiomasoft/corex', messageIds: []))->toBe(0)
-        ->and($retention->forget(scope: messagingWorkScope(), consumer: new ConsumerId('webhooks', 1), source: 'axiomasoft/corex', messageIds: ['old']))->toBe(1)
-        ->and($retention->forget(scope: messagingWorkScope(), consumer: new ConsumerId('webhooks', 1), source: 'axiomasoft/corex', messageIds: ['old']))->toBe(0)
+    expect($retention->forget(scope: messagingWorkScope(), consumer: new ConsumerId('webhooks', 1), source: 'corex/core', messageIds: []))->toBe(0)
+        ->and($retention->forget(scope: messagingWorkScope(), consumer: new ConsumerId('webhooks', 1), source: 'corex/core', messageIds: ['old']))->toBe(1)
+        ->and($retention->forget(scope: messagingWorkScope(), consumer: new ConsumerId('webhooks', 1), source: 'corex/core', messageIds: ['old']))->toBe(0)
         ->and(DB::table('sys_inbox_messages')->where('consumer', 'billing')->count())->toBe(2)
         ->and(DB::table('sys_inbox_messages')->where('consumer', 'webhooks')->value('message_id'))->toBe('retained');
 });

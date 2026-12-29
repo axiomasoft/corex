@@ -16,21 +16,21 @@
     "http": true,
     "meilisearch": "1.16.0",
     "packages": [
-      "axiomasoft/corex",
-      "axiomasoft/corex-search",
-      "axiomasoft/corex-search-meilisearch"
+      "corex/core",
+      "corex/search",
+      "corex/search-meilisearch"
     ],
     "forbid": [
       {
-        "package": "axiomasoft/corex-custom-fields",
+        "package": "corex/custom-fields",
         "name": "Custom Fields"
       },
       {
-        "package": "axiomasoft/corex-search-intl",
+        "package": "corex/search-intl",
         "name": "Search Intl"
       },
       {
-        "package": "axiomasoft/corex-access",
+        "package": "corex/access",
         "name": "Access"
       }
     ]

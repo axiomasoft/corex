@@ -52,7 +52,7 @@ abstract class TestCase extends Orchestra
 
     protected function defineDatabaseMigrations(): void
     {
-        $this->migrateSchemaSets(['axiomasoft/corex-media:tenant'], DB::getDefaultConnection());
+        $this->migrateSchemaSets(['corex/media:tenant'], DB::getDefaultConnection());
         $this->artisan('migrate', ['--database' => DB::getDefaultConnection(), '--force' => true])->assertExitCode(0);
     }
 
@@ -74,7 +74,7 @@ abstract class TestCase extends Orchestra
         $authorizer->shouldReceive('authorize')->andReturnUsing(static fn ($scope, $record) => new DataScopeAccessDecision($record->entity === 'crm.contact', 'test.record'));
         $this->app->scoped(DataScopeAuthorizer::class, static fn () => $authorizer);
         $owners = Mockery::mock(ReferenceOwners::class);
-        $owners->shouldReceive('resolve')->andReturn([new ModuleRef('axiomasoft/corex')]);
+        $owners->shouldReceive('resolve')->andReturn([new ModuleRef('corex/core')]);
         $this->app->instance(ReferenceOwners::class, $owners);
         WorkScopeFixture::install($this->app)->scope();
         $this->app->forgetScopedInstances();

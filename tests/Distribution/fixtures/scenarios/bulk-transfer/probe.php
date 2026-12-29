@@ -82,7 +82,7 @@ switch ($mode) {
 
     case 'control':
         $hasOwner = getenv('COREX_SCENARIO_VARIANT') === 'without-adapter';
-        $test->same($hasOwner, InstalledVersions::isInstalled('axiomasoft/corex-import-export'), 'Composer owner presence differs from this independent control.');
+        $test->same($hasOwner, InstalledVersions::isInstalled('corex/import-export'), 'Composer owner presence differs from this independent control.');
         $test->same($hasOwner, interface_exists(TransferResultReader::class), 'The installed autoloader leaked an unavailable optional package.');
         $test->check(! app()->bound(BulkExecutor::class) && ! app()->bound(BulkOwner::class), 'Control unexpectedly supplies a host transfer adapter.');
         $rejected = [];
@@ -149,7 +149,7 @@ switch ($mode) {
         $budget = Runtime::budget();
         $test->same(['held'], array_column($budget, 'state'), 'Independent budget must remain held until tenant commit.');
         $tickets = targets('local-write', 'outstanding');
-        $test->check(hasTargets($tickets, ['equipment/registry', 'axiomasoft/corex-operations', 'axiomasoft/corex-import-export']), 'Module memberships must remain enlisted while the outer transaction is open.');
+        $test->check(hasTargets($tickets, ['equipment/registry', 'corex/operations', 'corex/import-export']), 'Module memberships must remain enlisted while the outer transaction is open.');
         $after += ['budget' => $budget, 'tickets' => $tickets, 'owner' => $owner, 'peer' => $peer];
 
         break;
@@ -240,7 +240,7 @@ switch ($mode) {
         $dispatch = array_last(Journal::events('bulk-dispatched'));
         $test->same($dispatch['token'], $step->step_key, 'A durable owner step with the exact token must predate the provider effect.');
         $tickets = targets('provider-send', 'outstanding');
-        $test->check(hasTargets($tickets, ['equipment/registry', 'axiomasoft/corex-import-export']), 'Independent send lacks durable lifecycle target membership.');
+        $test->check(hasTargets($tickets, ['equipment/registry', 'corex/import-export']), 'Independent send lacks durable lifecycle target membership.');
         $after += ['sink' => $effect, 'owner_checkpoint' => '0', 'token' => $step->step_key, 'tickets' => $tickets];
 
         break;
@@ -359,7 +359,7 @@ switch ($mode) {
         $test->check($job->state !== 'completed', 'Export was completed before the first part was acknowledged.');
         $test->same([], Runtime::snapshot(Runtime::bulk('export'))['checkpoint'], 'Bulk advanced before the first part was acknowledged.');
         $test->same(0, $db->table('corex_export_parts')->count(), 'A partially uploaded capture exposed an acknowledged part.');
-        $test->check(hasTargets(targets('provider-send', 'outstanding'), ['axiomasoft/corex-import-export', 'equipment/registry']), 'Private upload must retain durable owner admission.');
+        $test->check(hasTargets(targets('provider-send', 'outstanding'), ['corex/import-export', 'equipment/registry']), 'Private upload must retain durable owner admission.');
         $result = Runtime::scoped(static fn () => Runtime::http('GET', Runtime::BASE.'/'.Runtime::id('export').'/result'));
         $test->same(409, $result['status'], 'A partial upload must not be externally ready.');
         $after += ['part' => $part, 'job_state' => $job->state, 'result' => $result];

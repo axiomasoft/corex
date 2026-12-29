@@ -213,7 +213,7 @@ final class ScenarioServiceProvider extends ServiceProvider
                     moduleActive: static fn (string $module, mixed $context): bool => $app->make(ModuleRegistry::class)->isActive($module, $context),
                 );
                 $registry->register(new EntityDefinition(
-                    handle: NotificationRelated::HANDLE, model: NotificationRelated::class, table: 'scenario_records', module: 'axiomasoft/corex-notifications',
+                    handle: NotificationRelated::HANDLE, model: NotificationRelated::class, table: 'scenario_records', module: 'corex/notifications',
                     labelSingular: 'Related record', labelPlural: 'Related records', capabilities: [], fields: [], titleAttribute: null,
                 ));
 

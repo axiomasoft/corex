@@ -2,7 +2,7 @@
 
 ## CoreX 2.0
 
-- Breaking. Completion settings move to `axiomasoft/corex-tasks-workflow`. `RecurringTasksModule` declares the existing series schema, and materialization consumes typed Tasks operation receipts.
+- Breaking. Completion settings move to `corex/tasks-workflow`. `RecurringTasksModule` declares the existing series schema, and materialization consumes typed Tasks operation receipts.
 
 ## CoreX 2.0 — Durable effects
 
@@ -16,7 +16,7 @@
 
 ## Unreleased — package boundaries
 
-- Breaking before release: Rename the package to `axiomasoft/corex-recurring-tasks`, namespace to `CoreX\RecurringTasks`, provider to `RecurringTasksServiceProvider`, config and error codes to `recurring-tasks`. The package materializes recurrence occurrences into tasks; workflow capture remains a separate integration.
+- Breaking before release: Rename the package to `corex/recurring-tasks`, namespace to `CoreX\RecurringTasks`, provider to `RecurringTasksServiceProvider`, config and error codes to `recurring-tasks`. The package materializes recurrence occurrences into tasks; workflow capture remains a separate integration.
 
 ## Unreleased — Packman runtime
 
@@ -43,7 +43,7 @@
 
 - Schema delivery now uses tagged `SchemaSetProvider` declarations and `packman:schema:migrate`; migration publishing is removed.
 
-- The package no longer suggests `axiomasoft/corex-scheduler`. Materialization schedules through the kernel `CoreX\Scheduling\Contracts\WakeupScheduler` when that binding exists.
+- The package no longer suggests `corex/scheduler`. Materialization schedules through the kernel `CoreX\Scheduling\Contracts\WakeupScheduler` when that binding exists.
 
 ## Unreleased — typed Options and runtime configuration checks (P05.1)
 

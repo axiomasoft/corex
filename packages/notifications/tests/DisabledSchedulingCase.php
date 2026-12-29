@@ -42,6 +42,6 @@ abstract class DisabledSchedulingCase extends Orchestra
         Schema::dropIfExists('ntf_deliveries');
         Schema::dropIfExists('ntf_recipient_state');
         Schema::dropIfExists('ntf_notifications');
-        $this->migrateSchemaSets(['axiomasoft/corex-notifications:tenant'], DB::getDefaultConnection());
+        $this->migrateSchemaSets(['corex/notifications:tenant'], DB::getDefaultConnection());
     }
 }

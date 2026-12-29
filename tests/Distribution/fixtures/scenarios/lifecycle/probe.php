@@ -123,7 +123,7 @@ if ($mode === 'stale') {
     $route = app(DatabaseScopeControl::class);
     $module = new ModuleId(Inventory::MODULE);
     $fields = Inventory::enter($account->id, Scenario::W2, static function (DataScope $scope) use ($proof): array {
-        $inventory = array_find(iterator_to_array(app()->tagged(ModuleReferences::class)), static fn ($p) => $p->owner() === 'axiomasoft/corex-custom-fields');
+        $inventory = array_find(iterator_to_array(app()->tagged(ModuleReferences::class)), static fn ($p) => $p->owner() === 'corex/custom-fields');
         $cursor = null;
         $blocks = [];
         do {
@@ -172,7 +172,7 @@ Inventory::enter(Scenario::ACCOUNT_A, $workspace, static function (DataScope $sc
     $after = [];
     switch ($mode) {
         case 'prerequisites':
-            $dependency = new ModuleRef('axiomasoft/packman-panels');
+            $dependency = new ModuleRef('packman/panels');
             [$installed, $proposed] = Deployment::digests($dependency->package);
             $required = deny($proof, RuntimeException::class, static fn () => app(ProviderRemovalGate::class)->prepare($dependency, $installed, $proposed));
             $composer = json_decode($required, true, flags: JSON_THROW_ON_ERROR);
@@ -244,7 +244,7 @@ Inventory::enter(Scenario::ACCOUNT_A, $workspace, static function (DataScope $sc
             $status = $plans->inspect($scope, $plan->ref);
             $initial = Installation::read(Scenario::ACCOUNT_A);
             $view = Scenario::barrierRead('before-commit')['view'];
-            $expected = [['axiomasoft/packman-panels', 'saved-view', $view['id']], [ExternalResources::OWNER, 'meili-task', $initial['task']],
+            $expected = [['packman/panels', 'saved-view', $view['id']], [ExternalResources::OWNER, 'meili-task', $initial['task']],
                 [ExternalResources::OWNER, 'retained-generation', $initial['uid']], [ExternalResources::OWNER, 'invalid-cic', $initial['index']['oid']]];
             foreach ($expected as [$owner, $kind, $id]) {
                 $matching = array_filter($status->blockers, static fn ($b) => $b->owner === $owner && $b->resourceKind === $kind && $b->resourceId === $id
@@ -267,7 +267,7 @@ Inventory::enter(Scenario::ACCOUNT_A, $workspace, static function (DataScope $sc
             try {
                 $plan = $plans->plan($scope, $module, LifecycleAction::Disable);
                 $status = $plans->inspect($scope, $plan->ref);
-                $proof->check(array_any($status->blockers, static fn ($b) => $b->owner === 'axiomasoft/packman-panels' && $b->resourceKind === 'owner-inventory'),
+                $proof->check(array_any($status->blockers, static fn ($b) => $b->owner === 'packman/panels' && $b->resourceKind === 'owner-inventory'),
                     'Unavailable inventory or original lease blocks the real plan');
                 $proof->same(ModuleState::Enabled, $lifecycle->status(Inventory::MODULE)->state, 'Unproved inventory cannot advance Packman');
                 $after = ['status' => $status];
@@ -398,7 +398,7 @@ Inventory::enter(Scenario::ACCOUNT_A, $workspace, static function (DataScope $sc
                     if (! str_contains($event->sql, 'from "scenario_view_directory_lock"') || ! str_contains($event->sql, 'for update')) {
                         return;
                     }
-                    $receipt = $control->table('scenario_exclusion_releases')->where(['owner' => 'axiomasoft/packman-panels', 'plan' => $ref->id])->first();
+                    $receipt = $control->table('scenario_exclusion_releases')->where(['owner' => 'packman/panels', 'plan' => $ref->id])->first();
 
                     if ($receipt === null) {
                         return;

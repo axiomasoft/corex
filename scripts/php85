@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Runs a command with PHP 8.5 as `php` on PATH.
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+bin="${PHP85_BIN:-$(command -v php8.5 || true)}"
+
+if [[ -z "$bin" || ! -x "$bin" ]]; then
+    echo "php85: php8.5 binary not found (set PHP85_BIN)" >&2
+    exit 1
+fi
+
+shim="$root/build/php85/bin"
+mkdir -p "$shim"
+ln -sf "$bin" "$shim/php"
+export PATH="$shim:$PATH"
+
+if [[ "${1:-}" == "--check" ]]; then
+    version="$(php -r 'echo PHP_VERSION;')"
+    if [[ "$version" != 8.5.* ]]; then
+        echo "php85: expected PHP 8.5.x, got $version" >&2
+        exit 1
+    fi
+    echo "php85 OK: $version"
+    exit 0
+fi
+
+exec "$@"

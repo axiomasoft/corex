@@ -1,15 +1,15 @@
 {
-    "name": "axiomasoft/corex-workflow",
+    "name": "corex/workflow",
     "description": "Optional durable workflow engine binding for CoreX modules.",
     "type": "packman-module",
     "license": "MIT",
     "require": {
-        "php": "^8.4",
+        "php": ">=8.5 <8.7",
         "ext-filter": "*",
-        "axiomasoft/corex": "^2.0@dev",
-        "axiomasoft/packman": "^0.1",
-        "axiomasoft/packman-modules": "^0.1.1",
-        "axiomasoft/packman-schema": "^0.1",
+        "corex/core": "^2.0",
+        "packman/core": "^0.1",
+        "packman/modules": "^0.1.1",
+        "packman/schema": "^0.1",
         "illuminate/contracts": "^13.0",
         "illuminate/database": "^13.0",
         "illuminate/support": "^13.0",
@@ -62,7 +62,7 @@
             "url": "../core",
             "options": {
                 "versions": {
-                    "axiomasoft/corex": "2.0.x-dev"
+                    "corex/core": "2.0.x-dev"
                 },
                 "reference": "config"
             }

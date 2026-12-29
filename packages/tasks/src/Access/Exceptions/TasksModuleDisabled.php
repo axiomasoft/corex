@@ -16,7 +16,7 @@ final class TasksModuleDisabled extends DomainException implements DescribesErro
 {
     public static function forCurrentAccount(): self
     {
-        return new self('Модуль axiomasoft/corex-tasks не включён для текущего аккаунта.');
+        return new self('Модуль corex/tasks не включён для текущего аккаунта.');
     }
 
     public function errorDescriptor(): ErrorDescriptor

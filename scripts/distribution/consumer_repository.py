@@ -19,7 +19,7 @@ def repositories(repository: Path, workspace: Path) -> list[dict]:
         {
             "type": "composer",
             "url": "https://repo.packagist.org",
-            "exclude": ["axiomasoft/corex", "axiomasoft/corex-*", "corex/*", "axioma-studio/*"],
+            "exclude": ["corex/*", "packman/*", "azguard/*", "chatom/*", "vaulter/*", "tenant/*", "axiomasoft/*", "axioma-studio/*"],
         },
         {"packagist.org": False},
     ]

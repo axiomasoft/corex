@@ -54,7 +54,7 @@ if ($fixture !== null && ! in_array($fixture, ['foreign-table-write', 'foreign-h
 $files = [];
 
 if ($fixture !== null) {
-    $files[$root.'/tests/fixtures/table-write-ownership/'.$fixture.'.php'] = 'axiomasoft/corex-tenancy';
+    $files[$root.'/tests/fixtures/table-write-ownership/'.$fixture.'.php'] = 'corex/tenancy';
 } else {
     foreach ((($entries = glob($root.'/packages/*/composer.json')) === false ? [] : $entries) as $composerFile) {
         $data = json_decode((string) file_get_contents($composerFile), true);
@@ -134,8 +134,8 @@ foreach ($files as $file => $owner) {
 // Resolve defaults by the declared options FQN, including cross-package consumers.
 // A property with the same spelling on an unrelated object remains unresolved.
 $optionOwners = [
-    CoreOptions::class => 'axiomasoft/corex',
-    AuthOptions::class => 'axiomasoft/corex-access',
+    CoreOptions::class => 'corex/core',
+    AuthOptions::class => 'corex/access',
 ];
 $typedDefaults = [];
 foreach ($optionOwners as $type => $owner) {
@@ -271,7 +271,7 @@ foreach ($violations as $violation) {
 }
 
 if ($fixture !== null) {
-    if (count($violations) !== 1 || ! str_contains($violations[0], "writes 'sys_settings' owned by axiomasoft/corex")) {
+    if (count($violations) !== 1 || ! str_contains($violations[0], "writes 'sys_settings' owned by corex/core")) {
         fwrite(STDERR, "DATA-003 fixture did not fail for the expected foreign write\n");
         exit(2);
     }

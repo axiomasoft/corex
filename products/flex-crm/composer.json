@@ -1,6 +1,6 @@
 {
     "name": "flex/crm",
-    "description": "CoreX CRM module — pipelines, stages and deals on axiomasoft/corex (UUIDv7, tenancy, money).",
+    "description": "CoreX CRM module — pipelines, stages and deals on corex/core (UUIDv7, tenancy, money).",
     "type": "packman-module",
     "license": "MIT",
     "keywords": [
@@ -17,12 +17,12 @@
         }
     ],
     "require": {
-        "php": "^8.4",
-        "axiomasoft/corex": "^2.0@dev",
-        "axiomasoft/corex-intl": "^2.0@dev",
-        "axiomasoft/packman": "^0.1",
-        "axiomasoft/packman-modules": "^0.1.2",
-        "axiomasoft/packman-schema": "^0.1",
+        "php": ">=8.5 <8.7",
+        "corex/core": "^2.0",
+        "corex/intl": "^2.0",
+        "packman/core": "^0.1",
+        "packman/modules": "^0.1.2",
+        "packman/schema": "^0.1",
         "brick/money": "^0.9 || ^0.10",
         "ext-filter": "*",
         "ext-mbstring": "*",
@@ -30,7 +30,7 @@
         "laravel/framework": "^13.0"
     },
     "require-dev": {
-        "axiomasoft/corex-operations": "^2.0@dev",
+        "corex/operations": "^2.0",
         "larastan/larastan": "^3.12",
         "laravel/pint": "^1.32",
         "mockery/mockery": "^1.6",
@@ -39,7 +39,7 @@
         "pestphp/pest": "^5.2"
     },
     "suggest": {
-        "axiomasoft/corex-operations": "Serves the CRM API operations declared by CrmModule; handlers depend only on the kernel CoreX\\Invocation contract."
+        "corex/operations": "Serves the CRM API operations declared by CrmModule; handlers depend only on the kernel CoreX\\Invocation contract."
     },
     "autoload": {
         "psr-4": {
@@ -91,7 +91,7 @@
             "url": "../../packages/core",
             "options": {
                 "versions": {
-                    "axiomasoft/corex": "2.0.x-dev"
+                    "corex/core": "2.0.x-dev"
                 },
                 "reference": "config"
             }
@@ -101,7 +101,7 @@
             "url": "../../packages/intl",
             "options": {
                 "versions": {
-                    "axiomasoft/corex-intl": "2.0.x-dev"
+                    "corex/intl": "2.0.x-dev"
                 },
                 "reference": "config"
             }
@@ -111,7 +111,7 @@
             "url": "../../packages/operations",
             "options": {
                 "versions": {
-                    "axiomasoft/corex-operations": "2.0.x-dev"
+                    "corex/operations": "2.0.x-dev"
                 },
                 "reference": "config"
             }

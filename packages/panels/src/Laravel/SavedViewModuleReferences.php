@@ -27,7 +27,7 @@ final readonly class SavedViewModuleReferences implements ModuleReferences, Refe
 
     public function owner(): string
     {
-        return 'axiomasoft/packman-panels';
+        return 'packman/panels';
     }
 
     public function hold(DataScope $scope, ModuleRef $module, LifecyclePlanRef $plan, ?OwnerLease $previous): OwnerLease

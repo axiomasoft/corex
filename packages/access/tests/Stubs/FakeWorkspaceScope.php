@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Scope;
 
 /**
  * Stand-in for `CoreX\Tenancy\Laravel\Scopes\WorkspaceScope` — unavailable here,
- * axiomasoft/corex-access does not depend on axiomasoft/corex-tenancy. Identical filter
+ * corex/access does not depend on corex/tenancy. Identical filter
  * (`workspace_id = ctx.workspace.id OR workspace_id IS NULL`), used to prove
  * WorkspaceScopeWiring registers a REAL global scope (not just a marker) and
  * that `scope=account` correctly lifts this specific class without

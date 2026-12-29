@@ -22,7 +22,7 @@ final readonly class NotificationModuleReferences implements ModuleTableReferenc
 
     public function owner(): string
     {
-        return 'axiomasoft/corex-notifications';
+        return 'corex/notifications';
     }
 
     public function moduleTables(): array

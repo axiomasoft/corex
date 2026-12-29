@@ -137,7 +137,7 @@ abstract class TestCase extends Orchestra
 
     protected function defineDatabaseMigrations(): void
     {
-        $this->migrateSchemaSets(['axiomasoft/corex-workflow:tenant'], DB::getDefaultConnection());
+        $this->migrateSchemaSets(['corex/workflow:tenant'], DB::getDefaultConnection());
     }
 
     #[Override]

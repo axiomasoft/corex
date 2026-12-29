@@ -1,9 +1,9 @@
 {
     "schema": "packman-error-codes/1",
-    "package": "axiomasoft/corex-tenancy",
+    "package": "corex/tenancy",
     "codes": [
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "CentralProtocolViolation",
             "code": "tenancy.central_protocol_violation",
@@ -14,7 +14,7 @@
             "category": "internal"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "CentralUnauthorized",
             "code": "tenancy.central_unauthorized",
@@ -25,7 +25,7 @@
             "category": "authorization"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "CentralUnavailable",
             "code": "tenancy.central_unavailable",
@@ -36,7 +36,7 @@
             "category": "unavailable"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "ClaimConflict",
             "code": "tenancy.claim_conflict",
@@ -47,7 +47,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "ClaimUnavailable",
             "code": "tenancy.claim_unavailable",
@@ -58,7 +58,7 @@
             "category": "unavailable"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "ContextUnavailable",
             "code": "tenancy.context_unavailable",
@@ -69,7 +69,7 @@
             "category": "unavailable"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "CredentialIssuanceDenied",
             "code": "tenancy.credential_issuance_denied",
@@ -80,7 +80,7 @@
             "category": "authorization"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "DomainTrustDenied",
             "code": "tenancy.domain_trust_denied",
@@ -91,7 +91,7 @@
             "category": "authorization"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "DomainTrustDisabled",
             "code": "tenancy.domain_trust_disabled",
@@ -102,7 +102,7 @@
             "category": "unavailable"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "InboxConflict",
             "code": "tenancy.inbox_conflict",
@@ -113,7 +113,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "InvitationNotAcceptableException",
             "code": "tenancy.invitation_not_acceptable_exception",
@@ -124,7 +124,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "NoDefaultWorkspaceException",
             "code": "tenancy.no_default_workspace_exception",
@@ -135,7 +135,7 @@
             "category": "not_found"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "OidcAuthenticationException",
             "code": "tenancy.oidc_authentication_exception",
@@ -146,7 +146,7 @@
             "category": "authentication"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "PairStoreViolation",
             "code": "tenancy.pair_store_violation",
@@ -157,7 +157,7 @@
             "category": "internal"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "ProjectionDenied",
             "code": "tenancy.projection_denied",
@@ -168,7 +168,7 @@
             "category": "authorization"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "RevokeUncertain",
             "code": "tenancy.revoke_uncertain",
@@ -179,7 +179,7 @@
             "category": "unavailable"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "TemplateIntegrityException",
             "code": "tenancy.template_integrity_exception",
@@ -190,7 +190,7 @@
             "category": "internal"
         },
         {
-            "package": "axiomasoft/corex-tenancy",
+            "package": "corex/tenancy",
             "enum": "CoreX\\Tenancy\\Errors\\Enums\\TenancyErrorCode",
             "case": "TenantCouldNotBeIdentifiedByHostException",
             "code": "tenancy.tenant_could_not_be_identified_by_host_exception",

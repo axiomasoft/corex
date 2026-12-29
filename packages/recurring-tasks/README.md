@@ -1,10 +1,10 @@
-# axiomasoft/corex-recurring-tasks
+# corex/recurring-tasks
 
-Recurring task creation for CoreX. Connects `axiomasoft/corex-recurrence` expansion with
-`axiomasoft/corex-tasks` `CreateTaskCommand`, durable operation receipts, and optional scheduling through the kernel `WakeupScheduler` contract.
+Recurring task creation for CoreX. Connects `corex/recurrence` expansion with
+`corex/tasks` `CreateTaskCommand`, durable operation receipts, and optional scheduling through the kernel `WakeupScheduler` contract.
 
 This package owns the durable mapping from a recurrence occurrence to a task and resumes bounded
-materialization windows. `axiomasoft/corex-tasks` owns the task lifecycle.
+materialization windows. `corex/tasks` owns the task lifecycle.
 
 ## Public API
 
@@ -16,7 +16,7 @@ See `config/corex-recurring-tasks.php` for the wakeup toggle and handler setting
 
 ## Installation
 
-Install with `composer require axiomasoft/corex-recurring-tasks` through the configured channel. Supply the underlying tasks and recurrence packages, trusted tenant scope and task authorization. Install the package-owned series-mapping schema through the owning module lifecycle before materialization.
+Install with `composer require corex/recurring-tasks` through the configured channel. Supply the underlying tasks and recurrence packages, trusted tenant scope and task authorization. Install the package-owned series-mapping schema through the owning module lifecycle before materialization.
 
 ## Failure semantics
 
@@ -49,4 +49,4 @@ validated replay and safe mapping.
 
 Register the package provider, then run `php artisan packman:schema:migrate --scope=tenant --database=<tenant>`. Module sets are installed by `ModuleLifecycle::enable()`; template preparation includes them with `--modules`. Inspect the journal with `packman:schema:status`.
 
-Fresh installations use `axiomasoft/corex-recurring-tasks:tenant` v2.
+Fresh installations use `corex/recurring-tasks:tenant` v2.

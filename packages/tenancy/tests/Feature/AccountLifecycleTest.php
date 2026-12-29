@@ -55,7 +55,7 @@ beforeEach(function (): void {
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
 
-    test()->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    test()->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
 
     DB::statement('DROP DATABASE IF EXISTS '.LC_TEMPLATE_DB);
     DB::statement('CREATE DATABASE '.LC_TEMPLATE_DB);

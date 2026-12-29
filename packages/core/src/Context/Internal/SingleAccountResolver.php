@@ -11,7 +11,7 @@ use Packman\Attributes\Internal;
 
 /**
  * Boxed-install stub: a deterministic constant TenantContext, no config
- * lookup, no workspace. Real resolvers (host/root, axiomasoft/corex-tenancy) land
+ * lookup, no workspace. Real resolvers (host/root, corex/tenancy) land
  * later.
  *
  * @internal

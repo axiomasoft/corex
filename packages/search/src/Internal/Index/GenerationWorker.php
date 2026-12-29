@@ -67,7 +67,7 @@ final readonly class GenerationWorker implements IndexWorker
                 ->whereIn('state', ['planned', 'sending', 'accepted', 'unknown'])->lockForUpdate()->first();
 
             if ($row === null) {
-                ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'axiomasoft/corex-search', kind: 'generation', witness: ['entity' => $entity->value, 'generation' => $generation]);
+                ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'corex/search', kind: 'generation', witness: ['entity' => $entity->value, 'generation' => $generation]);
 
                 if ($gen->state === 'retained' && $gen->retain_until !== null && new DateTimeImmutable(Value::text($gen->retain_until)) <= $this->clock->now()) {
                     LaneStore::one(LaneStore::generation(db: $db, lane: $lane, number: $generation)->where('state', 'retained')->where('claim_epoch', $gen->claim_epoch)->update(['state' => 'retired']));
@@ -189,7 +189,7 @@ final readonly class GenerationWorker implements IndexWorker
                 $ticket = $prior->ticket;
             } else {
                 $ticket = ReferenceWrites::reserveEffect(scope: $target->scope, attempt: new ProviderAttempt(effect: $work->effect(), ownerRef: $work->batch->submissionId,
-                    claimToken: Value::text($row->claim_epoch), attempt: 1, deadline: $until, digest: Value::text($row->batch_digest), singleInstanceReference: true), producer: 'axiomasoft/corex-search', ledger: $this->effects);
+                    claimToken: Value::text($row->claim_epoch), attempt: 1, deadline: $until, digest: Value::text($row->batch_digest), singleInstanceReference: true), producer: 'corex/search', ledger: $this->effects);
             }
             LaneStore::one(self::query(db: $db, row: $row)->where('state', 'planned')->update(['state' => 'sending', 'provider_ticket' => $ticket->id,
                 'lease_until' => $until->format('Y-m-d H:i:s.uP')]));

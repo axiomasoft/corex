@@ -28,16 +28,16 @@ return [
     |--------------------------------------------------------------------------
     | TenantContextResolver binding. Boxed installs default to
     | SingleAccountResolver (constant context, no real tenancy). Real
-    | resolvers (host/root, axiomasoft/corex-tenancy) are provided by the tenancy package.
+    | resolvers (host/root, corex/tenancy) are provided by the tenancy package.
     |
     | `manager`: TenancyManager binding — single switch point for
     | connection/cache/queue/fs. Boxed default is a null-manager (no-op,
-    | constant context via `resolver` above); axiomasoft/corex-tenancy rebinds this to
+    | constant context via `resolver` above); corex/tenancy rebinds this to
     | DatabaseTenancyManager when the package is present (container
     | binding, never an `if(cloud)` branch).
     |
     | `impersonation`: ImpersonationService binding — boxed
-    | default has no grants at all; axiomasoft/corex-tenancy rebinds this to
+    | default has no grants at all; corex/tenancy rebinds this to
     | DatabaseImpersonationService under `tenancy.oidc.impersonation.enabled`.
     */
     'tenant_context' => [

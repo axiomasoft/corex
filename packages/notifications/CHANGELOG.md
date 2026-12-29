@@ -44,7 +44,7 @@
 
 - Schema delivery now uses tagged `SchemaSetProvider` declarations and `packman:schema:migrate`; migration publishing is removed.
 
-- Breaking (pre-1.0): removed the production `axiomasoft/corex-scheduler` requirement. The package keeps it as `require-dev` so the base API compare and the digest bridge tests can install the runner. An enabled digest tags `WakeupHandlerDefinition` and `DueWakeupSource` instead of writing `corex-scheduler.handlers`. `DigestSchedulerCheck` rejects an enabled digest when `WakeupScheduler` is not bound. Disabled digests still freeze a batch and never schedule.
+- Breaking (pre-1.0): removed the production `corex/scheduler` requirement. The package keeps it as `require-dev` so the base API compare and the digest bridge tests can install the runner. An enabled digest tags `WakeupHandlerDefinition` and `DueWakeupSource` instead of writing `corex-scheduler.handlers`. `DigestSchedulerCheck` rejects an enabled digest when `WakeupScheduler` is not bound. Disabled digests still freeze a batch and never schedule.
 
 ## Unreleased — thin providers and registrars
 

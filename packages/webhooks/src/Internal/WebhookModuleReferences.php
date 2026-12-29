@@ -22,7 +22,7 @@ final readonly class WebhookModuleReferences implements ModuleReferences
 
     public function owner(): string
     {
-        return 'axiomasoft/corex-webhooks';
+        return 'corex/webhooks';
     }
 
     public function scan(ModuleRef $module, DataScope $scope, ?ReferenceCursor $after): ReferencePage

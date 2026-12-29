@@ -30,7 +30,7 @@ beforeEach(function (): void {
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
 
-    $this->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    $this->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
 
     // See OidcLoginTest.php's beforeEach for why this is necessary:
     // routes/oidc.php's 'tenant' group carries no session-starting

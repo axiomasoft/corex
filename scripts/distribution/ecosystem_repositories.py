@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 
 
 def is_corex_package(name: str) -> bool:
-    return name == "axiomasoft/corex" or name.startswith(("axiomasoft/corex-", "corex/"))
+    return name.startswith("corex/")
 
 
 def snapshot_repositories(root: Path) -> list[dict]:

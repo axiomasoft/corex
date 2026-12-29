@@ -66,7 +66,9 @@ final class PackmanRegistrar implements PackageRegistrar
         $app->scoped(LifecycleFrame::class);
 
         if ($app instanceof LaravelApplication) {
-            $app->beforeResolving($this->decorateLifecycle(...));
+            $app->beforeResolving(function (string $binding, array $_, LaravelApplication $app): void {
+                $this->decorateLifecycle($binding, $app);
+            });
         } else {
             $app->extend(ModuleLifecycle::class, static fn (ModuleLifecycle $host): GuardedModuleLifecycle => new GuardedModuleLifecycle(inner: $host, app: $app, origin: $app->make(LifecycleFrame::class), booted: true));
         }
@@ -83,8 +85,7 @@ final class PackmanRegistrar implements PackageRegistrar
     /** @var array<string,true> */
     private array $transient = [];
 
-    /** @param array<array-key,mixed> $parameters */
-    private function decorateLifecycle(string $binding, array $parameters, LaravelApplication $app): void
+    private function decorateLifecycle(string $binding, LaravelApplication $app): void
     {
         if ($binding !== $app->getAlias(ModuleLifecycle::class) || ! $app->bound($binding)) {
             return;

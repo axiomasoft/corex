@@ -31,7 +31,7 @@ final readonly class SchemaSteps
         if ($claim->cancel_requested !== true) {
             // runStored retains this claim ticket through the dedicated CIC
             // dispatch and acknowledgment, beyond this local transaction.
-            $db->transaction(fn () => ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'axiomasoft/corex-custom-fields',
+            $db->transaction(fn () => ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'corex/custom-fields',
                 kind: 'schema-step', witness: ['entity' => $entity->value, 'operation' => SchemaValue::text($claim->id)]));
         }
         $plan = SchemaRows::decode($claim->plan);

@@ -10,7 +10,7 @@ use Packman\Attributes\SpiKind;
 
 /**
  * Physical DB-per-account drop/export. Lives in
- * axiomasoft/corex so `AccountLifecycle` (core-level FSM consumer) can depend on
+ * corex/core so `AccountLifecycle` (core-level FSM consumer) can depend on
  * the seam without importing physical database/S3/`pg_dump` — those belong to the host-selected physical resource owner.
  */
 #[Spi(kind: SpiKind::Implement, since: '1.0')]

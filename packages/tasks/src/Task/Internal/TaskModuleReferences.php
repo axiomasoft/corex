@@ -21,7 +21,7 @@ final readonly class TaskModuleReferences implements ModuleTableReferences
 
     public function owner(): string
     {
-        return 'axiomasoft/corex-tasks';
+        return 'corex/tasks';
     }
 
     public function moduleTables(): array

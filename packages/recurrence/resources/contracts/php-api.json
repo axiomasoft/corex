@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-recurrence",
+    "package": "corex/recurrence",
     "symbols": {
         "CoreX\\Recurrence\\Contracts\\RecurrenceExpander": {
             "kind": "interface",

@@ -42,21 +42,21 @@ abstract class PgTestCase extends TestCase
 
     protected function migrateTasks(): int
     {
-        $this->migrateSchemaSets(['axiomasoft/corex-tasks:tenant'], 'pgsql');
+        $this->migrateSchemaSets(['corex/tasks:tenant'], 'pgsql');
 
         return 0;
     }
 
     protected function migrateRecurringTasks(): int
     {
-        $this->migrateSchemaSets(['axiomasoft/corex-recurring-tasks:tenant'], 'pgsql');
+        $this->migrateSchemaSets(['corex/recurring-tasks:tenant'], 'pgsql');
 
         return 0;
     }
 
     protected function migrateWakeup(): int
     {
-        $this->migrateSchemaSets(['axiomasoft/corex-scheduler:tenant'], 'pgsql');
+        $this->migrateSchemaSets(['corex/scheduler:tenant'], 'pgsql');
 
         return 0;
     }

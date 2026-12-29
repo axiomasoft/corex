@@ -26,11 +26,11 @@ it('adapts the current account and domain feature store to Packman', function ()
 
 it('registers one upstream control-plane schema and the independent CoreX schema', function (): void {
     $sets = resolve(SchemaSets::class);
-    $modules = $sets->get('axiomasoft/packman-modules:tenant');
-    $core = $sets->get('axiomasoft/corex:tenant');
+    $modules = $sets->get('packman/modules:tenant');
+    $core = $sets->get('corex/core:tenant');
 
-    expect($modules->package)->toBe('axiomasoft/packman-modules')
-        ->and($core->package)->toBe('axiomasoft/corex')
+    expect($modules->package)->toBe('packman/modules')
+        ->and($core->package)->toBe('corex/core')
         ->and(glob($core->path.'/*create_mod_*.php'))->toBe([])
         ->and(glob($modules->path.'/*create_mod_*.php'))->toHaveCount(3);
 });
@@ -58,7 +58,7 @@ it('preserves native discovery, ignores the removed CoreX dialect and respects h
         $files->put($sandbox.'/vendor/composer/installed.json', json_encode([
             'packages' => [
                 [
-                    'name' => 'axiomasoft/packman-modules',
+                    'name' => 'packman/modules',
                     'version' => '0.1.0',
                     'type' => 'library',
                 ],

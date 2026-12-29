@@ -26,7 +26,7 @@ use Psr\Clock\ClockInterface;
 #[Internal]
 final readonly class BudgetReferences
 {
-    private const string OWNER = 'axiomasoft/corex-operations';
+    private const string OWNER = 'corex/operations';
 
     public function __construct(
         private DataScopeFactory $scopes,

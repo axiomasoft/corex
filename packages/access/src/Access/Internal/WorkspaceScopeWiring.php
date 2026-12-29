@@ -19,7 +19,7 @@ use Packman\Modules\Enums\Entities\Capability;
  *
  * $scopeClass comes from {@see EffectiveWorkspaceScope} (fail-closed: a
  * configured class must exist). null ⇒ boxed profile without
- * axiomasoft/corex-tenancy, explicitly nothing to wire: boxed has no
+ * corex/tenancy, explicitly nothing to wire: boxed has no
  * workspaces, and the RBAC `workspace` scope ({@see ScopePredicate})
  * stays correct on its own.
  *

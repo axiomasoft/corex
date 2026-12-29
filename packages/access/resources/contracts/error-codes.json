@@ -1,9 +1,9 @@
 {
     "schema": "packman-error-codes/1",
-    "package": "axiomasoft/corex-access",
+    "package": "corex/access",
     "codes": [
         {
-            "package": "axiomasoft/corex-access",
+            "package": "corex/access",
             "enum": "CoreX\\Access\\Errors\\Enums\\AccessErrorCode",
             "case": "ExactVisibilityUnavailable",
             "code": "access.exact_visibility_unavailable",
@@ -14,7 +14,7 @@
             "category": "unsupported"
         },
         {
-            "package": "axiomasoft/corex-access",
+            "package": "corex/access",
             "enum": "CoreX\\Access\\Errors\\Enums\\AccessErrorCode",
             "case": "ScopeCapabilityMismatch",
             "code": "access.scope_capability_mismatch",

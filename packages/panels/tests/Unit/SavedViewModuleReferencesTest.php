@@ -76,10 +76,10 @@ it('blocks only on views that reference the module and flags views it cannot com
         $reported[] = $error->getMessage();
     });
     app()->instance(ExceptionHandler::class, $handler);
-    $module = new ModuleRef('axiomasoft/corex-custom-fields');
+    $module = new ModuleRef('corex/custom-fields');
     $references = savedViewReferences(
         [[$context, $viewScope]],
-        static fn (DataScope $scope, ViewContext $context, string $operation, ?string $id): array => $id === 'referencing' ? [$module] : [new ModuleRef('axiomasoft/corex')],
+        static fn (DataScope $scope, ViewContext $context, string $operation, ?string $id): array => $id === 'referencing' ? [$module] : [new ModuleRef('corex/core')],
         $views,
     );
 
@@ -98,7 +98,7 @@ it('pages through the directory and refuses a cursor from another revision', fun
     $views = Mockery::mock(SavedViewRepository::class);
     $views->shouldReceive('viewsFor')->andReturn([]);
     $references = savedViewReferences([[savedViewContext(), $first], [savedViewContext(), $second]], views: $views);
-    $module = new ModuleRef('axiomasoft/corex-custom-fields');
+    $module = new ModuleRef('corex/custom-fields');
 
     $page = $references->scan($module, savedViewScope(), null);
 
@@ -114,7 +114,7 @@ it('pages through the directory and refuses a cursor from another revision', fun
 it('refuses a directory entry that belongs to another account or workspace', function (string $account, string $workspace): void {
     $references = savedViewReferences([[savedViewContext($account), new ViewScope('csp.document', $workspace, null, null)]]);
 
-    expect(fn () => $references->scan(new ModuleRef('axiomasoft/corex'), savedViewScope(), null))
+    expect(fn () => $references->scan(new ModuleRef('corex/core'), savedViewScope(), null))
         ->toThrow(LifecycleBlocked::class, 'Foreign saved view directory.');
 })->with([
     'another account' => ['account-2', 'ws-1'],
@@ -127,15 +127,15 @@ it('refuses a view listed under a scope it does not carry', function (): void {
     $views->shouldReceive('viewsFor')->andReturn([new SavedViewRef('moved', new ViewScope('csp.task', 'ws-1', null, null), 'table', 'r1', false)]);
     $references = savedViewReferences([[savedViewContext(), $listed]], views: $views);
 
-    expect(fn () => $references->scan(new ModuleRef('axiomasoft/corex'), savedViewScope(), null))
+    expect(fn () => $references->scan(new ModuleRef('corex/core'), savedViewScope(), null))
         ->toThrow(LifecycleBlocked::class, 'Mismatched saved view scope.');
 });
 
 it('delegates leases to the inventory and fails closed without one', function (): void {
     $scope = savedViewScope();
-    $lease = new OwnerLease('axiomasoft/packman-panels', 'saved-views', 'r1', 'token');
+    $lease = new OwnerLease('packman/panels', 'saved-views', 'r1', 'token');
     $plan = new LifecyclePlanRef((string) Str::uuid7());
-    $module = new ModuleRef('axiomasoft/corex');
+    $module = new ModuleRef('corex/core');
     $inventory = Mockery::mock(SavedViewInventory::class);
     $inventory->shouldReceive('hold')->once()->with($scope, $module, $plan, null)->andReturn($lease);
     $inventory->shouldReceive('verify')->once()->with($scope, $lease);
@@ -147,7 +147,7 @@ it('delegates leases to the inventory and fails closed without one', function ()
 
     app()->instance(SavedViewInventory::class, $inventory);
 
-    expect($references->owner())->toBe('axiomasoft/packman-panels')
+    expect($references->owner())->toBe('packman/panels')
         ->and($references->hold($scope, $module, $plan, null))->toBe($lease);
     $references->verify($scope, $lease);
     $references->release($scope, $lease);

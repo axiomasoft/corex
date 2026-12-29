@@ -21,7 +21,7 @@ final class TasksModule extends ModuleDefinition implements WithSchema
 {
     use OwnsSchema;
 
-    public const string NAME = 'axiomasoft/corex-tasks';
+    public const string NAME = 'corex/tasks';
 
     public function manifest(): ModuleManifest
     {

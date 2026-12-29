@@ -1,5 +1,5 @@
 {
-    "name": "axiomasoft/corex",
+    "name": "corex/core",
     "description": "CoreX application foundation — tenant context, settings, audit and messaging on Packman modules and schema.",
     "type": "library",
     "license": "MIT",
@@ -21,7 +21,7 @@
     "require": {
         "ext-ctype": "*",
         "ext-filter": "*",
-        "php": "^8.4",
+        "php": ">=8.5 <8.7",
         "illuminate/auth": "^13.0",
         "illuminate/console": "^13.0",
         "illuminate/contracts": "^13.0",
@@ -31,9 +31,9 @@
         "illuminate/support": "^13.0",
         "laravel/framework": "^13.0",
         "psr/clock": "^1.0",
-        "axiomasoft/packman": "^0.1",
-        "axiomasoft/packman-schema": "^0.1",
-        "axiomasoft/packman-modules": "^0.1.1"
+        "packman/core": "^0.1",
+        "packman/schema": "^0.1",
+        "packman/modules": "^0.1.1"
     },
     "provide": {
         "psr/clock-implementation": "1.0"

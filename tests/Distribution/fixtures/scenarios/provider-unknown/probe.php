@@ -126,7 +126,7 @@ if ($mode === 'produce') {
     $database->table('users')->insert(['id' => Scenario::USER_B, 'email' => 'operator@example.test', 'name' => 'Verified fixture operator']);
     $database->table('wsp_workspace_members')->insert(['id' => (string) Str::uuid7(), 'workspace_id' => Scenario::W1, 'user_id' => Scenario::USER_B, 'status' => 'active']);
     $refs = inWorkspace(static function ($context, $scope) use ($proof, $clock, $database): array {
-        foreach (['axiomasoft/corex-notifications', 'axiomasoft/corex-workflow'] as $module) {
+        foreach (['corex/notifications', 'corex/workflow'] as $module) {
             app(ModuleLifecycle::class)->enable($module, cascade: true);
         }
         $notification = app(NotificationCenter::class)->notify(new NotificationContext($context, 'user', Scenario::USER_A), new NotificationInput(
@@ -150,7 +150,7 @@ if ($mode === 'produce') {
             app(Outbox::class)->append($writer, $message);
 
             return app(WorkflowBinding::class)->capture(new TriggerRequest(
-                context: $context, scope: $scope, module: 'axiomasoft/corex-workflow', entityHandle: 'scenario.record',
+                context: $context, scope: $scope, module: 'corex/workflow', entityHandle: 'scenario.record',
                 eventId: $message->messageId, eventName: 'record.changed', subjectRef: Scenario::RECORD, definitionRef: 'fixture:workflow',
                 versionRef: 'fixture:version1', scalarSnapshot: JsonDocuments::capture(['marker' => 'provider-effect']), requestKey: 'provider-workflow',
             ), $writer);

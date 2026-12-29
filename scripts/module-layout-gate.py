@@ -38,7 +38,7 @@ from pathlib import Path
 CATEGORIES = ('Contracts', 'Data', 'Enums', 'Events', 'Exceptions')
 BRIDGES = ('Internal', 'Laravel', 'Testing', 'PHPStan', 'Tooling')
 DEV_BRIDGES = ('Tooling', 'PHPStan', 'Testing')
-KERNEL = 'axiomasoft/corex'
+KERNEL = 'corex/core'
 NS_RE = re.compile(r'^\s*namespace\s+([\w\\]+)\s*;', re.M)
 DECL_RE = re.compile(r'^\s*(?:(?:final|abstract|readonly)\s+)*(?:class|interface|trait|enum)\s+(\w+)', re.M)
 USE_RE = re.compile(r'\buse\s+([^;()]+);')

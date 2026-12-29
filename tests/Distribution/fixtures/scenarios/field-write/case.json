@@ -10,9 +10,9 @@
     "database_roles": ["control", "a"],
     "default_database": "a",
     "http": true,
-    "packages": ["axiomasoft/corex", "axiomasoft/corex-custom-fields"],
+    "packages": ["corex/core", "corex/custom-fields"],
     "extension_fixture": {"id": "custom-attribute-source", "version": "1.0.0"},
-    "forbid": [{"package": "axiomasoft/corex-tenancy", "name": "Tenancy"}, {"package": "axiomasoft/corex-search", "name": "Search"}]
+    "forbid": [{"package": "corex/tenancy", "name": "Tenancy"}, {"package": "corex/search", "name": "Search"}]
   },
   "processes": {
     "producer": ["php", "{fixture}/probe.php", "produce"],

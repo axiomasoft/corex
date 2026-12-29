@@ -3,10 +3,10 @@
 Webhook subscriptions, signing, delivery and replay for CoreX operations.
 
 ```bash
-composer require axiomasoft/corex-webhooks
+composer require corex/webhooks
 ```
 
-Requires PHP 8.4 and Laravel 13. An operations extension: it builds on axiomasoft/corex-operations and requires its runtime. Handlers and request context use the kernel `CoreX\Invocation` contracts.
+Requires PHP 8.4 and Laravel 13. An operations extension: it builds on corex/operations and requires its runtime. Handlers and request context use the kernel `CoreX\Invocation` contracts.
 
 ## Configuration
 
@@ -38,4 +38,4 @@ Error constructors require `ErrorCode`; descriptors keep scoped string wire code
 See the monorepo [error contract](../../docs/reference/errors.md) for contributions,
 validated replay and safe mapping.
 
-Fresh installations use `axiomasoft/corex-webhooks:tenant` v2.
+Fresh installations use `corex/webhooks:tenant` v2.

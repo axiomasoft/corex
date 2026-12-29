@@ -23,7 +23,7 @@ final class Inventory implements LifecycleInventory
 
     public const string ENTITY = 'cas.equipment';
 
-    public const string PROVIDER = 'axiomasoft/corex-panels';
+    public const string PROVIDER = 'corex/panels';
 
     public static function scope(): DataScope
     {
@@ -97,7 +97,7 @@ final class Inventory implements LifecycleInventory
 
     public function owners(DataScope $scope, ModuleRef $target): array
     {
-        return ['axiomasoft/packman-panels', ExternalResources::OWNER];
+        return ['packman/panels', ExternalResources::OWNER];
     }
 
     public function run(DataScope $scope, Closure $operation): mixed

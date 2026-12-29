@@ -14,8 +14,8 @@
     "default_database": "a",
     "http": true,
     "packages": [
-      "axiomasoft/corex",
-      "axiomasoft/corex-custom-fields"
+      "corex/core",
+      "corex/custom-fields"
     ],
     "extension_fixture": {
       "id": "custom-attribute-source",
@@ -23,11 +23,11 @@
     },
     "forbid": [
       {
-        "package": "axiomasoft/corex-tenancy",
+        "package": "corex/tenancy",
         "name": "Tenancy"
       },
       {
-        "package": "axiomasoft/corex-search",
+        "package": "corex/search",
         "name": "Search"
       }
     ]

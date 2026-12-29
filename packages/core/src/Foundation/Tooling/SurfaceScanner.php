@@ -196,8 +196,7 @@ final class SurfaceScanner
                 $this->parseFile(absolute: $file, relative: substr($file, strlen($root) + 1), owner: $owner, product: $product);
             }
         }
-        ksort($this->types);
-        $owned = $this->types;
+        $owned = $this->collectedTypes();
         foreach ($owned as $name => $type) {
             $this->metadata[$name] = $this->classify($type);
         }
@@ -246,6 +245,14 @@ final class SurfaceScanner
         }
 
         return new SurfaceReport(manifests: $output, owners: $owners, diagnostics: array_values($unique), packagePaths: $this->packagePaths);
+    }
+
+    /** @return array<string, SourceType> */
+    private function collectedTypes(): array
+    {
+        ksort($this->types);
+
+        return $this->types;
     }
 
     private function reset(): void
@@ -453,7 +460,7 @@ final class SurfaceScanner
             // The inspected tree is authoritative; the host autoloader may only supply vendor dependencies.
             $realFile = $file === false ? false : realpath($file);
 
-            if ($realFile !== false && str_contains($realFile, '/vendor/')) {
+            if ($realFile !== false && (str_contains($realFile, '/vendor/') || str_contains($realFile, '/extra/vendors/'))) {
                 $this->parseFile(absolute: $realFile, relative: '@vendor/'.$name, owner: '@vendor', product: false);
 
                 break;

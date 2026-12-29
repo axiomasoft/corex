@@ -21,7 +21,7 @@ final readonly class AccessModuleReferences implements ModuleReferences
 
     public function owner(): string
     {
-        return 'axiomasoft/corex-access';
+        return 'corex/access';
     }
 
     public function scan(ModuleRef $module, DataScope $scope, ?ReferenceCursor $after): ReferencePage

@@ -87,7 +87,7 @@ final class ApiRetentionTest extends TestCase
     public function test_registered_operations_probe_preserves_split_store_reference_order_and_bulk_blocker(): void
     {
         $this->app->instance(CurrentWorkScope::class, $this->restorer);
-        $module = new ModuleRef('axiomasoft/corex-operations');
+        $module = new ModuleRef('corex/operations');
         $probe = collect($this->app->tagged(ModuleReferences::class))->sole(
             static fn (ModuleReferences $probe): bool => $probe->owner() === $module->package,
         );
@@ -403,7 +403,7 @@ final class ApiRetentionTest extends TestCase
         $this->app->forgetInstance(ApiSchemaConnections::class);
         $this->app->forgetInstance(SchemaSets::class);
         $this->app->forgetInstance(SchemaMigrator::class);
-        $this->migrateSchemaSets(["axiomasoft/corex-operations:{$directory}"], $directory === 'budget' ? null : resolve(ApiSchemaConnections::class)->tenant()->getName());
+        $this->migrateSchemaSets(["corex/operations:{$directory}"], $directory === 'budget' ? null : resolve(ApiSchemaConnections::class)->tenant()->getName());
     }
 
     private function configure(string $name, string $driver, string $database): void

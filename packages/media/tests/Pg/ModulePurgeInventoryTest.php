@@ -49,7 +49,7 @@ abstract class MediaModulePurgeCase extends PgTestCase
         DB::statement('DROP SCHEMA IF EXISTS public CASCADE');
         DB::statement('CREATE SCHEMA public');
         $this->artisan('migrate', ['--database' => 'pgsql', '--force' => true])->assertSuccessful();
-        $this->migrateSchemaSets(['axiomasoft/corex:tenant', 'axiomasoft/packman-modules:tenant'], 'pgsql');
+        $this->migrateSchemaSets(['corex/core:tenant', 'packman/modules:tenant'], 'pgsql');
     }
 }
 
@@ -64,7 +64,7 @@ final class OtherMediaInventoryModule extends ModuleDefinition
 uses(MediaModulePurgeCase::class)->group('pg');
 
 it('accounts for exactly the native Media table drop between purge replay and repair', function (): void {
-    $media = 'axiomasoft/corex-media';
+    $media = 'corex/media';
     $other = 'fixture/unrelated';
     $base = app()->basePath();
     $site = sys_get_temp_dir().'/corex-media-purge-'.bin2hex(random_bytes(10));
@@ -76,7 +76,7 @@ it('accounts for exactly the native Media table drop between purge replay and re
         $files->deleteDirectory($site);
     });
     $metadata = json_decode($files->get(dirname(__DIR__, 4).'/vendor/composer/installed.json'), true, flags: JSON_THROW_ON_ERROR);
-    $metadata['packages'] = array_values(array_filter($metadata['packages'], static fn (array $p): bool => in_array($p['name'], ['axiomasoft/corex', 'axiomasoft/packman-modules', $media], true)));
+    $metadata['packages'] = array_values(array_filter($metadata['packages'], static fn (array $p): bool => in_array($p['name'], ['corex/core', 'packman/modules', $media], true)));
     $metadata['packages'][] = ['name' => $other, 'version' => '1.0.0', 'type' => 'packman-module', 'extra' => ['packman' => ['module' => OtherMediaInventoryModule::class]]];
     $files->put($site.'/vendor/composer/installed.json', json_encode($metadata, JSON_THROW_ON_ERROR));
     app()->setBasePath($site);

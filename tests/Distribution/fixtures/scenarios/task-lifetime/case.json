@@ -35,12 +35,12 @@
         "default_database": "a",
         "http": true,
         "packages": [
-          "axiomasoft/corex-tasks-workflow"
+          "corex/tasks-workflow"
         ],
         "tasks_workflow": "enabled",
         "forbid": [
           {
-            "package": "axiomasoft/corex-recurring-tasks",
+            "package": "corex/recurring-tasks",
             "name": "corex-recurring-tasks"
           }
         ]
@@ -259,7 +259,7 @@
         "default_database": "a",
         "http": true,
         "packages": [
-          "axiomasoft/corex-tasks-workflow"
+          "corex/tasks-workflow"
         ],
         "tasks_workflow": "unsupported-version",
         "forbid": []
@@ -338,16 +338,16 @@
         "default_database": "a",
         "http": true,
         "packages": [
-          "axiomasoft/corex-recurring-tasks"
+          "corex/recurring-tasks"
         ],
         "tasks_workflow": "absent",
         "forbid": [
           {
-            "package": "axiomasoft/corex-workflow",
+            "package": "corex/workflow",
             "name": "corex-workflow"
           },
           {
-            "package": "axiomasoft/corex-tasks-workflow",
+            "package": "corex/tasks-workflow",
             "name": "corex-tasks-workflow"
           }
         ]
@@ -381,17 +381,17 @@
         "default_database": "a",
         "http": true,
         "packages": [
-          "axiomasoft/corex-tasks",
-          "axiomasoft/corex-workflow"
+          "corex/tasks",
+          "corex/workflow"
         ],
         "tasks_workflow": "absent",
         "forbid": [
           {
-            "package": "axiomasoft/corex-tasks-workflow",
+            "package": "corex/tasks-workflow",
             "name": "corex-tasks-workflow"
           },
           {
-            "package": "axiomasoft/corex-recurring-tasks",
+            "package": "corex/recurring-tasks",
             "name": "corex-recurring-tasks"
           }
         ]
@@ -425,8 +425,8 @@
         "default_database": "a",
         "http": true,
         "packages": [
-          "axiomasoft/corex-recurring-tasks",
-          "axiomasoft/corex-tasks-workflow"
+          "corex/recurring-tasks",
+          "corex/tasks-workflow"
         ],
         "tasks_workflow": "enabled",
         "forbid": []

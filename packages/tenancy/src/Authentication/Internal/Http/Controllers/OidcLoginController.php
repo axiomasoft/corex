@@ -34,7 +34,7 @@ use Psr\Clock\ClockInterface;
  * equality — the enum is three-valued, `invited` must NOT pass) →
  * {@see IdentitySyncer::syncToAccount()}. Both lanes converge on
  * `session()->regenerate()` → `Guard::loginUsingId()` (the ONLY seam that
- * constructs the Principal — never a class from `axiomasoft/corex-access`) →
+ * constructs the Principal — never a class from `corex/access`) →
  * `_corex_auth_at` marker (read by `EnforceSessionLifetime`). Any
  * failure is an {@see OidcAuthenticationException} and prevents a partial login.
  */

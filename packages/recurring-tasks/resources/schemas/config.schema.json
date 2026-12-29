@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "axiomasoft/corex-recurring-tasks configuration",
+    "title": "corex/recurring-tasks configuration",
     "type": "object",
     "properties": {
         "corex-recurring-tasks": {

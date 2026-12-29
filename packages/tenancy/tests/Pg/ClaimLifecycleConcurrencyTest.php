@@ -97,7 +97,7 @@ beforeEach(function (): void {
     DB::statement('DROP SCHEMA IF EXISTS public CASCADE');
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
-    $this->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    $this->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
     $this->claimCluster = (string) Str::uuid();
     $this->claimTemplate = (string) Str::uuid();
     DB::table('root_clusters')->insert(['id' => $this->claimCluster, 'name' => $this->claimCluster, 'status' => 'active', 'pg_host_writer' => 'test', 'pgbouncer_host' => 'test', 'app_db_user' => 'corex', 'template_version' => 1]);

@@ -1,22 +1,22 @@
 {
-    "name": "axiomasoft/corex-intl",
+    "name": "corex/intl",
     "description": "Typed locale, money/rate snapshots, and offline geography reference utilities for CoreX.",
     "type": "packman-module",
     "license": "MIT",
     "require": {
         "ext-intl": "*",
         "ext-mbstring": "*",
-        "php": "^8.4",
-        "axiomasoft/corex": "^2.0@dev",
+        "php": ">=8.5 <8.7",
+        "corex/core": "^2.0",
         "brick/math": "^0.14|^0.15",
         "brick/money": "^0.9 || ^0.10",
         "illuminate/contracts": "^13.0",
         "illuminate/database": "^13.0",
         "illuminate/support": "^13.0",
         "psr/clock": "^1.0",
-        "axiomasoft/packman": "^0.1",
-        "axiomasoft/packman-modules": "^0.1.1",
-        "axiomasoft/packman-schema": "^0.1"
+        "packman/core": "^0.1",
+        "packman/modules": "^0.1.1",
+        "packman/schema": "^0.1"
     },
     "require-dev": {
         "larastan/larastan": "^3.12",
@@ -75,7 +75,7 @@
             "url": "../core",
             "options": {
                 "versions": {
-                    "axiomasoft/corex": "2.0.x-dev"
+                    "corex/core": "2.0.x-dev"
                 },
                 "reference": "config"
             }

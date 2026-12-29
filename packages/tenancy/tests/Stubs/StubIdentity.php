@@ -8,9 +8,9 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Override;
 
 /**
- * Minimal {@see Authenticatable} standing in for `axiomasoft/corex-access`'s
- * `PrincipalIdentity` — axiomasoft/corex-tenancy does not
- * depend on axiomasoft/corex-access, so the OIDC lane's own test harness cannot
+ * Minimal {@see Authenticatable} standing in for `corex/access`'s
+ * `PrincipalIdentity` — corex/tenancy does not
+ * depend on corex/access, so the OIDC lane's own test harness cannot
  * import the real class either; only the auth identifier matters for
  * these tests (parity/half 2 is proven by {@see StubIdentityProvider}
  * recording which id it was asked to retrieve).

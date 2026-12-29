@@ -45,7 +45,7 @@ beforeEach(function (): void {
     app()->instance(TenantContextResolver::class, $resolver);
     CallerWorkScopeFixture::bind(app(), factoryScope());
     TransferAdmissionFixture::bind(app());
-    $this->migrateSchemaSets(['axiomasoft/corex-import-export:tenant']);
+    $this->migrateSchemaSets(['corex/import-export:tenant']);
     $authorizer = Mockery::mock(DataScopeAuthorizer::class);
     $authorizer->shouldReceive('authorize')->andReturn(new DataScopeAccessDecision(true, 'allowed'));
     app()->instance(DataScopeAuthorizer::class, $authorizer);

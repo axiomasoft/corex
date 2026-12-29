@@ -1,9 +1,9 @@
 {
     "schema": "packman-error-codes/1",
-    "package": "axiomasoft/corex-operations",
+    "package": "corex/operations",
     "codes": [
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "AccessDenied",
             "code": "operations.access_denied",
@@ -14,7 +14,7 @@
             "category": "authorization"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "AccountUnavailable",
             "code": "operations.account_unavailable",
@@ -25,7 +25,7 @@
             "category": "authorization"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "AuthenticationRequired",
             "code": "operations.authentication_required",
@@ -36,7 +36,7 @@
             "category": "authentication"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "BudgetRateLimited",
             "code": "operations.budget_rate_limited",
@@ -47,7 +47,7 @@
             "category": "rate_limit"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "BudgetStoreUnavailable",
             "code": "operations.budget_store_unavailable",
@@ -58,7 +58,7 @@
             "category": "internal"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "BulkNotReady",
             "code": "operations.bulk_not_ready",
@@ -69,7 +69,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "BulkReconciliationRequired",
             "code": "operations.bulk_reconciliation_required",
@@ -80,7 +80,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "BulkResultExpired",
             "code": "operations.bulk_result_expired",
@@ -91,7 +91,7 @@
             "category": "not_found"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "CapabilityUnavailable",
             "code": "operations.capability_unavailable",
@@ -102,7 +102,7 @@
             "category": "unavailable"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "CatalogueLimit",
             "code": "operations.catalogue_limit",
@@ -113,7 +113,7 @@
             "category": "authorization"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "Conflict",
             "code": "operations.conflict",
@@ -124,7 +124,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "ContextRequired",
             "code": "operations.context_required",
@@ -135,7 +135,7 @@
             "category": "authorization"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "CursorInvalid",
             "code": "operations.cursor_invalid",
@@ -146,7 +146,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "Forbidden",
             "code": "operations.forbidden",
@@ -157,7 +157,7 @@
             "category": "authorization"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "IdempotencyConflict",
             "code": "operations.idempotency_conflict",
@@ -168,7 +168,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "IdempotencyContractMismatch",
             "code": "operations.idempotency_contract_mismatch",
@@ -179,7 +179,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "IdempotencyInProgress",
             "code": "operations.idempotency_in_progress",
@@ -190,7 +190,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "IdempotencyKeyForbidden",
             "code": "operations.idempotency_key_forbidden",
@@ -201,7 +201,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "IdempotencyKeyInvalid",
             "code": "operations.idempotency_key_invalid",
@@ -212,7 +212,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "IdempotencyKeyRequired",
             "code": "operations.idempotency_key_required",
@@ -223,7 +223,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "IdempotencyNotSupported",
             "code": "operations.idempotency_not_supported",
@@ -234,7 +234,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "InputEnvelopeInvalid",
             "code": "operations.input_envelope_invalid",
@@ -245,7 +245,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "InvalidRequest",
             "code": "operations.invalid_request",
@@ -256,7 +256,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "ModuleUnavailable",
             "code": "operations.module_unavailable",
@@ -267,7 +267,7 @@
             "category": "not_found"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "NotFound",
             "code": "operations.not_found",
@@ -278,7 +278,7 @@
             "category": "not_found"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "OperationNotFound",
             "code": "operations.operation_not_found",
@@ -289,7 +289,7 @@
             "category": "not_found"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "OperationUnsupported",
             "code": "operations.operation_unsupported",
@@ -300,7 +300,7 @@
             "category": "not_found"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "OrderingVersionUnsupported",
             "code": "operations.ordering_version_unsupported",
@@ -311,7 +311,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "RateLimited",
             "code": "operations.rate_limited",
@@ -322,7 +322,7 @@
             "category": "rate_limit"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "ReconciliationRequired",
             "code": "operations.reconciliation_required",
@@ -333,7 +333,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "RequestRejected",
             "code": "operations.request_rejected",
@@ -344,7 +344,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "ResourceNotFound",
             "code": "operations.resource_not_found",
@@ -355,7 +355,7 @@
             "category": "not_found"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "ScopeRequired",
             "code": "operations.scope_required",
@@ -366,7 +366,7 @@
             "category": "authorization"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "UndeclaredFields",
             "code": "operations.undeclared_fields",
@@ -377,7 +377,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "UnknownMessageContract",
             "code": "operations.unknown_message_contract",
@@ -388,7 +388,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "UnsupportedMediaType",
             "code": "operations.unsupported_media_type",
@@ -399,7 +399,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-operations",
+            "package": "corex/operations",
             "enum": "CoreX\\Operations\\Errors\\Enums\\OperationsErrorCode",
             "case": "ValidationFailed",
             "code": "operations.validation_failed",

@@ -11,8 +11,8 @@
     "database_roles": ["control", "a"],
     "default_database": "a",
     "http": true,
-    "packages": ["axiomasoft/corex", "axiomasoft/corex-notifications", "axiomasoft/corex-access"],
-    "forbid": [{"package": "axiomasoft/corex-tenancy", "name": "Tenancy"}]
+    "packages": ["corex/core", "corex/notifications", "corex/access"],
+    "forbid": [{"package": "corex/tenancy", "name": "Tenancy"}]
   },
   "processes": {
     "provider": ["python3", "{fixture}/../support/provider/simulator.py"],

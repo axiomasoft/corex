@@ -63,7 +63,7 @@ final readonly class WebhookReplay
         $this->assertScope($scope);
 
         return $this->connection->transaction(function () use ($scope, $deliveryId, $explicit, $auditReason): array {
-            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'axiomasoft/corex-webhooks', kind: 'replay', witness: ['delivery' => $deliveryId]);
+            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'corex/webhooks', kind: 'replay', witness: ['delivery' => $deliveryId]);
             $this->assertScope($scope);
             $row = $this->scopedDeliveries($scope)->where('id', $deliveryId)->lockForUpdate()->first();
 
@@ -362,7 +362,7 @@ final readonly class WebhookReplay
     private static function rangeOrdering(): OrderingRegistry
     {
         return OrderingFactory::fromOperations([new Operation(
-            module: 'axiomasoft/corex-operations',
+            module: 'corex/operations',
             id: 'webhook-deliveries.range-replay',
             version: 'v2',
             method: 'POST',

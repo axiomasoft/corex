@@ -1,6 +1,6 @@
 # CoreX Import / Export
 
-`axiomasoft/corex-import-export` imports and exports application records in bounded CSV/NDJSON batches. A consumer supplies its source, mapper and target through dependency injection; it owns domain mappings and credentials. Import checkpoints and sealed export manifests belong to this package.
+`corex/import-export` imports and exports application records in bounded CSV/NDJSON batches. A consumer supplies its source, mapper and target through dependency injection; it owns domain mappings and credentials. Import checkpoints and sealed export manifests belong to this package.
 
 Database backups, physical tenant moves and disaster recovery belong to deployment infrastructure. An export contains only the records its source selects; it is not a complete database or media backup. Restore-epoch checks prevent old work from continuing after the host restores data.
 
@@ -65,7 +65,7 @@ existing part is accepted only when its bytes still match its declared SHA-256.
 
 ## Installation
 
-Install with `composer require axiomasoft/corex-import-export` through the configured CoreX channel. Bind the consumer source, mapper and sink and apply the package-owned transfer schema explicitly before durable runs. The host supplies the current trusted tenant scope; installing the provider does not discover connectors.
+Install with `composer require corex/import-export` through the configured CoreX channel. Bind the consumer source, mapper and sink and apply the package-owned transfer schema explicitly before durable runs. The host supplies the current trusted tenant scope; installing the provider does not discover connectors.
 
 ## Configuration
 
@@ -75,7 +75,7 @@ Install with `composer require axiomasoft/corex-import-export` through the confi
 
 Register the package provider, then run `php artisan packman:schema:migrate --scope=tenant --database=<tenant>`. Module sets are installed by `ModuleLifecycle::enable()`; template preparation includes them with `--modules`. Inspect the journal with `packman:schema:status`.
 
-Fresh installations use `axiomasoft/corex-import-export:tenant` v3.
+Fresh installations use `corex/import-export:tenant` v3.
 
 
 ### Durable transfer and export publication

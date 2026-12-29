@@ -40,7 +40,7 @@
 
 ## Unreleased — invocation contract moved to the kernel (audit 2026-10-08 P-02)
 
-- Operation handlers use `CoreX\Invocation\Contracts\OperationHandler`, `CoreX\Invocation\Contracts\RequestContext`, `CoreX\Context\Contracts\Principal` and `CoreX\Invocation\Data\InvocationMetadata` from `axiomasoft/corex` directly.
+- Operation handlers use `CoreX\Invocation\Contracts\OperationHandler`, `CoreX\Invocation\Contracts\RequestContext`, `CoreX\Context\Contracts\Principal` and `CoreX\Invocation\Data\InvocationMetadata` from `corex/core` directly.
 - Breaking (unpublished): the operations principal is now the single kernel principal, so `Principal::id()` becomes `principalId()` and implementations add `principalType(): PrincipalType`. `PrincipalResolver` implementations can return access's `PrincipalIdentity` directly.
 
 ## Unreleased — Laravel 13 platform (P09.9, D132)

@@ -45,7 +45,7 @@ final readonly class SqlMediaAttachments implements MediaAttachments
             if (! $this->records->authorize(scope: $scope, record: new RecordRef(entity: $input->entityHandle, id: $input->entityId), fields: new FieldSelection([]), use: FieldUse::Write)->allowed) {
                 throw new MediaAccessDenied('Related record access denied.');
             }
-            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'axiomasoft/corex-media', kind: 'attachment', witness: ['entity' => $input->entityHandle]);
+            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'corex/media', kind: 'attachment', witness: ['entity' => $input->entityHandle]);
             $file = $this->connection->table('med_files')->where($this->operations->conversionIdentity($this->operations->currentConversionScope()))->where('id', $input->fileId)->where('account_id', $context->tenant->account->id)->lockForUpdate()->first();
 
             if ($file === null || $file->state !== 'ready') {
@@ -77,7 +77,7 @@ final readonly class SqlMediaAttachments implements MediaAttachments
             if (! $this->records->authorize(scope: $scope, record: new RecordRef(entity: $input->entityHandle, id: $input->entityId), fields: new FieldSelection([]), use: FieldUse::Write)->allowed) {
                 throw new MediaAccessDenied('Related record access denied.');
             }
-            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'axiomasoft/corex-media', kind: 'attachment', witness: ['entity' => $input->entityHandle]);
+            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'corex/media', kind: 'attachment', witness: ['entity' => $input->entityHandle]);
             $file = $this->connection->table('med_files')->where($this->operations->conversionIdentity($this->operations->currentConversionScope()))->where('id', $input->fileId)->where('account_id', $context->tenant->account->id)->lockForUpdate()->first();
 
             if ($file === null) {

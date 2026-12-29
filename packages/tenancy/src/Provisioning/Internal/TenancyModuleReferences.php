@@ -23,7 +23,7 @@ final readonly class TenancyModuleReferences implements ModuleReferences
 
     public function owner(): string
     {
-        return 'axiomasoft/corex-tenancy';
+        return 'corex/tenancy';
     }
 
     public function scan(ModuleRef $module, DataScope $scope, ?ReferenceCursor $after): ReferencePage

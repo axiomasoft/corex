@@ -20,7 +20,7 @@
 
 - Remove inactive native cache/template options and bootstrapper/factory seams; manual context notifications remain distinct from protected Tenant runtime observations.
 
-- Replace the embedded connection/cache/session runtime with TenantRuntimeManager over axiomasoft/tenant and a required trusted AccountIsolationMapper.
+- Replace the embedded connection/cache/session runtime with TenantRuntimeManager over tenant/core and a required trusted AccountIsolationMapper.
 - Delegate physical provisioning, exports and deletion to the required AccountResources host port; remove native route resolvers, template cloning and physical template verification.
 - Keep CoreX account/workspace, signup and export metadata orchestration; report missing host bindings in configuration diagnostics.
 - Reject obsolete bootstrappers configuration; this is a breaking change to the unused package.

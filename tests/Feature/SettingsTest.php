@@ -55,7 +55,7 @@ beforeEach(function (): void {
     DB::setDefaultConnection(SETTINGS_TEST_CONNECTION);
     WorkScopeFixture::install($this->app, principalId: 'configuration-operator')->scope();
 
-    $this->migrateSchemaSets(['axiomasoft/corex:tenant'], SETTINGS_TEST_CONNECTION);
+    $this->migrateSchemaSets(['corex/core:tenant'], SETTINGS_TEST_CONNECTION);
 });
 
 afterEach(function (): void {

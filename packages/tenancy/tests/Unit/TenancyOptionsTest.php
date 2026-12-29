@@ -157,5 +157,5 @@ it('keeps physical runtime configuration outside CoreX while exposing host setti
 
 it('rejects obsolete native bootstrapper configuration instead of silently using it', function (): void {
     expect(fn () => TenancyOptions::fromArray(['bootstrappers' => [stdClass::class]]))
-        ->toThrow(InvalidConfiguration::class, 'compose facilities through axiomasoft/tenant-laravel');
+        ->toThrow(InvalidConfiguration::class, 'compose facilities through tenant/laravel');
 });

@@ -37,7 +37,7 @@ function plannedMediaRelease(): array
     $context = new MediaContext(resolve(TenantContextResolver::class)->current(), 'user', 'actor-1');
     $file = resolve(MediaLibrary::class)->store($context, new UploadInput('planned-release', UploadedFileSource::fromFile(UploadedFile::fake()->createWithContent('test.txt', 'bytes')), 'attachment'));
     $scope = resolve(DataScopeFactory::class)->forCurrentPrincipal($context->tenant);
-    $action = collect(resolve(MediaModuleReferences::class)->scan(new ModuleRef('axiomasoft/corex-media'), $scope, null)->actions)->firstWhere('resourceId', $file->id);
+    $action = collect(resolve(MediaModuleReferences::class)->scan(new ModuleRef('corex/media'), $scope, null)->actions)->firstWhere('resourceId', $file->id);
     assert($action instanceof CleanupAction);
 
     return [$context, $file, $scope, $action];

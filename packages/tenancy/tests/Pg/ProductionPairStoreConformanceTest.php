@@ -24,11 +24,11 @@ beforeEach(function (): void {
     DB::statement('DROP SCHEMA IF EXISTS public CASCADE');
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
-    $this->migrateSchemaSets(['axiomasoft/corex:tenant', 'axiomasoft/corex-tenancy:tenant'], 'pgsql');
+    $this->migrateSchemaSets(['corex/core:tenant', 'corex/tenancy:tenant'], 'pgsql');
 
     // Rollback guards belong to each table; schema construction still uses the registry.
     $this->membershipMigrations = [];
-    $set = resolve(SchemaSets::class)->get('axiomasoft/corex-tenancy:tenant');
+    $set = resolve(SchemaSets::class)->get('corex/tenancy:tenant');
     foreach (glob($set->path.'/*_create_tnt_membership_*.php') as $file) {
         /** @var Migration $migration */
         $migration = require $file;

@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-search-custom-fields",
+    "package": "corex/search-custom-fields",
     "symbols": {
         "CoreX\\SearchCustomFields\\Invalidation\\Contracts\\FieldSearchSubscriber": {
             "kind": "interface",

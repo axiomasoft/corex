@@ -3,10 +3,10 @@
 Guarded tool runtime for CoreX operations: schemas, contract hash and MCP projection.
 
 ```bash
-composer require axiomasoft/corex-tools
+composer require corex/tools
 ```
 
-Requires PHP 8.4 and Laravel 13. An operations extension: it builds on axiomasoft/corex-operations and requires its runtime. Handlers and request context use the kernel `CoreX\Invocation` contracts.
+Requires PHP 8.4 and Laravel 13. An operations extension: it builds on corex/operations and requires its runtime. Handlers and request context use the kernel `CoreX\Invocation` contracts.
 
 ## Configuration
 

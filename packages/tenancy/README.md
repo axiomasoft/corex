@@ -1,15 +1,15 @@
-# axiomasoft/corex-tenancy
+# corex/tenancy
 
 CoreX account/workspace metadata, membership, domain identification and account lifecycle
-orchestration. Isolation is executed by **axiomasoft/tenant**. Physical resources belong to
-the host-selected owner, normally `axiomasoft/tenant-postgres`; CoreX does not switch
+orchestration. Isolation is executed by **tenant/core**. Physical resources belong to
+the host-selected owner, normally `tenant/postgres`; CoreX does not switch
 connections, clone databases, run `pg_dump` or execute database deletion.
 
 ## Installation
 
 Configure the application's [ecosystem dependency channel](../../docs/architecture/ecosystem-dependencies.md),
-then require `axiomasoft/corex-tenancy:^2.0`. Choose the matching
-`axiomasoft/tenant-laravel` and physical-owner adapter in the host; these are optional
+then require `corex/tenancy:^2.0`. Choose the matching
+`tenant/laravel` and physical-owner adapter in the host; these are optional
 host dependencies, not a bundled deployment profile. CoreX's provider is discovered
 by Laravel. Publish domain options with `php artisan vendor:publish --tag=corex-tenancy-config`.
 
@@ -24,7 +24,7 @@ does not create physical resources or choose trusted tenant mappings.
 Bind these contracts before invoking tenant operations:
 
 - `Tenant\Contracts\Runtime\TenantRuntime`: the single executor shared by the application.
-  `axiomasoft/tenant-laravel` composes the executor and guarded Laravel facilities.
+  `tenant/laravel` composes the executor and guarded Laravel facilities.
 - `CoreX\Tenancy\Runtime\Contracts\AccountIsolationMapper`: translates a trusted account
   and workspace into a Tenant `Selection`, and projects its verified `ContextState`.
 - `CoreX\Tenancy\Provisioning\Contracts\AccountResources`: physical provision, export,

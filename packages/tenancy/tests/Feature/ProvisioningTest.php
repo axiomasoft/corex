@@ -21,7 +21,7 @@ beforeEach(function (): void {
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
 
-    $this->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    $this->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
 
     // Golden-template fixture: a real (tiny) database with data, set as a
     // Postgres template so `CREATE DATABASE … TEMPLATE` can clone it.

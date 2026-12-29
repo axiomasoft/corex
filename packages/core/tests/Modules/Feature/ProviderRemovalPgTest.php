@@ -29,7 +29,7 @@ it('requires the current operator and every deployment owner before promoting a 
         $contexts->initialize(new AccountRef('fleet', 'fleet', 'active', [], []));
         $scope = WorkScopeFixture::install($this->app, principalId: 'fleet-operator')->scope();
         $gate = resolve(ProviderRemovalGate::class);
-        $provider = new ModuleRef('axiomasoft/corex-search-custom-fields');
+        $provider = new ModuleRef('corex/search-custom-fields');
         $installed = new PlanDigest(hash('sha256', 'installed'));
         $proposed = new PlanDigest(hash('sha256', 'proposed'));
         $granted = true;

@@ -72,7 +72,7 @@ beforeEach(function (): void {
     departmentsPg()->statement('CREATE SCHEMA public');
     DB::purge(DEPARTMENTS_TEST_CONNECTION);
 
-    $this->migrateSchemaSets(['axiomasoft/corex:tenant'], DEPARTMENTS_TEST_CONNECTION);
+    $this->migrateSchemaSets(['corex/core:tenant'], DEPARTMENTS_TEST_CONNECTION);
 });
 
 it('reparents the whole subtree in EXACTLY ONE UPDATE (query count)', function (): void {

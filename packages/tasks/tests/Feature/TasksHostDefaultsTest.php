@@ -54,13 +54,13 @@ it('inventories every table the package migrations create', function (): void {
     $declared = $references->moduleTables();
     sort($declared);
 
-    expect($references->owner())->toBe('axiomasoft/corex-tasks')
+    expect($references->owner())->toBe('corex/tasks')
         ->and($created)->not->toBeEmpty()
         ->and($declared)->toBe($created);
 });
 
 it('scans every declared table against the live schema without blockers', function (): void {
-    $page = resolve(TaskModuleReferences::class)->scan(new ModuleRef('axiomasoft/corex-tasks'), $this->workScope, null);
+    $page = resolve(TaskModuleReferences::class)->scan(new ModuleRef('corex/tasks'), $this->workScope, null);
 
     expect($page->blockers)->toBe([])
         ->and($page->revision)->toMatch('/\A[0-9a-f]{64}\z/');

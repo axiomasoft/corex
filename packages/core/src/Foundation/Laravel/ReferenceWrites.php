@@ -65,7 +65,7 @@ final class ReferenceWrites
     public static function enlistFeatureDefault(ConnectionInterface $db, FeatureFlagDefinition $def): void
     {
         $scope = ReferenceWrites::current();
-        $producer = new ModuleRef('axiomasoft/corex');
+        $producer = new ModuleRef('corex/core');
         $refs = ReferenceWrites::targets(scope: $scope, producer: $producer->package, kind: 'feature-default', witness: ['package' => $def->module, 'payload' => $def->payload]);
         $app = ApplicationLocator::current();
         $admission = $app->make(ReferenceAdmission::class);

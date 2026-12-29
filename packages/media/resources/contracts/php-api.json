@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-media",
+    "package": "corex/media",
     "symbols": {
         "CoreX\\Media\\Attachments\\Contracts\\MediaAttachments": {
             "kind": "interface",

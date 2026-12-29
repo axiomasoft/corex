@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-operations",
+    "package": "corex/operations",
     "symbols": {
         "CoreX\\Operations\\Authorization\\Contracts\\ClientScopeAuthorizer": {
             "kind": "interface",

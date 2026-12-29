@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-scheduler",
+    "package": "corex/scheduler",
     "symbols": {
         "CoreX\\Scheduler\\Laravel\\WakeupBindingsRegistrar": {
             "kind": "class",

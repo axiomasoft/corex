@@ -133,9 +133,9 @@ final class WebhookLoadContourIntegrationTest extends TestCase
         try {
             $this->selectSchema('api_budget_stub', 'sqlite', ':memory:', 'api_p1420_tenant', 'pgsql', $database);
 
-            $this->migrateSchemaSets(['axiomasoft/corex-webhooks:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
+            $this->migrateSchemaSets(['corex/webhooks:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
             $connection = DB::connection('api_p1420_tenant');
-            $core = resolve(SchemaSets::class)->get('axiomasoft/corex:tenant');
+            $core = resolve(SchemaSets::class)->get('corex/core:tenant');
             $inbox = $core->path.'/2026_10_01_010130_create_sys_inbox_messages.php';
             self::assertFileExists($inbox);
             $migrator = resolve(Migrator::class);
@@ -284,7 +284,7 @@ final class WebhookLoadContourIntegrationTest extends TestCase
         $this->configureSqlite('api_tenant');
         $this->selectSchema('api_budget_stub', 'sqlite', ':memory:', 'api_tenant', 'sqlite', ':memory:');
 
-        $this->migrateSchemaSets(['axiomasoft/corex-webhooks:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
+        $this->migrateSchemaSets(['corex/webhooks:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
         $connection = DB::connection('api_tenant');
         $account = new AccountRef('account-1', 'account', 'active', [], []);
         $contexts = new ContextFixture;

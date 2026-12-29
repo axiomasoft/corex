@@ -32,7 +32,7 @@ final class MediaInventory implements LifecycleInventory, ReferenceOwners
             foreach ($relations as $relation) {
                 foreach ($db->table($relation)->pluck('id') as $id) {
                     $control->table('scenario_effect_origins')->insert(['physical' => $role, 'relation' => $relation, 'record' => $id,
-                        'producer' => 'axiomasoft/corex-tenancy', 'owners' => json_encode(['axiomasoft/corex-tenancy'])]);
+                        'producer' => 'corex/tenancy', 'owners' => json_encode(['corex/tenancy'])]);
                 }
             }
 
@@ -55,7 +55,7 @@ final class MediaInventory implements LifecycleInventory, ReferenceOwners
         $id = DB::table('aut_direct_grants')->where(['principal_type' => 'user', 'principal_id' => $scope->principalId,
             'permission_key' => 'app.'.Effects::ENTITY.'.read'])->whereNull('revoked_at')->sole()->id;
         Scenario::connection('control')->table('scenario_effect_origins')->insertOrIgnore(['physical' => $site, 'relation' => 'aut_direct_grants',
-            'record' => $id, 'producer' => 'axiomasoft/corex-access', 'owners' => json_encode(['axiomasoft/corex-access', Effects::MODULE])]);
+            'record' => $id, 'producer' => 'corex/access', 'owners' => json_encode(['corex/access', Effects::MODULE])]);
     }
 
     public function resolve(DataScope $scope, string $producer, string $kind, array $witness): array
@@ -90,7 +90,7 @@ final class MediaInventory implements LifecycleInventory, ReferenceOwners
 
     public function owners(DataScope $scope, ModuleRef $target): array
     {
-        return ['axiomasoft/packman-panels'];
+        return ['packman/panels'];
     }
 
     public function revision(DataScope $operator, ModuleRef $target): string

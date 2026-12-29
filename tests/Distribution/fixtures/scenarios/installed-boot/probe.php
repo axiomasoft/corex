@@ -16,7 +16,7 @@ if (! $app->configurationIsCached() || ! isset($app->getLoadedProviders()[CoreSe
     throw new RuntimeException('Cached Laravel configuration or CoreX provider is missing.');
 }
 
-if (InstalledVersions::isInstalled('axiomasoft/corex-tenancy')) {
+if (InstalledVersions::isInstalled('corex/tenancy')) {
     throw new RuntimeException('The bare consumer installed Tenancy.');
 }
 
@@ -41,7 +41,7 @@ echo json_encode([
     'assertions' => 5,
     'backend' => $pdo->query('SELECT sqlite_version()')->fetchColumn(),
     'connection' => $connection->getDatabaseName(),
-    'refs' => [InstalledVersions::getReference('axiomasoft/corex')],
+    'refs' => [InstalledVersions::getReference('corex/core')],
     'before' => $before,
     'after' => $after,
 ], JSON_THROW_ON_ERROR);

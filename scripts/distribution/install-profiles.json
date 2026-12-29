@@ -9,24 +9,24 @@
   "profiles": [
     {
       "id": "bare-single",
-      "packages": ["axiomasoft/corex"],
+      "packages": ["corex/core"],
       "database": "sqlite-single",
       "http": false,
       "forbid": [
-        {"package": "axiomasoft/corex-tenancy", "name": "tenancy"},
-        {"package": "axiomasoft/corex-search-meilisearch", "name": "Meilisearch"},
-        {"package": "axiomasoft/corex-search-intl", "name": "Search Intl"}
+        {"package": "corex/tenancy", "name": "tenancy"},
+        {"package": "corex/search-meilisearch", "name": "Meilisearch"},
+        {"package": "corex/search-intl", "name": "Search Intl"}
       ]
     },
     {
       "id": "modular-single",
       "packages": [
-        "axiomasoft/corex",
-        "axiomasoft/corex-access",
-        "axiomasoft/corex-custom-fields",
-        "axiomasoft/corex-search",
-        "axiomasoft/corex-import-export",
-        "axiomasoft/corex-workflow"
+        "corex/core",
+        "corex/access",
+        "corex/custom-fields",
+        "corex/search",
+        "corex/import-export",
+        "corex/workflow"
       ],
       "database": "sqlite-single",
       "http": true,
@@ -35,10 +35,10 @@
     {
       "id": "modular-multi",
       "packages": [
-        "axiomasoft/corex",
-        "axiomasoft/corex-tenancy",
-        "axiomasoft/corex-custom-fields",
-        "axiomasoft/corex-workflow"
+        "corex/core",
+        "corex/tenancy",
+        "corex/custom-fields",
+        "corex/workflow"
       ],
       "database": "postgres-two",
       "http": true,
@@ -47,11 +47,11 @@
     {
       "id": "worker-only",
       "packages": [
-        "axiomasoft/corex",
-        "axiomasoft/corex-scheduler",
-        "axiomasoft/corex-workflow",
-        "axiomasoft/corex-tasks",
-        "axiomasoft/corex-recurring-tasks"
+        "corex/core",
+        "corex/scheduler",
+        "corex/workflow",
+        "corex/tasks",
+        "corex/recurring-tasks"
       ],
       "database": "sqlite-single",
       "http": false,
@@ -59,12 +59,12 @@
     },
     {
       "id": "search-portable",
-      "packages": ["axiomasoft/corex", "axiomasoft/corex-search", "axiomasoft/corex-search-intl"],
+      "packages": ["corex/core", "corex/search", "corex/search-intl"],
       "database": "sqlite-single",
       "http": false,
-      "remove": ["axiomasoft/corex-search-intl"],
+      "remove": ["corex/search-intl"],
       "forbid": [
-        {"package": "axiomasoft/corex-search-meilisearch", "name": "Meilisearch"}
+        {"package": "corex/search-meilisearch", "name": "Meilisearch"}
       ]
     },
     {
@@ -76,28 +76,28 @@
     },
     {
       "id": "operations-standalone",
-      "packages": ["axiomasoft/corex-operations"],
+      "packages": ["corex/operations"],
       "database": "sqlite-single",
       "http": true,
       "forbid": [
-        {"package": "axiomasoft/corex-import-export", "name": "ImportExport"}
+        {"package": "corex/import-export", "name": "ImportExport"}
       ]
     },
     {
       "id": "search-fields",
-      "packages": ["axiomasoft/corex-search", "axiomasoft/corex-custom-fields"],
+      "packages": ["corex/search", "corex/custom-fields"],
       "search_custom_fields": "absent",
       "database": "sqlite-single",
       "http": false,
       "forbid": [
-        {"package": "axiomasoft/corex-search-intl", "name": "Search Intl"},
-        {"package": "axiomasoft/corex-search-meilisearch", "name": "Meilisearch"},
-        {"package": "axiomasoft/corex-search-custom-fields", "name": "Search Custom Fields"}
+        {"package": "corex/search-intl", "name": "Search Intl"},
+        {"package": "corex/search-meilisearch", "name": "Meilisearch"},
+        {"package": "corex/search-custom-fields", "name": "Search Custom Fields"}
       ]
     },
     {
       "id": "search-fields-disabled",
-      "packages": ["axiomasoft/corex-search-custom-fields"],
+      "packages": ["corex/search-custom-fields"],
       "search_custom_fields": "disabled",
       "database": "sqlite-single",
       "http": false,
@@ -105,7 +105,7 @@
     },
     {
       "id": "search-fields-enabled",
-      "packages": ["axiomasoft/corex-search-custom-fields"],
+      "packages": ["corex/search-custom-fields"],
       "search_custom_fields": "enabled",
       "database": "sqlite-single",
       "http": false,
@@ -113,49 +113,49 @@
     },
     {
       "id": "recurring-tasks-standalone",
-      "packages": ["axiomasoft/corex-recurring-tasks"],
+      "packages": ["corex/recurring-tasks"],
       "tasks_workflow": "absent",
       "database": "sqlite-single",
       "http": false,
       "forbid": [
-        {"package": "axiomasoft/corex-workflow", "name": "corex-workflow"},
-        {"package": "axiomasoft/corex-tasks-workflow", "name": "corex-tasks-workflow"}
+        {"package": "corex/workflow", "name": "corex-workflow"},
+        {"package": "corex/tasks-workflow", "name": "corex-tasks-workflow"}
       ]
     },
     {
       "id": "tasks-workflow-absent",
-      "packages": ["axiomasoft/corex-tasks", "axiomasoft/corex-workflow"],
+      "packages": ["corex/tasks", "corex/workflow"],
       "tasks_workflow": "absent",
       "database": "sqlite-single",
       "http": false,
       "forbid": [
-        {"package": "axiomasoft/corex-tasks-workflow", "name": "corex-tasks-workflow"},
-        {"package": "axiomasoft/corex-recurring-tasks", "name": "corex-recurring-tasks"}
+        {"package": "corex/tasks-workflow", "name": "corex-tasks-workflow"},
+        {"package": "corex/recurring-tasks", "name": "corex-recurring-tasks"}
       ]
     },
     {
       "id": "tasks-workflow-disabled",
-      "packages": ["axiomasoft/corex-tasks-workflow"],
+      "packages": ["corex/tasks-workflow"],
       "tasks_workflow": "disabled",
       "database": "sqlite-single",
       "http": false,
       "forbid": [
-        {"package": "axiomasoft/corex-recurring-tasks", "name": "corex-recurring-tasks"}
+        {"package": "corex/recurring-tasks", "name": "corex-recurring-tasks"}
       ]
     },
     {
       "id": "tasks-workflow-enabled",
-      "packages": ["axiomasoft/corex-tasks-workflow"],
+      "packages": ["corex/tasks-workflow"],
       "tasks_workflow": "enabled",
       "database": "sqlite-single",
       "http": false,
       "forbid": [
-        {"package": "axiomasoft/corex-recurring-tasks", "name": "corex-recurring-tasks"}
+        {"package": "corex/recurring-tasks", "name": "corex-recurring-tasks"}
       ]
     },
     {
       "id": "tasks-workflow-recurring",
-      "packages": ["axiomasoft/corex-recurring-tasks", "axiomasoft/corex-tasks-workflow"],
+      "packages": ["corex/recurring-tasks", "corex/tasks-workflow"],
       "tasks_workflow": "enabled",
       "database": "sqlite-single",
       "http": false,
@@ -163,17 +163,17 @@
     },
     {
       "id": "search-meilisearch",
-      "packages": ["axiomasoft/corex-search", "axiomasoft/corex-search-meilisearch"],
+      "packages": ["corex/search", "corex/search-meilisearch"],
       "database": "sqlite-single",
       "http": false,
       "forbid": [
-        {"package": "axiomasoft/corex-custom-fields", "name": "Custom Fields"}
+        {"package": "corex/custom-fields", "name": "Custom Fields"}
       ]
     },
     {
       "id": "flex-crm",
       "product": "flex/crm",
-      "packages": ["axiomasoft/corex", "axiomasoft/corex-intl"],
+      "packages": ["corex/core", "corex/intl"],
       "database": "sqlite-single",
       "http": true,
       "forbid": []

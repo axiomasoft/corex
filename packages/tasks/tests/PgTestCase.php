@@ -40,7 +40,7 @@ abstract class PgTestCase extends TasksTestCase
 
     protected function migrateTasks(): int
     {
-        $this->migrateSchemaSets(['axiomasoft/corex-tasks:tenant'], 'pgsql');
+        $this->migrateSchemaSets(['corex/tasks:tenant'], 'pgsql');
 
         return 0;
     }

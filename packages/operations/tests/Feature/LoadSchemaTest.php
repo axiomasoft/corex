@@ -195,15 +195,15 @@ final class LoadSchemaTest extends TestCase
     /** @return array{string, string, string} */
     private function migrateAll(bool $includeBudget = true): array
     {
-        $budget = 'axiomasoft/corex-operations:budget';
-        $bulk = 'axiomasoft/corex-operations:tenant';
-        $webhook = 'axiomasoft/corex-webhooks:tenant';
+        $budget = 'corex/operations:budget';
+        $bulk = 'corex/operations:tenant';
+        $webhook = 'corex/webhooks:tenant';
 
         if ($includeBudget) {
-            $this->migrateSchemaSets(['axiomasoft/corex-operations:budget']);
+            $this->migrateSchemaSets(['corex/operations:budget']);
         }
-        $this->migrateSchemaSets(['axiomasoft/corex-operations:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
-        $this->migrateSchemaSets(['axiomasoft/corex-webhooks:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
+        $this->migrateSchemaSets(['corex/operations:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
+        $this->migrateSchemaSets(['corex/webhooks:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
 
         return [$budget, $bulk, $webhook];
     }

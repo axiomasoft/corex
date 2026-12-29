@@ -13,7 +13,7 @@ use Packman\Modules\Data\Extenders\Workflow;
 #[Internal]
 final class TaskCompletionTrigger
 {
-    public const string MODULE = 'axiomasoft/corex-tasks';
+    public const string MODULE = 'corex/tasks';
 
     public const string ENTITY = 'tsk.task';
 

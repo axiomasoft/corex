@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-recurring-tasks",
+    "package": "corex/recurring-tasks",
     "symbols": {
         "CoreX\\RecurringTasks\\Contracts\\TaskRecurrenceCommand": {
             "kind": "interface",

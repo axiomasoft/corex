@@ -29,7 +29,7 @@
                 "value": "pseudonymous"
             },
             "name": "fields.schema.changed",
-            "owner": "axiomasoft/corex-custom-fields",
+            "owner": "corex/custom-fields",
             "version": 2
         },
         "fields.schema.requested.v2": {
@@ -48,7 +48,7 @@
                 "value": "pseudonymous"
             },
             "name": "fields.schema.requested",
-            "owner": "axiomasoft/corex-custom-fields",
+            "owner": "corex/custom-fields",
             "version": 2
         },
         "fields.values.changed.v2": {
@@ -67,7 +67,7 @@
                 "value": "pseudonymous"
             },
             "name": "fields.values.changed",
-            "owner": "axiomasoft/corex-custom-fields",
+            "owner": "corex/custom-fields",
             "version": 2
         }
     }

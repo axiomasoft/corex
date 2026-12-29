@@ -1,11 +1,11 @@
-# axiomasoft/corex-search-custom-fields
+# corex/search-custom-fields
 
 Projects effective Custom Fields into CoreX Search and forwards committed owner facts to Search. Fields are addressed by stable field ID. Run ordinary field reads and updates through Custom Fields.
 
 ## Installation
 
 ```bash
-composer require axiomasoft/corex-search-custom-fields
+composer require corex/search-custom-fields
 ```
 
 Laravel discovers the bridge provider. Apply the Core, Custom Fields and Search schema sets for the host.

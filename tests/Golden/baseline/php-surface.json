@@ -70058,7 +70058,7 @@
             },
             "MODULE": {
                 "type": "string",
-                "value": "axiomasoft/corex-tasks"
+                "value": "corex/tasks"
             }
         },
         "final": true,
@@ -74970,7 +74970,7 @@
         "constants": {
             "NAME": {
                 "type": "string",
-                "value": "axiomasoft/corex-tasks"
+                "value": "corex/tasks"
             }
         },
         "final": true,

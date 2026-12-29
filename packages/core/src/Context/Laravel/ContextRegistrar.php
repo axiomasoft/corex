@@ -89,7 +89,10 @@ final class ContextRegistrar implements PackageRegistrar
     #[Override]
     public function boot(Application $app): void
     {
-        Queue::createPayloadUsing(self::payloadHook(...));
+        Queue::createPayloadUsing(static function (string $connection, ?string $queue, array $payload): array {
+            /** @var array<string, mixed> $payload */
+            return self::payloadHook($payload);
+        });
         $events = $app->make(Dispatcher::class);
 
         // A transport failure skips Octane's OperationTerminated. Clear the root that its next sandbox will clone.
@@ -103,7 +106,7 @@ final class ContextRegistrar implements PackageRegistrar
 
     /** @param array<string,mixed> $payload
      * @return array<string,mixed> */
-    private static function payloadHook(string $connection, ?string $queue, array $payload): array
+    private static function payloadHook(array $payload): array
     {
         $container = Container::getInstance();
 

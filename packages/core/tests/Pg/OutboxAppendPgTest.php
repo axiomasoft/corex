@@ -16,7 +16,7 @@ beforeEach(function (): void {
     config(['database.default' => 'pgsql']);
     DB::statement('DROP SCHEMA IF EXISTS public CASCADE');
     DB::statement('CREATE SCHEMA public');
-    $this->migrateSchemaSets(['axiomasoft/corex:tenant'], 'pgsql');
+    $this->migrateSchemaSets(['corex/core:tenant'], 'pgsql');
 
     messagingWorkScope();
     outboxAppendBindRegistry(outboxAppendDeclaredContract());

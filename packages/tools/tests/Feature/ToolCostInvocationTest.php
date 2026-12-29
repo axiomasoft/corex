@@ -89,7 +89,7 @@ final class ToolCostInvocationTest extends TestCase
         $this->tenants->initialize(new AccountRef('account-a', 'account-a', 'active', [], []));
         $this->principal = new IdentityFixture;
         Schema::dropIfExists('sys_api_idempotency');
-        resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex-operations:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
+        resolve(SchemaMigrator::class)->migrateSets(['corex/operations:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
     }
 
     protected function tearDown(): void
@@ -202,7 +202,7 @@ final class ToolCostInvocationTest extends TestCase
             ],
         ]);
         $connection = DB::connection('api_budget_admission');
-        resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex-operations:budget'], null);
+        resolve(SchemaMigrator::class)->migrateSets(['corex/operations:budget'], null);
 
         return InvocationFixtures::sqlBudget(
             connection: $connection,

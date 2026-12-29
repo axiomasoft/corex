@@ -77,7 +77,7 @@ final class SubmitBulkOperation implements OperationAcceptance, OperationHandler
             rowLimit: min($draft->rowLimit, $this->limits->rowLimit), timeLimitSeconds: min($draft->timeLimitSeconds, $this->limits->timeLimitSeconds),
         );
         $this->app->make(BulkOwner::class)->admit($definition->context($scope));
-        $this->admission->enlist($scope, $connection, new ModuleRef('axiomasoft/corex-operations'), new ModuleRef($invocation->operation->module), ...BulkReferences::targets($definition));
+        $this->admission->enlist($scope, $connection, new ModuleRef('corex/operations'), new ModuleRef($invocation->operation->module), ...BulkReferences::targets($definition));
         $this->prepared = $definition;
         $this->context = $invocation->context;
 

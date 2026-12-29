@@ -90,9 +90,9 @@ beforeEach(function (): void {
         $table->string('name')->nullable();
     });
 
-    test()->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    test()->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
 
-    test()->migrateSchemaSets(['axiomasoft/corex:tenant'], 'pgsql');
+    test()->migrateSchemaSets(['corex/core:tenant'], 'pgsql');
 
     config(['queue.default' => 'sync']);
 });

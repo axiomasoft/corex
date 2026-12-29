@@ -131,7 +131,7 @@ it('runs schema claims and lifecycle through Packman while CoreX persists featur
     $files->makeDirectory($temporary.'/vendor/composer', 0700, true);
     $files->makeDirectory($temporary.'/bootstrap/cache', 0700, true);
     $metadata = json_decode(file_get_contents(dirname(__DIR__, 5).'/vendor/composer/installed.json'), true, flags: JSON_THROW_ON_ERROR);
-    $metadata['packages'] = array_values(array_filter($metadata['packages'], static fn (array $package): bool => in_array($package['name'], ['axiomasoft/corex', 'axiomasoft/packman-modules'], true)));
+    $metadata['packages'] = array_values(array_filter($metadata['packages'], static fn (array $package): bool => in_array($package['name'], ['corex/core', 'packman/modules'], true)));
     $metadata['packages'][] = [
         'name' => 'fixture/packman-integration', 'version' => '1.0.0', 'type' => 'packman-module',
         'extra' => ['packman' => ['module' => CoreXPackmanIntegrationModule::class]],
@@ -161,7 +161,7 @@ it('runs schema claims and lifecycle through Packman while CoreX persists featur
     try {
         expect(Artisan::call('modules:compile'))->toBe(0, Artisan::output());
         $schemas = resolve(SchemaMigrator::class);
-        $schemas->migrateSets(['axiomasoft/corex:tenant', 'axiomasoft/packman-modules:tenant'], 'pgsql');
+        $schemas->migrateSets(['corex/core:tenant', 'packman/modules:tenant'], 'pgsql');
         expect(Schema::hasTable('pmi_records'))->toBeFalse();
 
         $contexts = LocalWorkContexts::install($this->app);
@@ -465,7 +465,7 @@ it('serializes real reference writers across outer commits, rollbacks, process d
     $crashCoordinator = getenv('COREX_LIFECYCLE_COORDINATOR_CRASH') === '1';
     $contexts->initialize(new AccountRef($childSchema === false ? 'owner' : ($crashCoordinator ? 'coordinator' : 'crash'), 'owner', 'active', [], []));
     $scope = $host->scope();
-    $target = new ModuleRef('axiomasoft/corex');
+    $target = new ModuleRef('corex/core');
     $admission = resolve(ReferenceAdmission::class);
     $control = resolve(DatabaseScopeControl::class);
 

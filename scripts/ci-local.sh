@@ -8,23 +8,23 @@ trap 'git -C "$root" worktree remove --force "$copy"' EXIT
 cd "$copy"
 echo "ci-local: candidate $(git rev-parse HEAD), Laravel ${LARAVEL_VERSION:-default}"
 if [[ "${LARAVEL_VERSION:-}" == 12.* ]]; then
-    scripts/php84 composer require --dev 'pestphp/pest:^4.7' --no-update --no-interaction
+    scripts/php85 composer require --dev 'pestphp/pest:^4.7' --no-update --no-interaction
 fi
 update_args=(update --prefer-dist --no-interaction --no-progress)
 if [[ -n "${LARAVEL_VERSION:-}" ]]; then
     update_args+=(--with "illuminate/contracts:$LARAVEL_VERSION")
 fi
-scripts/php84 composer "${update_args[@]}"
-scripts/php84 python3 scripts/composer-with-snapshots.py --working-dir=packages/access update --prefer-dist --no-interaction --no-progress
+scripts/php85 composer "${update_args[@]}"
+scripts/php85 python3 scripts/composer-with-snapshots.py --working-dir=packages/access update --prefer-dist --no-interaction --no-progress
 if (( $# )); then
     "$@"
 else
-    scripts/php84 composer test:hermetic
-    scripts/php84 composer test:arch
-    scripts/php84 composer runtime-globals-gate
-    scripts/php84 composer config-cache-check
-    scripts/php84 composer configuration-reference
-    scripts/php84 composer php-api
-    scripts/php84 composer deps:analyse
-    scripts/php84 composer analyse:tests-lint
+    scripts/php85 composer test:hermetic
+    scripts/php85 composer test:arch
+    scripts/php85 composer runtime-globals-gate
+    scripts/php85 composer config-cache-check
+    scripts/php85 composer configuration-reference
+    scripts/php85 composer php-api
+    scripts/php85 composer deps:analyse
+    scripts/php85 composer analyse:tests-lint
 fi

@@ -155,11 +155,11 @@ beforeEach(function (): void {
     app()->instance(ProviderEffectLedger::class, $ledger);
     app()->instance(ScopeAdmission::class, $ledger);
     $ledger->register('index-account', new PhysicalBinding('index-install', 'index-owner', 1, 'incarnation', str_repeat('a', 64)));
-    $contract = new MessageContract('equipment.changed', 2, MessageClass::IntegrationEvent, 'axiomasoft/corex-search', PiiClass::Pseudonymous, 'search.index');
+    $contract = new MessageContract('equipment.changed', 2, MessageClass::IntegrationEvent, 'corex/search', PiiClass::Pseudonymous, 'search.index');
     $registry = Mockery::mock(MessageContractRegistry::class);
     $registry->shouldReceive('get')->with('equipment.changed', 2)->andReturn($contract);
     $registry->shouldReceive('get')->with('equipment.schema.changed', 2)->andReturn(
-        new MessageContract('equipment.schema.changed', 2, MessageClass::IntegrationEvent, 'axiomasoft/corex-search', PiiClass::Pseudonymous, 'search.index'));
+        new MessageContract('equipment.schema.changed', 2, MessageClass::IntegrationEvent, 'corex/search', PiiClass::Pseudonymous, 'search.index'));
     app()->instance(MessageContractRegistry::class, $registry);
 
     $migrations = glob(dirname(__DIR__, 2).'/database/migrations/tenant/*.php');
@@ -308,7 +308,7 @@ it('holds generation allocation through the caller commit and refuses a previous
     $observer = DB::connection('search_observer');
     expect($observer->getPdo())->not->toBe($owner->getPdo());
     $control = resolve(DatabaseScopeControl::class);
-    $search = new ModuleRef('axiomasoft/corex-search');
+    $search = new ModuleRef('corex/search');
     $plan = $this->runs->plan($this->scope, new RebuildInput($this->entity));
     $later = $this->runs->plan($this->scope, new RebuildInput($this->entity));
     $key = new OperationKey((string) Str::uuid7(), 1);

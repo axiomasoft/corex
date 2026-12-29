@@ -45,7 +45,7 @@ final readonly class CompleteTask implements CompleteTaskCommand
 
     private function complete(CompleteTaskData $data, TenantContext $context, Connection $connection): TaskReference
     {
-        ReferenceWrites::enlist(connection: $connection, scope: ReferenceWrites::current(), producer: 'axiomasoft/corex-tasks', kind: 'task-complete', witness: ['task' => $data->taskId]);
+        ReferenceWrites::enlist(connection: $connection, scope: ReferenceWrites::current(), producer: 'corex/tasks', kind: 'task-complete', witness: ['task' => $data->taskId]);
         $scope = $this->completion->scope(context: $context, connection: $connection);
         $task = $this->completion->lockTask(taskId: $data->taskId, scope: $scope, connection: $connection);
 

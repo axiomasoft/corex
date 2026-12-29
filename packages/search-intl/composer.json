@@ -1,14 +1,14 @@
 {
-    "name": "axiomasoft/corex-search-intl",
-    "description": "Optional localized projection glue between axiomasoft/corex-intl and axiomasoft/corex-search.",
+    "name": "corex/search-intl",
+    "description": "Optional localized projection glue between corex/intl and corex/search.",
     "type": "library",
     "license": "MIT",
     "require": {
-        "php": "^8.4",
-        "axiomasoft/corex": "^2.0@dev",
-        "axiomasoft/corex-intl": "^2.0@dev",
-        "axiomasoft/corex-search": "^2.0@dev",
-        "axiomasoft/packman": "^0.1",
+        "php": ">=8.5 <8.7",
+        "corex/core": "^2.0",
+        "corex/intl": "^2.0",
+        "corex/search": "^2.0",
+        "packman/core": "^0.1",
         "illuminate/support": "^13.0"
     },
     "require-dev": {
@@ -17,7 +17,7 @@
         "orchestra/testbench": "^11.3",
         "orchestra/testbench-core": "^11.5",
         "pestphp/pest": "^5.2",
-        "axiomasoft/packman-schema": "^0.1",
+        "packman/schema": "^0.1",
         "mockery/mockery": "^1.6"
     },
     "autoload": {
@@ -63,7 +63,7 @@
             "url": "../core",
             "options": {
                 "versions": {
-                    "axiomasoft/corex": "2.0.x-dev"
+                    "corex/core": "2.0.x-dev"
                 },
                 "reference": "config"
             }
@@ -73,7 +73,7 @@
             "url": "../intl",
             "options": {
                 "versions": {
-                    "axiomasoft/corex-intl": "2.0.x-dev"
+                    "corex/intl": "2.0.x-dev"
                 },
                 "reference": "config"
             }
@@ -83,7 +83,7 @@
             "url": "../search",
             "options": {
                 "versions": {
-                    "axiomasoft/corex-search": "2.0.x-dev"
+                    "corex/search": "2.0.x-dev"
                 },
                 "reference": "config"
             }

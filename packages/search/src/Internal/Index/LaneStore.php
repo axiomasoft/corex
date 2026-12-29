@@ -70,7 +70,7 @@ final readonly class LaneStore implements ActiveGenerations
         $identity = $this->laneIdentity(scope: $scope, entity: $entity);
 
         if ($create) {
-            ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'axiomasoft/corex-search', kind: 'search-lane', witness: ['entity' => $entity->value, 'backend' => $this->backend]);
+            ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'corex/search', kind: 'search-lane', witness: ['entity' => $entity->value, 'backend' => $this->backend]);
             $db->table(self::LANES)->insertOrIgnore($identity);
         }
 

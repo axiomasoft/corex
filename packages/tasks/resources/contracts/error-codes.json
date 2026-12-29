@@ -1,9 +1,9 @@
 {
     "schema": "packman-error-codes/1",
-    "package": "axiomasoft/corex-tasks",
+    "package": "corex/tasks",
     "codes": [
         {
-            "package": "axiomasoft/corex-tasks",
+            "package": "corex/tasks",
             "enum": "CoreX\\Tasks\\Errors\\Enums\\TasksErrorCode",
             "case": "InvalidPlanningDraft",
             "code": "tasks.invalid_planning_draft",
@@ -14,7 +14,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-tasks",
+            "package": "corex/tasks",
             "enum": "CoreX\\Tasks\\Errors\\Enums\\TasksErrorCode",
             "case": "PlanningConflict",
             "code": "tasks.planning_conflict",
@@ -25,7 +25,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-tasks",
+            "package": "corex/tasks",
             "enum": "CoreX\\Tasks\\Errors\\Enums\\TasksErrorCode",
             "case": "TasksModuleDisabled",
             "code": "tasks.tasks_module_disabled",

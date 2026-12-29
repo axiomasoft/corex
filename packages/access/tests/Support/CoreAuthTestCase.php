@@ -14,7 +14,7 @@ use Packman\Modules\ModulesServiceProvider;
 use Packman\Modules\Testing\ArrayEntityRegistry;
 
 /**
- * Testbench base wiring axiomasoft/corex and axiomasoft/corex-access.
+ * Testbench base wiring corex/core and corex/access.
  */
 abstract class CoreAuthTestCase extends Orchestra
 {

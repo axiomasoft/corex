@@ -1,6 +1,6 @@
-# axiomasoft/corex-search-intl
+# corex/search-intl
 
-Optional localized projection glue between `axiomasoft/corex-intl` and `axiomasoft/corex-search`. Disabled by default; no network or index work at boot.
+Optional localized projection glue between `corex/intl` and `corex/search`. Disabled by default; no network or index work at boot.
 
 ## Capabilities
 
@@ -14,7 +14,7 @@ Optional localized projection glue between `axiomasoft/corex-intl` and `axiomaso
 ## Installation
 
 ```bash
-composer require axiomasoft/corex-search-intl
+composer require corex/search-intl
 ```
 
 Enable explicitly in configuration:

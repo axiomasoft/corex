@@ -151,7 +151,7 @@ final readonly class SqlTaskRecurrenceMaterializer implements TaskRecurrenceComm
                 throw StaleMaterialization::restoreEpoch($series->id);
             }
 
-            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'axiomasoft/corex-recurring-tasks', kind: 'series', witness: ['series' => $series, 'template' => $payloadHash]);
+            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'corex/recurring-tasks', kind: 'series', witness: ['series' => $series, 'template' => $payloadHash]);
             $recurrenceWindow = $this->materializationWindow(
                 window: $window,
                 valueType: $decoded['set']->start->valueType,

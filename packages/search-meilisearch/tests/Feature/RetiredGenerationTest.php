@@ -93,7 +93,7 @@ final readonly class FixtureSearchRetirementHost implements IndexNamespaceExclus
 
     public function resolve(DataScope $scope, string $producer, string $kind, array $witness): array
     {
-        if ($producer !== 'axiomasoft/corex-search' || ! (($witness['record'] ?? null) === $this->lane
+        if ($producer !== 'corex/search' || ! (($witness['record'] ?? null) === $this->lane
             || ($witness['lane_key'] ?? null) === $this->lane || ($witness['uid'] ?? null) === $this->target->uid)) {
             throw new LogicException('Unknown retained search provenance.');
         }
@@ -173,7 +173,7 @@ it('retires only the approved real Meili allocation and retains its Search submi
     $files->makeDirectory($temp.'/vendor/composer', 0700, true);
     $files->makeDirectory($temp.'/bootstrap/cache', 0700, true);
     $metadata = json_decode($files->get(dirname(__DIR__, 4).'/vendor/composer/installed.json'), true, flags: JSON_THROW_ON_ERROR);
-    $metadata['packages'] = array_values(array_filter($metadata['packages'], static fn (array $p): bool => in_array($p['name'], ['axiomasoft/corex', 'axiomasoft/packman-modules', 'axiomasoft/corex-search'], true)));
+    $metadata['packages'] = array_values(array_filter($metadata['packages'], static fn (array $p): bool => in_array($p['name'], ['corex/core', 'packman/modules', 'corex/search'], true)));
     $name = 'fixture/search-retirement';
     $metadata['packages'][] = ['name' => $name, 'version' => '1.0.0', 'type' => 'packman-module', 'extra' => ['packman' => ['module' => FixtureSearchRetirementModule::class]]];
     $files->put($temp.'/vendor/composer/installed.json', json_encode($metadata, JSON_THROW_ON_ERROR));
@@ -186,7 +186,7 @@ it('retires only the approved real Meili allocation and retains its Search submi
     try {
         $this->app->forgetInstance(ModuleRegistry::class);
         expect(Artisan::call('modules:compile'))->toBe(0, Artisan::output());
-        resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex:tenant', 'axiomasoft/packman-modules:tenant', 'axiomasoft/corex-search:tenant'], 'pgsql');
+        resolve(SchemaMigrator::class)->migrateSets(['corex/core:tenant', 'packman/modules:tenant', 'corex/search:tenant'], 'pgsql');
         $contexts = LocalWorkContexts::install($this->app);
         $contexts->initialize(new AccountRef('A', 'account-a', 'active', [], []));
         $scope = WorkScopeFixture::install($this->app, principalId: 'operator')->scope();

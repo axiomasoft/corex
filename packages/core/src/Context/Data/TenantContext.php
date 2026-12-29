@@ -9,7 +9,7 @@ use Packman\Context\Contracts\ContextScopeInterface;
 
 /**
  * The current account/workspace pair a request or job runs under. Resolved
- * by axiomasoft/corex-tenancy; boxed installs get a constant singleton via
+ * by corex/tenancy; boxed installs get a constant singleton via
  * {@see SingleAccountResolver}.
  */
 #[Api(since: '1.0')]

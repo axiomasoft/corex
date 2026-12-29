@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-search",
+    "package": "corex/search",
     "symbols": {
         "CoreX\\Search\\Errors\\Enums\\SearchErrorCode": {
             "kind": "enum",

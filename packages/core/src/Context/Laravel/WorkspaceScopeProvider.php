@@ -12,8 +12,8 @@ use Packman\Attributes\SpiKind;
 /**
  * @corex-model-extension Names the Eloquent global scope for workspace-scoped models; adds no columns or relations.
  * Names the Eloquent global scope that isolates workspace-scoped rows.
- * Bound by axiomasoft/corex-tenancy; unbound ⇒ the install has no
- * workspaces, so consumers (axiomasoft/corex-access) apply no workspace scope.
+ * Bound by corex/tenancy; unbound ⇒ the install has no
+ * workspaces, so consumers (corex/access) apply no workspace scope.
  */
 #[Spi(kind: SpiKind::Implement, since: '1.0')]
 interface WorkspaceScopeProvider

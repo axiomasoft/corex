@@ -1,4 +1,4 @@
-# axiomasoft/corex-notifications
+# corex/notifications
 
 Durable, tenant-local notification inbox primitives for CoreX. The package stores an idempotent
 notification intent and a delivery record in the same transaction. It defaults to denying all
@@ -31,7 +31,7 @@ providers can add channel drivers and recipient resolution without changing the 
 
 When `corex-notifications.digest.enabled` is enabled, the package tags a
 `WakeupHandlerDefinition` (`corex.scheduling.wakeup-handlers`) and a `DueWakeupSource`
-(`corex.scheduling.due-sources`). It does not depend on `axiomasoft/corex-scheduler` and does not
+(`corex.scheduling.due-sources`). It does not depend on `corex/scheduler` and does not
 write `corex-scheduler.handlers`. An enabled digest without a bound `WakeupScheduler` is a
 configuration violation. The package registers the
 `notification.digest.v1` wakeup consumer. A digest freezes at most 100 notification IDs per
@@ -43,7 +43,7 @@ the admission boundary. Residual and late batches require an explicit builder ca
 checked before admission. Once admitted, the delivery is an immutable effect.
 ## Installation
 
-Install with `composer require axiomasoft/corex-notifications` through the approved CoreX channel. Apply the package-owned notification schema on the tenant connection and provide `NotificationPolicy` before exposing inbox or delivery actions. Schedule `corex:notifications:sweep` and `corex:notifications:prune` in an already trusted tenant context.
+Install with `composer require corex/notifications` through the approved CoreX channel. Apply the package-owned notification schema on the tenant connection and provide `NotificationPolicy` before exposing inbox or delivery actions. Schedule `corex:notifications:sweep` and `corex:notifications:prune` in an already trusted tenant context.
 
 ## Extension contracts
 

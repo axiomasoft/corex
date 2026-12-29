@@ -12,10 +12,10 @@
         "default_database": "control",
         "http": true,
         "packages": [
-          "axiomasoft/corex", "axiomasoft/corex-tenancy", "axiomasoft/corex-access",
-          "axiomasoft/corex-search", "axiomasoft/corex-scheduler"
+          "corex/core", "corex/tenancy", "corex/access",
+          "corex/search", "corex/scheduler"
         ],
-        "prerequisites": ["axiomasoft/tenant-laravel"]
+        "prerequisites": ["tenant/laravel"]
       }
     },
     "boxed": {
@@ -25,8 +25,8 @@
         "database_roles": ["control", "a"],
         "default_database": "a",
         "http": true,
-        "packages": ["axiomasoft/corex"],
-        "forbid": [{"package": "axiomasoft/corex-tenancy", "name": "Tenancy"}]
+        "packages": ["corex/core"],
+        "forbid": [{"package": "corex/tenancy", "name": "Tenancy"}]
       }
     }
   },

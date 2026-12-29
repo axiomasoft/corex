@@ -33,7 +33,7 @@ it('round-trips Ownable/WorkspaceScoped through CompiledRegistry::toArray()/from
         handle: 'axis.thing',
         model: Widget::class,
         table: 'axis_things',
-        module: 'corex/core-tests',
+        module: 'corex/tests',
         labelSingular: 'Thing',
         labelPlural: 'Things',
         capabilities: [Capability::Ownable, Capability::WorkspaceScoped, Capability::Auditable],

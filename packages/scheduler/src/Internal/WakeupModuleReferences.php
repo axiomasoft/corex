@@ -22,7 +22,7 @@ final readonly class WakeupModuleReferences implements ModuleTableReferences
 
     public function owner(): string
     {
-        return 'axiomasoft/corex-scheduler';
+        return 'corex/scheduler';
     }
 
     public function moduleTables(): array

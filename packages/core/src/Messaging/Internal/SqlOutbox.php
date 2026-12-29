@@ -51,7 +51,7 @@ final readonly class SqlOutbox implements Outbox
         }
 
         $contract->validateFact($message);
-        ReferenceWrites::enlist(connection: $connection, scope: $message->scope, producer: 'axiomasoft/corex', kind: 'outbox', witness: ['package' => $contract->owner, 'subject' => $message->subjectData(), 'contract' => $contract->id()]);
+        ReferenceWrites::enlist(connection: $connection, scope: $message->scope, producer: 'corex/core', kind: 'outbox', witness: ['package' => $contract->owner, 'subject' => $message->subjectData(), 'contract' => $contract->id()]);
         $key = [...MessageReceiptIdentity::logical($message->scope), 'source' => $message->source, 'message_id' => $message->messageId];
         $digest = $message->digest();
         $proof = $this->issuer->issue(scope: $message->scope, owner: MessageEnvelope::PROOF_OWNER, reference: $digest);

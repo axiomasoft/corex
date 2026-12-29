@@ -19,7 +19,7 @@
 - Add `ImportExportFactory::openImport()` / `openExport()` and typed session handles. The package owns initial job persistence, idempotent reopen and executor composition; callers use exported ports without importing internals or writing private tables.
 - Bind sessions to immutable request identity, trusted data scope and the active physical database. Execution and result reads reject scope/restore drift; import execution validates its mapping and refuses terminal jobs. Export manifests cannot cross job identities, and successful sealing completes the owning job.
 - Export actionable `SessionUnavailable`, `ImportUnavailable` and `ExportUnavailable` exceptions from the public exception namespace.
-- Breaking before release: Rename the package to `axiomasoft/corex-import-export`, namespace to `CoreX\ImportExport`, config to `corex-import-export`, and provider to `ImportExportServiceProvider`. Import/export of application records is distinct from infrastructure backup and restore.
+- Breaking before release: Rename the package to `corex/import-export`, namespace to `CoreX\ImportExport`, config to `corex-import-export`, and provider to `ImportExportServiceProvider`. Import/export of application records is distinct from infrastructure backup and restore.
 
 ## Unreleased — Packman runtime
 

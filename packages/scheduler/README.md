@@ -1,11 +1,11 @@
-# axiomasoft/corex-scheduler
+# corex/scheduler
 
-`axiomasoft/corex-scheduler` schedules durable, one-shot work at explicit UTC instants in the current tenant database. A producer
+`corex/scheduler` schedules durable, one-shot work at explicit UTC instants in the current tenant database. A producer
 stores an idempotent request in its current account database; `corex:scheduler:sweep` claims due
 requests and runs registered transactional handlers with a generation and lease.
 
-Recurrence rules belong to `axiomasoft/corex-recurrence`; recurring task creation belongs to
-`axiomasoft/corex-recurring-tasks`. This scheduler executes the resulting due requests. The host
+Recurrence rules belong to `corex/recurrence`; recurring task creation belongs to
+`corex/recurring-tasks`. This scheduler executes the resulting due requests. The host
 invokes the sweep command through its Laravel scheduler or process supervisor.
 
 The boxed mode uses one SQL connection and no Redis, root fan-out, workflow engine, or timezone
@@ -20,7 +20,7 @@ outbox.
 
 ## Installation
 
-Install with `composer require axiomasoft/corex-scheduler`. Apply the package-owned tenant wakeup schema, register handler kinds, and schedule `corex:scheduler:sweep` for each already trusted tenant connection. The package does not infer an account connection from a request payload.
+Install with `composer require corex/scheduler`. Apply the package-owned tenant wakeup schema, register handler kinds, and schedule `corex:scheduler:sweep` for each already trusted tenant connection. The package does not infer an account connection from a request payload.
 
 ## Extension contracts
 

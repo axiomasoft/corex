@@ -11,8 +11,8 @@ use Packman\Attributes\SpiKind;
 /**
  * Support impersonation. Boxed installs bind
  * {@see CoreX\Context\Internal\NullImpersonationService} because boxed installs have no grants. Cloud installs rebind to `DatabaseImpersonationService`
- * (axiomasoft/corex-tenancy). Lives in axiomasoft/corex. Its only consumer
- * is in Audit and must not import axiomasoft/corex-tenancy.
+ * (corex/tenancy). Lives in corex/core. Its only consumer
+ * is in Audit and must not import corex/tenancy.
  *
  * `start()` takes the authenticated staff identity (a leaked `grantId` alone cannot be tied to
  * its presenter), and `state()` is additive — `active()` keeps its exact

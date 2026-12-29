@@ -21,7 +21,7 @@ final class MediaModule extends ModuleDefinition implements WithSchema
     #[Override]
     public function manifest(): ModuleManifest
     {
-        return ModuleManifest::make('axiomasoft/corex-media')
+        return ModuleManifest::make('corex/media')
             ->title('Media')
             ->description('Tenant-scoped private media lifecycle primitives.')
             ->tablePrefix($this->tablePrefix());

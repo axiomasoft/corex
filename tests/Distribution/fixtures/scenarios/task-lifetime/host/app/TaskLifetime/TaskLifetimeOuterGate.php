@@ -19,7 +19,7 @@ final class TaskLifetimeOuterGate implements ModuleActivationGate
         $this->checks++;
         $decision = $this->next->check($ctx, $module, $edition);
 
-        if ($module === 'axiomasoft/corex-tasks' && $edition === 'outer-restricted') {
+        if ($module === 'corex/tasks' && $edition === 'outer-restricted') {
             return ModuleActivationDecision::deny('Outer edition restricted', 'outer-upgrade');
         }
 

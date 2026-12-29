@@ -49,7 +49,7 @@ final readonly class BulkDrafts implements BulkDraftFactory, BulkTargetResolver
             clientId: $client,
             extensionStamp: JsonDocuments::capture([
                 'transfer_fingerprint' => InputIdentity::fingerprint($input),
-                'owners' => $this->equipment() ? ['equipment/registry', 'axiomasoft/corex-import-export'] : [],
+                'owners' => $this->equipment() ? ['equipment/registry', 'corex/import-export'] : [],
             ]),
             inputRef: JsonDocuments::capture($input),
             rowLimit: $input['row_limit'] ?? ($input['kind'] === 'import' ? 1 : 2),

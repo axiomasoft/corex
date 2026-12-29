@@ -41,7 +41,7 @@ final readonly class DatabaseSchemaHeads implements SchemaHeads
         $row = (clone $query)->lock($lock)->first();
 
         if ($row === null) {
-            ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'axiomasoft/corex-custom-fields', kind: 'schema-head', witness: ['entity' => $entity->value, 'entries' => $declared->entries]);
+            ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'corex/custom-fields', kind: 'schema-head', witness: ['entity' => $entity->value, 'entries' => $declared->entries]);
             $digest = $declared->digest();
             $inserted = $db->table('sys_field_schema_heads')->insertOrIgnoreReturning([...$key, 'mapping' => SchemaRows::json($declared->entries),
                 'effective_revision' => $digest, 'mapping_digest' => $digest, 'manifest_digest' => $digest], ['entity'], ['account_id', 'account_incarnation', 'workspace_scope', 'entity']);

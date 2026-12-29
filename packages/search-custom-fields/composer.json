@@ -1,17 +1,17 @@
 {
-    "name": "axiomasoft/corex-search-custom-fields",
+    "name": "corex/search-custom-fields",
     "description": "Optional Custom Fields projection and committed fact subscriber for CoreX Search.",
     "type": "library",
     "license": "MIT",
     "require": {
-        "axiomasoft/corex": "^2.0@dev",
-        "axiomasoft/corex-custom-fields": "^2.0@dev",
-        "axiomasoft/corex-search": "^2.0@dev",
-        "axiomasoft/packman": "^0.1",
+        "corex/core": "^2.0",
+        "corex/custom-fields": "^2.0",
+        "corex/search": "^2.0",
+        "packman/core": "^0.1",
         "illuminate/contracts": "^13.0",
         "illuminate/database": "^13.0",
         "illuminate/support": "^13.0",
-        "php": "^8.4"
+        "php": ">=8.5 <8.7"
     },
     "autoload": {
         "psr-4": {
@@ -56,7 +56,7 @@
             "url": "../core",
             "options": {
                 "versions": {
-                    "axiomasoft/corex": "2.0.x-dev"
+                    "corex/core": "2.0.x-dev"
                 },
                 "reference": "config"
             }
@@ -66,7 +66,7 @@
             "url": "../custom-fields",
             "options": {
                 "versions": {
-                    "axiomasoft/corex-custom-fields": "2.0.x-dev"
+                    "corex/custom-fields": "2.0.x-dev"
                 },
                 "reference": "config"
             }
@@ -76,7 +76,7 @@
             "url": "../search",
             "options": {
                 "versions": {
-                    "axiomasoft/corex-search": "2.0.x-dev"
+                    "corex/search": "2.0.x-dev"
                 },
                 "reference": "config"
             }

@@ -21,7 +21,7 @@ use Stringable;
  * Eloquent-observer instance (created/updated/deleted/restored/forceDeleted)
  * for models exposed via EntityRegistry::byCapability(Auditable) — attached in
  * Packman\Modules\ModulesServiceProvider::boot(), not here: this package cannot
- * depend on axiomasoft/corex (axiomasoft/corex already requires axiomasoft/corex, a
+ * depend on corex/core (corex/core already requires corex/core, a
  * reverse dependency would cycle).
  *
  * @internal
@@ -150,7 +150,7 @@ final readonly class AuditObserver
 
     private static function isForceDeleting(Model $model): bool
     {
-        return method_exists($model, 'isForceDeleting') && $model->isForceDeleting();
+        return method_exists($model, 'isForceDeleting') && (bool) $model->isForceDeleting();
     }
 
     /** @return list<string> */

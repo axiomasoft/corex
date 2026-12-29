@@ -22,15 +22,15 @@
         "default_database": "control",
         "http": true,
         "packages": [
-          "axiomasoft/corex",
-          "axiomasoft/corex-tenancy",
-          "axiomasoft/corex-access",
-          "axiomasoft/corex-operations",
-          "axiomasoft/corex-tools",
-          "axiomasoft/corex-webhooks"
+          "corex/core",
+          "corex/tenancy",
+          "corex/access",
+          "corex/operations",
+          "corex/tools",
+          "corex/webhooks"
         ],
         "prerequisites": [
-          "axiomasoft/tenant-laravel"
+          "tenant/laravel"
         ],
         "host_require": {
           "opis/json-schema": "2.6.2"
@@ -226,13 +226,13 @@
         "default_database": "a",
         "http": true,
         "packages": [
-          "axiomasoft/corex",
-          "axiomasoft/corex-tools",
-          "axiomasoft/corex-webhooks",
-          "axiomasoft/corex-intl",
-          "axiomasoft/corex-search-intl",
-          "axiomasoft/corex-search-custom-fields",
-          "axiomasoft/corex-search-meilisearch"
+          "corex/core",
+          "corex/tools",
+          "corex/webhooks",
+          "corex/intl",
+          "corex/search-intl",
+          "corex/search-custom-fields",
+          "corex/search-meilisearch"
         ],
         "search_custom_fields": "enabled",
         "meilisearch": "1.16.0",

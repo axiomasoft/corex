@@ -1,12 +1,12 @@
-# axiomasoft/corex-search-meilisearch
+# corex/search-meilisearch
 
-An optional candidate adapter for `axiomasoft/corex-search`. Installing the package registers its drivers. Selecting the adapter uses the host's endpoint and credentials, the Search cluster identity, and the immutable UID of the current SQL generation.
+An optional candidate adapter for `corex/search`. Installing the package registers its drivers. Selecting the adapter uses the host's endpoint and credentials, the Search cluster identity, and the immutable UID of the current SQL generation.
 
 The adapter pages by opaque record position and supplies candidate identities for current owner hydration. Exact count and facets are unavailable in this profile.
 
 ## Installation
 
-Install the optional adapter with `composer require axiomasoft/corex-search-meilisearch` alongside `axiomasoft/corex-search`. Set `corex-search-meilisearch.host` and select the `meilisearch` driver in Search. Set `corex-search.cluster` to the identifier for that deployment.
+Install the optional adapter with `composer require corex/search-meilisearch` alongside `corex/search`. Set `corex-search-meilisearch.host` and select the `meilisearch` driver in Search. Set `corex-search.cluster` to the identifier for that deployment.
 
 Bind `MeilisearchCredentialProvider` to supply provider-enforced credentials for the exact generation UID. Supply search-only access for candidate queries, document and index mutation access for submissions, and index, settings, and task read access for verification. Provision credentials in the host or secrets service before use.
 

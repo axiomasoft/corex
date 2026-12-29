@@ -83,7 +83,7 @@ final readonly class SqlNotificationCenter implements NotificationCenter
 
         return $this->connection->transaction(function () use ($context, $scope, $input, $subject, $payload, $related, $channels, $identity, $digest): NotificationRef {
             $this->current->assert(scope: $scope, connection: $this->connection);
-            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'axiomasoft/corex-notifications', kind: 'notify', witness: ['source' => $identity, 'related' => $related, 'channels' => $channels]);
+            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'corex/notifications', kind: 'notify', witness: ['source' => $identity, 'related' => $related, 'channels' => $channels]);
 
             if (! $this->policy->allows(context: $context, action: NotificationAction::Notify, subject: $subject)) {
                 throw new NotificationAccessDenied('Notification delivery is denied.');

@@ -48,7 +48,7 @@ use Packman\Modules\Contracts\Registry\ModuleRegistry;
 
 const SERIES = 'installed-equipment-maintenance';
 const SCHEDULE = 'installed-equipment-schedule';
-const PACKAGES = ['equipment/registry', 'axiomasoft/corex-tasks', 'axiomasoft/corex-recurring-tasks', 'axiomasoft/corex-scheduler'];
+const PACKAGES = ['equipment/registry', 'corex/tasks', 'corex/recurring-tasks', 'corex/scheduler'];
 
 require getcwd().'/vendor/autoload.php';
 Scenario::boot();
@@ -65,7 +65,7 @@ switch ($mode) {
     case 'setup':
         FixtureSetup::install('product');
         $proof->same('asset_key', (new Equipment)->getKeyName(), 'Installed Equipment uses its actual string primary key.');
-        $proof->check(InstalledVersions::isInstalled('axiomasoft/corex-search-custom-fields'), 'The effective search-to-fields bridge is installed.');
+        $proof->check(InstalledVersions::isInstalled('corex/search-custom-fields'), 'The effective search-to-fields bridge is installed.');
         $db->getSchemaBuilder()->create('installed_equipment_series', static function (Blueprint $table): void {
             $table->string('id')->primary();
             $table->string('asset_key');
@@ -270,7 +270,7 @@ function readEquipmentTask(DataScope $scope, string $task): array
     $link = EquipmentTaskLink::query()->whereKey($task)->firstOrFail();
 
     if ($link->getAttribute('workspace_id') !== $scope->workspaceId
-        || ! app(ModuleRegistry::class)->isActive('axiomasoft/corex-tasks', $tenant)
+        || ! app(ModuleRegistry::class)->isActive('corex/tasks', $tenant)
         || ! app(DataScopeAuthorizer::class)->authorize(scope: $scope, record: new RecordRef('task-series', $link->getAttribute('series_id')), fields: new FieldSelection(['title']), use: FieldUse::Read)->allowed) {
         throw new AuthorizationException('The known task is unavailable in the current equipment scope.');
     }

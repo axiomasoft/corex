@@ -21,7 +21,7 @@ final readonly class TransferModuleReferences implements ModuleReferences
 
     public function owner(): string
     {
-        return 'axiomasoft/corex-import-export';
+        return 'corex/import-export';
     }
 
     public function scan(ModuleRef $module, DataScope $scope, ?ReferenceCursor $after): ReferencePage
