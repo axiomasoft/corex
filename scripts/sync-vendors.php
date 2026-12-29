@@ -391,6 +391,19 @@ function rewriteComposerManifest(
         });
     }
 
+    // Ensure canonical `<vendor>/core` packages declare their Packman error-prefix explicitly
+    // so ProblemDefinitions does not infer `core` instead of e.g. `chatom`.
+    if (str_ends_with($canonicalName, '/core') && ! isset($data['extra']['packman']['error-prefix'])) {
+        $vendorPrefix = explode('/', $canonicalName, 2)[0];
+        if (! isset($data['extra']) || ! is_array($data['extra'])) {
+            $data['extra'] = [];
+        }
+        if (! isset($data['extra']['packman']) || ! is_array($data['extra']['packman'])) {
+            $data['extra']['packman'] = [];
+        }
+        $data['extra']['packman']['error-prefix'] = $vendorPrefix;
+    }
+
     // Keep version clean and consistent for self.version sibling resolution.
     $data['license'] = 'MIT';
 

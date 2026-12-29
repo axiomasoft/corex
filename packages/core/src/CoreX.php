@@ -10,7 +10,7 @@ use Packman\Attributes\Api;
 /**
  * CoreX kernel metadata and runtime capability entry point.
  */
-#[Api(since: '2.0')]
+#[Api(since: '2.0.0')]
 final class CoreX
 {
     public const string VERSION = '2.0.0';

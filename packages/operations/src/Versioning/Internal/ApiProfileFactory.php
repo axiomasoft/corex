@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace CoreX\Operations\Versioning\Internal;
 
 use CoreX\Operations\Definition\Data\Operation;
+use CoreX\Operations\Definition\Internal\CanonicalRegistryFingerprint;
 use CoreX\Operations\Definition\Laravel\OperationFactory;
 use CoreX\Operations\Laravel\Support\ApiOptions;
 use CoreX\Operations\Validation\Laravel\JsonCanonical;
@@ -40,6 +41,8 @@ final class ApiProfileFactory implements ApiProfiles
         $operations = [];
         $seen = [];
 
+        $registryFingerprint = CanonicalRegistryFingerprint::of($registry);
+
         foreach ($declarations as $declaration) {
             $key = $declaration->version."\0".$declaration->operationId;
 
@@ -48,7 +51,7 @@ final class ApiProfileFactory implements ApiProfiles
             }
 
             $seen[$key] = true;
-            $operation = OperationFactory::fromDeclaration(api: $declaration, registryFingerprint: $registry->fingerprint);
+            $operation = OperationFactory::fromDeclaration(api: $declaration, registryFingerprint: $registryFingerprint);
 
             if ($operation->version !== $options->defaultVersion()->major && ! $this->declaresMajor(options: $options, major: $operation->version)) {
                 throw new InvalidArgumentException('profile: operation version is not a configured major');
@@ -78,7 +81,7 @@ final class ApiProfileFactory implements ApiProfiles
                 $operations,
             ),
             'options' => $options->publicProjection(),
-            'registryFingerprint' => $registry->fingerprint,
+            'registryFingerprint' => $registryFingerprint,
             'version' => $version->toArray(),
         ];
 
@@ -87,7 +90,7 @@ final class ApiProfileFactory implements ApiProfiles
             operations: $operations,
             capabilities: $capabilities,
             deprecations: $deprecations,
-            registryFingerprint: $registry->fingerprint,
+            registryFingerprint: $registryFingerprint,
             contractFingerprint: hash('sha256', JsonCanonical::encode($preimage)),
         );
     }

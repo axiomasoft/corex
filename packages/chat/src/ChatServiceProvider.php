@@ -25,7 +25,7 @@ use Override;
 use Packman\Attributes\Spi;
 use Packman\Attributes\SpiKind;
 
-#[Spi(kind: SpiKind::Call, since: '2.0')]
+#[Spi(kind: SpiKind::Call, since: '2.0.0')]
 final class ChatServiceProvider extends ServiceProvider
 {
     #[Override]

@@ -6,7 +6,7 @@ namespace CoreX\Chat\Data;
 
 use Packman\Attributes\Api;
 
-#[Api(since: '2.0')]
+#[Api(since: '2.0.0')]
 final readonly class ChatCapabilityReport
 {
     public function __construct(

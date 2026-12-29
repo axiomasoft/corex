@@ -15,14 +15,14 @@ use Chatom\Spaces\Data\SpaceView;
 use Chatom\Support\Data\Page;
 use Packman\Attributes\Api;
 
-#[Api(since: '2.0')]
+#[Api(since: '2.0.0')]
 interface ChatGateway
 {
     public function space(SpaceId $space): SpaceView;
 
     /**
      * @param  list<ActorRef>  $members
-     * @param  array<string, mixed>  $extraData
+     * @param  array<string, scalar|null>  $extraData
      */
     public function openChannel(
         SpaceId $space,

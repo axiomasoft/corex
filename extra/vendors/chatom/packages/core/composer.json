@@ -100,7 +100,8 @@
                 "Storage",
                 "Support",
                 "Telemetry"
-            ]
+            ],
+            "error-prefix": "chatom"
         },
         "laravel": {
             "providers": [

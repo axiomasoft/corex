@@ -209,15 +209,22 @@ it('treats an unrelated registry fingerprint change as the same work', function 
 });
 
 it('checks workflow triggers through the public Packman registry projection', function (): void {
-    $payload = CompiledRegistry::empty()->toArray();
-    $payload['extensions'] = [[
-        'point' => 'workflow.trigger', 'id' => 'corex/workflow:test.ticket:created',
-        'owner' => 'corex/workflow', 'ownerVersion' => '2.0.0', 'payload' => ['event' => 'created'],
-    ]];
-    $payload['fingerprint'] = CompiledRegistry::hashCanonical($payload['compiler'], $payload['modules'], $payload['extensions'], $payload['replacements']);
     $registry = Mockery::mock(ModuleRegistry::class);
     $registry->shouldReceive('isActive')->andReturnTrue();
-    $registry->shouldReceive('compiled')->andReturn(CompiledRegistry::fromArray($payload));
+    $registry->shouldReceive('compiled')->andReturn(new CompiledRegistry(
+        entities: [],
+        entityFields: [],
+        permissions: [],
+        api: [],
+        filament: [],
+        menu: [],
+        routes: [],
+        workflow: [],
+        extensions: [[
+            'point' => 'workflow.trigger', 'id' => 'corex/workflow:test.ticket:created',
+            'owner' => 'corex/workflow', 'ownerVersion' => '2.0.0', 'payload' => ['event' => 'created'],
+        ]],
+    ));
     $this->app->instance(ModuleRegistry::class, $registry);
     config(['corex-workflow.enforce_declarations' => true]);
     $this->app->forgetInstance(WorkflowOptions::class);

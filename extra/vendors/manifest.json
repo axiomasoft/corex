@@ -133,7 +133,7 @@
             },
             "digests": {
                 "chatom/attachments": "7a1a54cb5c3d320bdee0ad2d1e32735832636a0f9341aa94a8008b6824b4b091",
-                "chatom/core": "a2815973a9c618b1c846c2cb8d811501f0f65065fb6bb3e3e376f0c4ffca47d4",
+                "chatom/core": "97c8e6ba961fc36c3a9e0998f250d7575fff38ee8f7bec6c48e99e1f05ee14b3",
                 "chatom/forum": "17eb0784b26d94304dcbc791cfa218ba83bcbe9e83b6169bdc0e7bf66a6d234f",
                 "chatom/poll": "c6bec11037713fae2b0b207bed586bf9599992f396083aadf2fdd8a57c2a7465",
                 "chatom/testkit": "b3f6b6c175c51f331f49f7903ed22afd839dd40cd30a8945c8bd86cfac05823c",

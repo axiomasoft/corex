@@ -4,7 +4,49 @@ Generated from source by `scripts/php-api.php --write`; schema `php-api/1`.
 
 Attributes own membership. Members belong to this package; direct extends/implements/uses identify external sources. Full member signatures are in each package's `resources/contracts/php-api.json`.
 
-## axiomasoft/corex
+## corex/access
+
+[Member manifest](../../packages/access/resources/contracts/php-api.json)
+
+| Symbol | Layer | Since |
+|:--|:--|:--|
+| `CoreX\Access\AccessServiceProvider` | spi-call | 1.0 |
+| `CoreX\Access\Contracts\AccessChecker` | spi-implement | 1.0 |
+| `CoreX\Access\Contracts\RoleMatrixCompiler` | spi-implement | 1.0 |
+| `CoreX\Access\Data\RecordContext` | api | 1.0 |
+| `CoreX\Access\Enums\Scope` | api | 1.0 |
+| `CoreX\Access\Errors\Enums\AccessErrorCode` | api | 1.0 |
+| `CoreX\Access\Exceptions\ExactVisibilityUnavailable` | api | 1.0 |
+| `CoreX\Access\Exceptions\ScopeCapabilityMismatch` | api | 1.0 |
+| `CoreX\Access\Identity\Laravel\PrincipalUserProvider` | spi-call | 1.0 |
+| `CoreX\Access\Laravel\AccessBindingsRegistrar` | spi-call | 1.0 |
+| `CoreX\Access\Laravel\AccessIntegrationRegistrar` | spi-call | 1.0 |
+| `CoreX\Access\Laravel\AuthOptions` | spi-call | 1.0 |
+| `CoreX\Access\Laravel\PrincipalIdentity` | spi-call | 1.0 |
+| `CoreX\Access\Laravel\ScopeResolver` | spi-implement | 1.0 |
+| `CoreX\Access\Matrix\Contracts\EntityActivity` | spi-call | 1.0 |
+| `CoreX\Access\Matrix\Contracts\ScopeMapVersions` | spi-call | 1.0 |
+| `CoreX\Access\Matrix\Events\RoleMatrixCompiled` | api | 1.0 |
+| `CoreX\Access\Matrix\Laravel\MatrixPortBindings` | spi-call | 1.0 |
+| `CoreX\Access\Roles\Data\RoleMatrixEntry` | api | 1.0 |
+| `CoreX\Access\Roles\Data\RoleView` | api | 1.0 |
+| `CoreX\Access\Roles\DirectGrants` | api | 1.0 |
+| `CoreX\Access\Roles\Laravel\RoleMatrixData` | spi-call | 1.0 |
+| `CoreX\Access\Roles\Laravel\SystemRoleImmutable` | spi-call | 1.0 |
+| `CoreX\Access\Roles\RoleAdministration` | api | 1.0 |
+
+## corex/chat
+
+[Member manifest](../../packages/chat/resources/contracts/php-api.json)
+
+| Symbol | Layer | Since |
+|:--|:--|:--|
+| `CoreX\Chat\ChatServiceProvider` | spi-call | 2.0.0 |
+| `CoreX\Chat\Contracts\ChatCapabilities` | api | 2.0.0 |
+| `CoreX\Chat\Contracts\ChatGateway` | api | 2.0.0 |
+| `CoreX\Chat\Data\ChatCapabilityReport` | api | 2.0.0 |
+
+## corex/core
 
 [Member manifest](../../packages/core/resources/contracts/php-api.json)
 
@@ -83,6 +125,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\Context\Laravel\WorkQueueHandlers` | spi-call | 2.0.0 |
 | `CoreX\Context\Laravel\WorkspaceScopeProvider` | spi-implement | 1.0 |
 | `CoreX\CoreServiceProvider` | spi-call | 1.0 |
+| `CoreX\CoreX` | api | 2.0.0 |
 | `CoreX\Data\Contracts\DataScopeAuthorizer` | spi-implement | 2.0.0 |
 | `CoreX\Data\Contracts\DataScopeCodec` | spi-implement | 1.0 |
 | `CoreX\Data\Contracts\FieldUsePolicy` | spi-implement | 2.0.0 |
@@ -228,38 +271,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\Time\Laravel\TimeRegistrar` | spi-call | 1.0 |
 | `CoreX\Time\Testing\FrozenClock` | spi-call | 1.0 |
 
-## axiomasoft/corex-access
-
-[Member manifest](../../packages/access/resources/contracts/php-api.json)
-
-| Symbol | Layer | Since |
-|:--|:--|:--|
-| `CoreX\Access\AccessServiceProvider` | spi-call | 1.0 |
-| `CoreX\Access\Contracts\AccessChecker` | spi-implement | 1.0 |
-| `CoreX\Access\Contracts\RoleMatrixCompiler` | spi-implement | 1.0 |
-| `CoreX\Access\Data\RecordContext` | api | 1.0 |
-| `CoreX\Access\Enums\Scope` | api | 1.0 |
-| `CoreX\Access\Errors\Enums\AccessErrorCode` | api | 1.0 |
-| `CoreX\Access\Exceptions\ExactVisibilityUnavailable` | api | 1.0 |
-| `CoreX\Access\Exceptions\ScopeCapabilityMismatch` | api | 1.0 |
-| `CoreX\Access\Identity\Laravel\PrincipalUserProvider` | spi-call | 1.0 |
-| `CoreX\Access\Laravel\AccessBindingsRegistrar` | spi-call | 1.0 |
-| `CoreX\Access\Laravel\AccessIntegrationRegistrar` | spi-call | 1.0 |
-| `CoreX\Access\Laravel\AuthOptions` | spi-call | 1.0 |
-| `CoreX\Access\Laravel\PrincipalIdentity` | spi-call | 1.0 |
-| `CoreX\Access\Laravel\ScopeResolver` | spi-implement | 1.0 |
-| `CoreX\Access\Matrix\Contracts\EntityActivity` | spi-call | 1.0 |
-| `CoreX\Access\Matrix\Contracts\ScopeMapVersions` | spi-call | 1.0 |
-| `CoreX\Access\Matrix\Events\RoleMatrixCompiled` | api | 1.0 |
-| `CoreX\Access\Matrix\Laravel\MatrixPortBindings` | spi-call | 1.0 |
-| `CoreX\Access\Roles\Data\RoleMatrixEntry` | api | 1.0 |
-| `CoreX\Access\Roles\Data\RoleView` | api | 1.0 |
-| `CoreX\Access\Roles\DirectGrants` | api | 1.0 |
-| `CoreX\Access\Roles\Laravel\RoleMatrixData` | spi-call | 1.0 |
-| `CoreX\Access\Roles\Laravel\SystemRoleImmutable` | spi-call | 1.0 |
-| `CoreX\Access\Roles\RoleAdministration` | api | 1.0 |
-
-## axiomasoft/corex-custom-fields
+## corex/custom-fields
 
 [Member manifest](../../packages/custom-fields/resources/contracts/php-api.json)
 
@@ -314,7 +326,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\CustomFields\Values\Data\SetField` | api | 2.0.0 |
 | `CoreX\CustomFields\Values\Events\FieldValuesChanged` | api | 2.0.0 |
 
-## axiomasoft/corex-import-export
+## corex/import-export
 
 [Member manifest](../../packages/import-export/resources/contracts/php-api.json)
 
@@ -357,7 +369,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\ImportExport\Exceptions\SessionUnavailable` | api | 1.0 |
 | `CoreX\ImportExport\ImportExportServiceProvider` | spi-call | 1.0 |
 
-## axiomasoft/corex-intl
+## corex/intl
 
 [Member manifest](../../packages/intl/resources/contracts/php-api.json)
 
@@ -415,7 +427,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\Intl\Translation\Data\LocalizedText` | api | 1.0 |
 | `CoreX\Intl\Translation\Data\TranslationResult` | api | 1.0 |
 
-## axiomasoft/corex-media
+## corex/media
 
 [Member manifest](../../packages/media/resources/contracts/php-api.json)
 
@@ -452,7 +464,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\Media\MediaModule` | spi-call | 1.0 |
 | `CoreX\Media\MediaServiceProvider` | spi-call | 1.0 |
 
-## axiomasoft/corex-notifications
+## corex/notifications
 
 [Member manifest](../../packages/notifications/resources/contracts/php-api.json)
 
@@ -495,7 +507,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\Notifications\Preferences\Data\NotificationPreference` | api | 1.0 |
 | `CoreX\Notifications\Preferences\Data\PreferenceInput` | api | 1.0 |
 
-## axiomasoft/corex-operations
+## corex/operations
 
 [Member manifest](../../packages/operations/resources/contracts/php-api.json)
 
@@ -638,7 +650,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\Operations\Versioning\Data\DeprecationDescriptor` | api | 1.0 |
 | `CoreX\Operations\Versioning\Data\EffectiveCapability` | api | 1.0 |
 
-## axiomasoft/corex-panels
+## corex/panels
 
 [Member manifest](../../packages/panels/resources/contracts/php-api.json)
 
@@ -648,7 +660,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\Panels\Laravel\PanelContexts` | spi-call | 1.0 |
 | `CoreX\Panels\PanelsServiceProvider` | spi-call | 1.0 |
 
-## axiomasoft/corex-recurrence
+## corex/recurrence
 
 [Member manifest](../../packages/recurrence/resources/contracts/php-api.json)
 
@@ -671,7 +683,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\Recurrence\Laravel\RecurrenceFactory` | spi-call | 1.0 |
 | `CoreX\Recurrence\RecurrenceServiceProvider` | spi-call | 1.0 |
 
-## axiomasoft/corex-recurring-tasks
+## corex/recurring-tasks
 
 [Member manifest](../../packages/recurring-tasks/resources/contracts/php-api.json)
 
@@ -687,7 +699,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\RecurringTasks\Exceptions\UnsupportedMaterialization` | api | 1.0 |
 | `CoreX\RecurringTasks\RecurringTasksServiceProvider` | spi-call | 1.0 |
 
-## axiomasoft/corex-scheduler
+## corex/scheduler
 
 [Member manifest](../../packages/scheduler/resources/contracts/php-api.json)
 
@@ -698,7 +710,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\Scheduler\SchedulerServiceProvider` | spi-call | 1.0 |
 | `CoreX\Scheduler\Testing\WakeupFixtures` | spi-call | 1.0 |
 
-## axiomasoft/corex-search
+## corex/search
 
 [Member manifest](../../packages/search/resources/contracts/php-api.json)
 
@@ -775,7 +787,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\Search\SearchServiceProvider` | spi-call | 1.0 |
 | `CoreX\Search\Testing\SearchFixtures` | spi-call | 2.0.0 |
 
-## axiomasoft/corex-search-custom-fields
+## corex/search-custom-fields
 
 [Member manifest](../../packages/search-custom-fields/resources/contracts/php-api.json)
 
@@ -784,7 +796,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\SearchCustomFields\Invalidation\Contracts\FieldSearchSubscriber` | spi-call | 2.0.0 |
 | `CoreX\SearchCustomFields\SearchCustomFieldsServiceProvider` | spi-call | 2.0.0 |
 
-## axiomasoft/corex-search-intl
+## corex/search-intl
 
 [Member manifest](../../packages/search-intl/resources/contracts/php-api.json)
 
@@ -795,7 +807,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\SearchIntl\Projection\Data\LocalizedFieldBinding` | api | 2.0.0 |
 | `CoreX\SearchIntl\SearchIntlServiceProvider` | spi-call | 1.0 |
 
-## axiomasoft/corex-search-meilisearch
+## corex/search-meilisearch
 
 [Member manifest](../../packages/search-meilisearch/resources/contracts/php-api.json)
 
@@ -808,7 +820,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\SearchMeilisearch\Laravel\MeilisearchDriverFactory` | spi-call | 2.0.0 |
 | `CoreX\SearchMeilisearch\SearchMeilisearchServiceProvider` | spi-call | 1.0 |
 
-## axiomasoft/corex-tasks
+## corex/tasks
 
 [Member manifest](../../packages/tasks/resources/contracts/php-api.json)
 
@@ -878,7 +890,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\Tasks\Time\Enums\TimeLogSource` | api | 1.0 |
 | `CoreX\Tasks\Time\Laravel\TimeLogRelations` | spi-call | 1.0 |
 
-## axiomasoft/corex-tasks-workflow
+## corex/tasks-workflow
 
 [Member manifest](../../packages/tasks-workflow/resources/contracts/php-api.json)
 
@@ -886,7 +898,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 |:--|:--|:--|
 | `CoreX\TasksWorkflow\TasksWorkflowServiceProvider` | spi-call | 2.0.0 |
 
-## axiomasoft/corex-tenancy
+## corex/tenancy
 
 [Member manifest](../../packages/tenancy/resources/contracts/php-api.json)
 
@@ -1020,7 +1032,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\Tenancy\Workspace\Exceptions\InvitationNotAcceptableException` | api | 1.0 |
 | `CoreX\Tenancy\Workspace\Exceptions\NoDefaultWorkspaceException` | api | 1.0 |
 
-## axiomasoft/corex-tools
+## corex/tools
 
 [Member manifest](../../packages/tools/resources/contracts/php-api.json)
 
@@ -1041,7 +1053,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\Tools\Mcp\Laravel\McpToolEndpoint` | spi-call | 2.0.0 |
 | `CoreX\Tools\ToolsServiceProvider` | spi-call | 1.0 |
 
-## axiomasoft/corex-webhooks
+## corex/webhooks
 
 [Member manifest](../../packages/webhooks/resources/contracts/php-api.json)
 
@@ -1072,7 +1084,7 @@ Attributes own membership. Members belong to this package; direct extends/implem
 | `CoreX\Webhooks\Laravel\WebhookOptionsParser` | spi-call | 1.0 |
 | `CoreX\Webhooks\WebhooksServiceProvider` | spi-call | 1.0 |
 
-## axiomasoft/corex-workflow
+## corex/workflow
 
 [Member manifest](../../packages/workflow/resources/contracts/php-api.json)
 
