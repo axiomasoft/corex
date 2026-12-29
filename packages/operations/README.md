@@ -11,13 +11,13 @@ single declaration authority. `ApiProfile` and the five `api/v2` snapshot files
 are deterministic code projections; account activation and actor authorization
 remain live per invocation. GraphQL is outside this contract.
 
-Requires PHP 8.4+ and Laravel 13 and `axiomasoft/corex`. Physical tenancy is
+Requires PHP 8.4+ and Laravel 13 and `corex/core`. Physical tenancy is
 provided separately by the application; this package has no dependency on an identity product,
 role engine, application user class or a particular tenancy implementation.
 
 ## Explicit installation
 
-Install `axiomasoft/corex-operations` together with the compatible `axiomasoft/corex` operation-declaration version.
+Install `corex/operations` together with the compatible `corex/core` operation-declaration version.
 Add `CoreX\Operations\OperationsServiceProvider::class` to the application's provider list. The Composer
 package deliberately has **no** `extra.laravel.providers` entry. Once this provider is
 installed, package routes are enabled by default under `/api`. Set `routes.enabled` to
@@ -167,7 +167,7 @@ and a non-active account with `account_unavailable` 403. A boxed deployment may 
 The default context resolver trusts workspace narrowing performed by the surrounding pipeline.
 For token/service authentication, that pipeline must check membership for the **same** identity returned
 by `PrincipalResolver`; operation authorization must recheck revocation as required by the product.
-Use `axiomasoft/corex-tenancy`'s additive `Contracts\PrincipalWorkspaceResolver::resolveFor($principalId, $slug)`
+Use `corex/tenancy`'s additive `Contracts\PrincipalWorkspaceResolver::resolveFor($principalId, $slug)`
 for this check: it uses the active account database and reads active membership afresh, without `auth()`.
 Then call the existing `TenancyManager::setWorkspace($workspace)` and verify the resulting context.
 The legacy session `WorkspaceResolver::resolve()` remains supported and delegates to this same query.
@@ -457,5 +457,5 @@ Error constructors require `ErrorCode`; descriptors keep scoped string wire code
 See the monorepo [error contract](../../docs/reference/errors.md) for contributions,
 validated replay and safe mapping.
 
-Fresh installations use `axiomasoft/corex-operations:tenant` v3 and
-`axiomasoft/corex-operations:budget` v2 (dedicated).
+Fresh installations use `corex/operations:tenant` v3 and
+`corex/operations:budget` v2 (dedicated).

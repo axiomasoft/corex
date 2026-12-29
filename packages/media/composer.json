@@ -1,18 +1,18 @@
 {
-    "name": "axiomasoft/corex-media",
+    "name": "corex/media",
     "description": "Tenant-scoped private media lifecycle primitives for CoreX.",
     "type": "packman-module",
     "license": "MIT",
     "require": {
-        "php": "^8.4",
-        "axiomasoft/corex": "^2.0@dev",
+        "php": ">=8.5 <8.7",
+        "corex/core": "^2.0",
         "laravel/framework": "^13.0",
         "psr/clock": "^1.0",
-        "axiomasoft/packman": "^0.1",
-        "axiomasoft/packman-modules": "^0.1.1",
-        "axiomasoft/packman-schema": "^0.1",
-        "axiomasoft/vaulter-core": "^1.0@dev",
-        "axiomasoft/vaulter-media": "^1.0@dev"
+        "packman/core": "^0.1",
+        "packman/modules": "^0.1.1",
+        "packman/schema": "^0.1",
+        "vaulter/core": "^1.0",
+        "vaulter/media": "^1.0"
     },
     "require-dev": {
         "ext-pdo": "*",
@@ -75,7 +75,7 @@
             "url": "../core",
             "options": {
                 "versions": {
-                    "axiomasoft/corex": "2.0.x-dev"
+                    "corex/core": "2.0.x-dev"
                 },
                 "reference": "config"
             }

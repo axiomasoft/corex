@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-tasks-workflow",
+    "package": "corex/tasks-workflow",
     "symbols": {
         "CoreX\\TasksWorkflow\\TasksWorkflowServiceProvider": {
             "kind": "class",

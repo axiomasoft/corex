@@ -46,7 +46,7 @@ beforeEach(function (): void {
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
 
-    $this->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    $this->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
 
     config(['queue.default' => 'sync']);
 
@@ -150,8 +150,8 @@ function initAccountWithTenantOL(): Account
     /** @var TenancyManager $manager */
     $manager = resolve(TenancyManager::class);
     $manager->runFor($ref, null, function (): void {
-        resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex:tenant'], 'tenant');
-        resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex-tenancy:tenant'], 'tenant');
+        resolve(SchemaMigrator::class)->migrateSets(['corex/core:tenant'], 'tenant');
+        resolve(SchemaMigrator::class)->migrateSets(['corex/tenancy:tenant'], 'tenant');
     });
 
     return $account;

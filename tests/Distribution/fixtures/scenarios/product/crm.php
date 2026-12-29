@@ -41,8 +41,8 @@ switch ($mode) {
         grantCrm($db, $workspace->id, Scenario::USER_A);
         $path = InstalledVersions::getInstallPath('flex/crm') ?: throw new RuntimeException('FlexCRM is not installed.');
         $manifest = json_decode(file_get_contents($path.'/composer.json'), true, flags: JSON_THROW_ON_ERROR);
-        $edges = array_filter($manifest['require'], static fn (string $name): bool => $name === 'axiomasoft/corex' || str_starts_with($name, 'axiomasoft/corex-'), ARRAY_FILTER_USE_KEY);
-        $proof->same(['axiomasoft/corex', 'axiomasoft/corex-intl'], array_keys($edges), 'The installed product keeps only Core and Intl production edges.');
+        $edges = array_filter($manifest['require'], static fn (string $name): bool => str_starts_with($name, 'corex/'), ARRAY_FILTER_USE_KEY);
+        $proof->same(['corex/core', 'corex/intl'], array_keys($edges), 'The installed product keeps only Core and Intl production edges.');
         $proof->check(! is_link('vendor/flex/crm') && realpath($path) === realpath('vendor/flex/crm'), 'FlexCRM resolves to a physical installed copy.');
         $proof->same(productDigest('flex-crm'), productDigest($path), 'Product package is a byte-identical copy of the composing app input.');
         $proof->same(0, $db->table('crm_companies')->count(), 'There are no preseeded CRM rows.');

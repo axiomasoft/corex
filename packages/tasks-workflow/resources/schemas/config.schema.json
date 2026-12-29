@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "axiomasoft/corex-tasks-workflow configuration",
+    "title": "corex/tasks-workflow configuration",
     "type": "object",
     "properties": {
         "corex-tasks-workflow": {

@@ -2,12 +2,12 @@
     "schema_version": 1,
     "name": "corex/monorepo",
     "profile": "modular-platform",
-    "php": ">=8.4 <8.6",
+    "php": ">=8.5 <8.7",
     "phpstan_level": "max",
     "provider_max_lines": 80,
     "packages": [
         {
-            "name": "axiomasoft/corex-access",
+            "name": "corex/access",
             "path": "packages/access",
             "namespace": "CoreX\\Access\\",
             "profile": "laravel-package",
@@ -29,7 +29,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex",
+            "name": "corex/core",
             "path": "packages/core",
             "namespace": "CoreX\\",
             "profile": "laravel-package",
@@ -55,7 +55,20 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-custom-fields",
+            "name": "corex/chat",
+            "path": "packages/chat",
+            "namespace": "CoreX\\Chat\\",
+            "profile": "laravel-package",
+            "layer": "L3",
+            "type": "integration",
+            "owns": [
+                "Contracts",
+                "Data",
+                "Internal"
+            ]
+        },
+        {
+            "name": "corex/custom-fields",
             "path": "packages/custom-fields",
             "namespace": "CoreX\\CustomFields\\",
             "profile": "laravel-package",
@@ -72,7 +85,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-import-export",
+            "name": "corex/import-export",
             "path": "packages/import-export",
             "namespace": "CoreX\\ImportExport\\",
             "profile": "laravel-package",
@@ -86,7 +99,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-intl",
+            "name": "corex/intl",
             "path": "packages/intl",
             "namespace": "CoreX\\Intl\\",
             "profile": "modular-platform",
@@ -105,7 +118,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-media",
+            "name": "corex/media",
             "path": "packages/media",
             "namespace": "CoreX\\Media\\",
             "profile": "modular-platform",
@@ -123,7 +136,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-notifications",
+            "name": "corex/notifications",
             "path": "packages/notifications",
             "namespace": "CoreX\\Notifications\\",
             "profile": "modular-platform",
@@ -141,7 +154,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-operations",
+            "name": "corex/operations",
             "path": "packages/operations",
             "namespace": "CoreX\\Operations\\",
             "profile": "laravel-package",
@@ -166,7 +179,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-panels",
+            "name": "corex/panels",
             "path": "packages/panels",
             "namespace": "CoreX\\Panels\\",
             "profile": "laravel-package",
@@ -177,7 +190,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-recurrence",
+            "name": "corex/recurrence",
             "path": "packages/recurrence",
             "namespace": "CoreX\\Recurrence\\",
             "profile": "laravel-package",
@@ -193,7 +206,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-recurring-tasks",
+            "name": "corex/recurring-tasks",
             "path": "packages/recurring-tasks",
             "namespace": "CoreX\\RecurringTasks\\",
             "profile": "modular-platform",
@@ -208,7 +221,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-scheduler",
+            "name": "corex/scheduler",
             "path": "packages/scheduler",
             "namespace": "CoreX\\Scheduler\\",
             "profile": "modular-platform",
@@ -221,7 +234,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-search",
+            "name": "corex/search",
             "path": "packages/search",
             "namespace": "CoreX\\Search\\",
             "profile": "laravel-package",
@@ -242,7 +255,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-search-custom-fields",
+            "name": "corex/search-custom-fields",
             "path": "packages/search-custom-fields",
             "namespace": "CoreX\\SearchCustomFields\\",
             "profile": "laravel-package",
@@ -255,7 +268,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-search-intl",
+            "name": "corex/search-intl",
             "path": "packages/search-intl",
             "namespace": "CoreX\\SearchIntl\\",
             "profile": "laravel-package",
@@ -268,7 +281,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-search-meilisearch",
+            "name": "corex/search-meilisearch",
             "path": "packages/search-meilisearch",
             "namespace": "CoreX\\SearchMeilisearch\\",
             "profile": "laravel-package",
@@ -284,7 +297,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-tasks",
+            "name": "corex/tasks",
             "path": "packages/tasks",
             "namespace": "CoreX\\Tasks\\",
             "profile": "modular-platform",
@@ -302,7 +315,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-tasks-workflow",
+            "name": "corex/tasks-workflow",
             "path": "packages/tasks-workflow",
             "namespace": "CoreX\\TasksWorkflow\\",
             "profile": "laravel-package",
@@ -313,7 +326,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-tenancy",
+            "name": "corex/tenancy",
             "path": "packages/tenancy",
             "namespace": "CoreX\\Tenancy\\",
             "profile": "laravel-package",
@@ -337,7 +350,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-tools",
+            "name": "corex/tools",
             "path": "packages/tools",
             "namespace": "CoreX\\Tools\\",
             "profile": "laravel-package",
@@ -352,7 +365,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-webhooks",
+            "name": "corex/webhooks",
             "path": "packages/webhooks",
             "namespace": "CoreX\\Webhooks\\",
             "profile": "laravel-package",
@@ -368,7 +381,7 @@
             ]
         },
         {
-            "name": "axiomasoft/corex-workflow",
+            "name": "corex/workflow",
             "path": "packages/workflow",
             "namespace": "CoreX\\Workflow\\",
             "profile": "modular-platform",
@@ -410,39 +423,39 @@
         "require_api_manifest": true,
         "error_urn_prefix": "urn:packman:problem:",
         "table_owners": {
-            "corex_transfer_steps": "axiomasoft/corex-import-export",
-            "mod_lifecycle_log": "axiomasoft/packman-modules",
-            "mod_modules": "axiomasoft/packman-modules",
-            "mod_records": "axiomasoft/packman-modules",
-            "sys_api_budget_buckets": "axiomasoft/corex-operations",
-            "sys_api_budget_reservations": "axiomasoft/corex-operations",
-            "sys_api_bulk_operations": "axiomasoft/corex-operations",
-            "sys_api_idempotency": "axiomasoft/corex-operations",
-            "sys_api_webhook_attempts": "axiomasoft/corex-webhooks",
-            "sys_api_webhook_deliveries": "axiomasoft/corex-webhooks",
-            "sys_api_webhook_subscriptions": "axiomasoft/corex-webhooks",
-            "sys_attribute_backfills": "axiomasoft/corex-custom-fields",
-            "sys_attribute_definitions": "axiomasoft/corex-custom-fields",
-            "sys_attribute_documents": "axiomasoft/corex-custom-fields",
-            "sys_attribute_key_reservations": "axiomasoft/corex-custom-fields",
-            "sys_attribute_schema_operations": "axiomasoft/corex-custom-fields",
-            "sys_attribute_write_tokens": "axiomasoft/corex-custom-fields",
-            "sys_audit_log": "axiomasoft/corex",
-            "sys_department_user": "axiomasoft/corex",
-            "sys_departments": "axiomasoft/corex",
-            "sys_feature_flags": "axiomasoft/corex",
-            "sys_feature_overrides": "axiomasoft/corex",
-            "sys_field_schema_heads": "axiomasoft/corex-custom-fields",
-            "sys_inbox_messages": "axiomasoft/corex",
-            "sys_lifecycle_plans": "axiomasoft/corex",
-            "sys_outbox_messages": "axiomasoft/corex",
-            "sys_pubsub_cursors": "axiomasoft/corex",
-            "sys_pubsub_messages": "axiomasoft/corex",
-            "sys_saved_view_scopes": "axiomasoft/packman-panels",
-            "sys_saved_views": "axiomasoft/packman-panels",
-            "sys_settings": "axiomasoft/corex",
-            "sys_wakeup_requests": "axiomasoft/corex-scheduler",
-            "sys_workflow_intents": "axiomasoft/corex-workflow"
+            "corex_transfer_steps": "corex/import-export",
+            "mod_lifecycle_log": "packman/modules",
+            "mod_modules": "packman/modules",
+            "mod_records": "packman/modules",
+            "sys_api_budget_buckets": "corex/operations",
+            "sys_api_budget_reservations": "corex/operations",
+            "sys_api_bulk_operations": "corex/operations",
+            "sys_api_idempotency": "corex/operations",
+            "sys_api_webhook_attempts": "corex/webhooks",
+            "sys_api_webhook_deliveries": "corex/webhooks",
+            "sys_api_webhook_subscriptions": "corex/webhooks",
+            "sys_attribute_backfills": "corex/custom-fields",
+            "sys_attribute_definitions": "corex/custom-fields",
+            "sys_attribute_documents": "corex/custom-fields",
+            "sys_attribute_key_reservations": "corex/custom-fields",
+            "sys_attribute_schema_operations": "corex/custom-fields",
+            "sys_attribute_write_tokens": "corex/custom-fields",
+            "sys_audit_log": "corex/core",
+            "sys_department_user": "corex/core",
+            "sys_departments": "corex/core",
+            "sys_feature_flags": "corex/core",
+            "sys_feature_overrides": "corex/core",
+            "sys_field_schema_heads": "corex/custom-fields",
+            "sys_inbox_messages": "corex/core",
+            "sys_lifecycle_plans": "corex/core",
+            "sys_outbox_messages": "corex/core",
+            "sys_pubsub_cursors": "corex/core",
+            "sys_pubsub_messages": "corex/core",
+            "sys_saved_view_scopes": "packman/panels",
+            "sys_saved_views": "packman/panels",
+            "sys_settings": "corex/core",
+            "sys_wakeup_requests": "corex/scheduler",
+            "sys_workflow_intents": "corex/workflow"
         }
     }
 }

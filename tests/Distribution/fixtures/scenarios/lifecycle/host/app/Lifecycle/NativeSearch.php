@@ -32,7 +32,7 @@ use RuntimeException;
 
 final class NativeSearch
 {
-    private const string OWNER = 'axiomasoft/corex-search';
+    private const string OWNER = 'corex/search';
 
     public static function run(Scenario $proof): array
     {

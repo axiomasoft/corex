@@ -1,4 +1,4 @@
-# axiomasoft/corex
+# corex/core
 
 The CoreX kernel provides UUIDv7 models, settings inherited from system to tenant to user, append-only auditing, tenant context, department trees, feature flags and a PubSub contract. It integrates with the Packman entity registry and defines the deferred wakeup contracts in `CoreX\Scheduling`. Install `corex-scheduler` to execute them. CoreX uses the MIT license.
 
@@ -72,7 +72,7 @@ opt-out as a notice, and exits non-zero on a violation.
 Consumer tests can create messaging adapters through
 `CoreX\Messaging\Testing\MessagingFixtures`; the factory returns the public messaging contracts.
 
-The module runtime belongs to `axiomasoft/packman-modules`; CoreX contributes context, audit and feature adapters. See the [package map](../../docs/architecture/package-map.md).
+The module runtime belongs to `packman/modules`; CoreX contributes context, audit and feature adapters. See the [package map](../../docs/architecture/package-map.md).
 
 ## JSON in public DTOs
 
@@ -96,4 +96,4 @@ validated replay and safe mapping.
 
 ## Tenant schema
 
-The PostgreSQL `tenant` set started at baseline v1 and owns the `sys_*` tables. The `mod_*` tables belong to `axiomasoft/packman-modules:tenant`. Run `packman:schema:migrate --scope=tenant` to apply the migrations directly from their packages.
+The PostgreSQL `tenant` set started at baseline v1 and owns the `sys_*` tables. The `mod_*` tables belong to `packman/modules:tenant`. Run `packman:schema:migrate --scope=tenant` to apply the migrations directly from their packages.

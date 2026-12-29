@@ -57,6 +57,6 @@ abstract class PgTestCase extends Orchestra
         DB::statement('DROP SCHEMA IF EXISTS public CASCADE');
         DB::statement('CREATE SCHEMA public');
         DB::purge('pgsql');
-        $this->migrateSchemaSets(['axiomasoft/corex:tenant', 'axiomasoft/corex-custom-fields:tenant'], DB::getDefaultConnection());
+        $this->migrateSchemaSets(['corex/core:tenant', 'corex/custom-fields:tenant'], DB::getDefaultConnection());
     }
 }

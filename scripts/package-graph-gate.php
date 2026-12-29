@@ -988,7 +988,7 @@ function resolveOwner(string $import, array $packages, array $classIndex): ?stri
         return null;
     }
 
-    if (! str_starts_with($owner, 'axiomasoft/corex') && ! str_starts_with($owner, 'flex/')) {
+    if (! str_starts_with($owner, 'corex/core') && ! str_starts_with($owner, 'flex/')) {
         return null;
     }
 

@@ -1,4 +1,4 @@
-# axiomasoft/corex-intl
+# corex/intl
 
 Typed locale resolution, explicit translation fallback, immutable money/rate snapshots, and offline geography reference lookup for CoreX.
 
@@ -12,7 +12,7 @@ Typed locale resolution, explicit translation fallback, immutable money/rate sna
 ## Installation
 
 ```bash
-composer require axiomasoft/corex-intl
+composer require corex/intl
 ```
 
 Register `CoreX\Intl\IntlServiceProvider` or enable the `intl` module descriptor.
@@ -43,4 +43,4 @@ validated replay and safe mapping.
 
 Register the package provider, then run `php artisan packman:schema:migrate --scope=tenant --database=<tenant>`. Module sets are installed by `ModuleLifecycle::enable()`; template preparation includes them with `--modules`. Inspect the journal with `packman:schema:status`.
 
-Fresh installations use `axiomasoft/corex-intl:tenant` v2.
+Fresh installations use `corex/intl:tenant` v2.

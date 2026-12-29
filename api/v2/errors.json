@@ -3,7 +3,7 @@
         "category": "conflict",
         "code": "azguard.ambiguous_panel",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -11,7 +11,7 @@
         "category": "conflict",
         "code": "azguard.change_cancelled",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -19,7 +19,7 @@
         "category": "conflict",
         "code": "azguard.conflicting_panel",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -27,7 +27,7 @@
         "category": "unavailable",
         "code": "azguard.consistency",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": true
     },
@@ -35,7 +35,7 @@
         "category": "validation",
         "code": "azguard.context_not_accepted",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -43,7 +43,7 @@
         "category": "validation",
         "code": "azguard.context_required",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -51,7 +51,7 @@
         "category": "rate_limit",
         "code": "azguard.decision_set_too_large",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -59,7 +59,7 @@
         "category": "conflict",
         "code": "azguard.default_panel_conflict",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -67,7 +67,7 @@
         "category": "validation",
         "code": "azguard.definition",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -75,7 +75,7 @@
         "category": "validation",
         "code": "azguard.directory_scan_limit",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -83,7 +83,7 @@
         "category": "conflict",
         "code": "azguard.duplicate_panel",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -91,7 +91,7 @@
         "category": "conflict",
         "code": "azguard.duplicate_permission",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -99,7 +99,7 @@
         "category": "conflict",
         "code": "azguard.duplicate_policy_binding",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -107,7 +107,7 @@
         "category": "conflict",
         "code": "azguard.duplicate_role",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -115,7 +115,7 @@
         "category": "validation",
         "code": "azguard.invalid_change_fields",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -123,7 +123,7 @@
         "category": "validation",
         "code": "azguard.invalid_configuration",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -131,7 +131,7 @@
         "category": "validation",
         "code": "azguard.invalid_context",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -139,7 +139,7 @@
         "category": "validation",
         "code": "azguard.invalid_identity",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -147,7 +147,7 @@
         "category": "validation",
         "code": "azguard.invalid_panel_id",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -155,7 +155,7 @@
         "category": "validation",
         "code": "azguard.invalid_permission_key",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -163,7 +163,7 @@
         "category": "validation",
         "code": "azguard.invalid_policy_structure",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -171,7 +171,7 @@
         "category": "validation",
         "code": "azguard.invalid_role_key",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -179,7 +179,7 @@
         "category": "validation",
         "code": "azguard.invalid_source_contribution",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -187,7 +187,7 @@
         "category": "authorization",
         "code": "azguard.missing_permission_check",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -195,7 +195,7 @@
         "category": "not_found",
         "code": "azguard.panel_not_resolved",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -203,7 +203,7 @@
         "category": "authorization",
         "code": "azguard.panel_not_writable",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -211,7 +211,7 @@
         "category": "authorization",
         "code": "azguard.permission_not_grantable",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -219,7 +219,7 @@
         "category": "conflict",
         "code": "azguard.plugin_conflict",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -227,7 +227,7 @@
         "category": "conflict",
         "code": "azguard.prefix_conflict",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -235,7 +235,7 @@
         "category": "unavailable",
         "code": "azguard.recursion_detected",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": true
     },
@@ -243,7 +243,7 @@
         "category": "conflict",
         "code": "azguard.registry_frozen",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -251,7 +251,7 @@
         "category": "authorization",
         "code": "azguard.role_not_grantable",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -259,7 +259,7 @@
         "category": "conflict",
         "code": "azguard.stale_selection",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": true
     },
@@ -267,7 +267,7 @@
         "category": "conflict",
         "code": "azguard.storage_mismatch",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -275,7 +275,7 @@
         "category": "validation",
         "code": "azguard.subject_not_accepted",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -283,7 +283,7 @@
         "category": "validation",
         "code": "azguard.tenant_mismatch",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -291,7 +291,7 @@
         "category": "validation",
         "code": "azguard.tenant_required",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -299,7 +299,7 @@
         "category": "not_found",
         "code": "azguard.unknown_panel",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -307,7 +307,7 @@
         "category": "not_found",
         "code": "azguard.unknown_permission",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -315,7 +315,7 @@
         "category": "not_found",
         "code": "azguard.unknown_role",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -323,7 +323,7 @@
         "category": "not_found",
         "code": "azguard.unknown_source",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -331,7 +331,7 @@
         "category": "unsupported",
         "code": "azguard.unsupported_direct_write",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -339,7 +339,7 @@
         "category": "unsupported",
         "code": "azguard.visibility_not_supported",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -347,7 +347,7 @@
         "category": "conflict",
         "code": "azguard.writer_conflict",
         "detail_keys": [],
-        "owner": "axiomasoft/azguard",
+        "owner": "azguard/core",
         "path": null,
         "retryable": false
     },
@@ -355,7 +355,7 @@
         "category": "authorization",
         "code": "core.central_context_exception",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -363,7 +363,7 @@
         "category": "conflict",
         "code": "core.cross_workspace_move_exception",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -371,7 +371,7 @@
         "category": "conflict",
         "code": "core.department_cycle_exception",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -379,7 +379,7 @@
         "category": "authorization",
         "code": "core.impersonation_restricted_exception",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -387,7 +387,7 @@
         "category": "conflict",
         "code": "core.inbox_refused",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -395,7 +395,7 @@
         "category": "internal",
         "code": "core.internal_error",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -403,7 +403,7 @@
         "category": "validation",
         "code": "core.invalid_message",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -411,7 +411,7 @@
         "category": "validation",
         "code": "core.invalid_scope_payload",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -419,7 +419,7 @@
         "category": "conflict",
         "code": "core.lifecycle_blocked",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -427,7 +427,7 @@
         "category": "conflict",
         "code": "core.lifecycle_plan_conflict",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -435,7 +435,7 @@
         "category": "conflict",
         "code": "core.outbox_lease_lost",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -443,7 +443,7 @@
         "category": "conflict",
         "code": "core.outbox_refused",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -451,7 +451,7 @@
         "category": "unavailable",
         "code": "core.scope_authority_unavailable",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": true
     },
@@ -459,7 +459,7 @@
         "category": "authorization",
         "code": "core.scope_context_mismatch",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -467,7 +467,7 @@
         "category": "conflict",
         "code": "core.scope_stale",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -475,7 +475,7 @@
         "category": "validation",
         "code": "core.setting_value_too_large_exception",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -483,7 +483,7 @@
         "category": "unavailable",
         "code": "core.storage_capability_unavailable",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -491,7 +491,7 @@
         "category": "unavailable",
         "code": "core.storage_operation_failed",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": true
     },
@@ -499,7 +499,7 @@
         "category": "validation",
         "code": "core.unknown_message_contract",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -507,7 +507,7 @@
         "category": "unsupported",
         "code": "core.unsupported_scope_exception",
         "detail_keys": [],
-        "owner": "axiomasoft/corex",
+        "owner": "corex/core",
         "path": null,
         "retryable": false
     },
@@ -518,7 +518,7 @@
             "reason",
             "component"
         ],
-        "owner": "axiomasoft/corex-access",
+        "owner": "corex/access",
         "path": null,
         "retryable": false
     },
@@ -526,7 +526,7 @@
         "category": "unsupported",
         "code": "access.scope_capability_mismatch",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-access",
+        "owner": "corex/access",
         "path": null,
         "retryable": false
     },
@@ -534,7 +534,7 @@
         "category": "authorization",
         "code": "operations.access_denied",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -542,7 +542,7 @@
         "category": "authorization",
         "code": "operations.account_unavailable",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -550,7 +550,7 @@
         "category": "authentication",
         "code": "operations.authentication_required",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -558,7 +558,7 @@
         "category": "rate_limit",
         "code": "operations.budget_rate_limited",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -566,7 +566,7 @@
         "category": "internal",
         "code": "operations.budget_store_unavailable",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -574,7 +574,7 @@
         "category": "conflict",
         "code": "operations.bulk_not_ready",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": true
     },
@@ -582,7 +582,7 @@
         "category": "conflict",
         "code": "operations.bulk_reconciliation_required",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -590,7 +590,7 @@
         "category": "not_found",
         "code": "operations.bulk_result_expired",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -600,7 +600,7 @@
         "detail_keys": [
             "reason"
         ],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -608,7 +608,7 @@
         "category": "authorization",
         "code": "operations.catalogue_limit",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -616,7 +616,7 @@
         "category": "conflict",
         "code": "operations.conflict",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -624,7 +624,7 @@
         "category": "authorization",
         "code": "operations.context_required",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -632,7 +632,7 @@
         "category": "validation",
         "code": "operations.cursor_invalid",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -640,7 +640,7 @@
         "category": "authorization",
         "code": "operations.forbidden",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -648,7 +648,7 @@
         "category": "conflict",
         "code": "operations.idempotency_conflict",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -656,7 +656,7 @@
         "category": "conflict",
         "code": "operations.idempotency_contract_mismatch",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -664,7 +664,7 @@
         "category": "conflict",
         "code": "operations.idempotency_in_progress",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": true
     },
@@ -672,7 +672,7 @@
         "category": "validation",
         "code": "operations.idempotency_key_forbidden",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -680,7 +680,7 @@
         "category": "validation",
         "code": "operations.idempotency_key_invalid",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -688,7 +688,7 @@
         "category": "validation",
         "code": "operations.idempotency_key_required",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -696,7 +696,7 @@
         "category": "validation",
         "code": "operations.idempotency_not_supported",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -704,7 +704,7 @@
         "category": "validation",
         "code": "operations.input_envelope_invalid",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -712,7 +712,7 @@
         "category": "validation",
         "code": "operations.invalid_request",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -720,7 +720,7 @@
         "category": "not_found",
         "code": "operations.module_unavailable",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -728,7 +728,7 @@
         "category": "not_found",
         "code": "operations.not_found",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -736,7 +736,7 @@
         "category": "not_found",
         "code": "operations.operation_not_found",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -744,7 +744,7 @@
         "category": "not_found",
         "code": "operations.operation_unsupported",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -752,7 +752,7 @@
         "category": "validation",
         "code": "operations.ordering_version_unsupported",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -760,7 +760,7 @@
         "category": "rate_limit",
         "code": "operations.rate_limited",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -768,7 +768,7 @@
         "category": "conflict",
         "code": "operations.reconciliation_required",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -776,7 +776,7 @@
         "category": "validation",
         "code": "operations.request_rejected",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -784,7 +784,7 @@
         "category": "not_found",
         "code": "operations.resource_not_found",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -792,7 +792,7 @@
         "category": "authorization",
         "code": "operations.scope_required",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -802,7 +802,7 @@
         "detail_keys": [
             "fields"
         ],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -810,7 +810,7 @@
         "category": "validation",
         "code": "operations.unknown_message_contract",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -818,7 +818,7 @@
         "category": "validation",
         "code": "operations.unsupported_media_type",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -828,7 +828,7 @@
         "detail_keys": [
             "*"
         ],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -836,7 +836,7 @@
         "category": "internal",
         "code": "tenancy.central_protocol_violation",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -844,7 +844,7 @@
         "category": "authorization",
         "code": "tenancy.central_unauthorized",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -852,7 +852,7 @@
         "category": "unavailable",
         "code": "tenancy.central_unavailable",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": true
     },
@@ -860,7 +860,7 @@
         "category": "conflict",
         "code": "tenancy.claim_conflict",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -868,7 +868,7 @@
         "category": "unavailable",
         "code": "tenancy.claim_unavailable",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": true
     },
@@ -876,7 +876,7 @@
         "category": "unavailable",
         "code": "tenancy.context_unavailable",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -884,7 +884,7 @@
         "category": "authorization",
         "code": "tenancy.credential_issuance_denied",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -892,7 +892,7 @@
         "category": "authorization",
         "code": "tenancy.domain_trust_denied",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -900,7 +900,7 @@
         "category": "unavailable",
         "code": "tenancy.domain_trust_disabled",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -908,7 +908,7 @@
         "category": "conflict",
         "code": "tenancy.inbox_conflict",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -916,7 +916,7 @@
         "category": "conflict",
         "code": "tenancy.invitation_not_acceptable_exception",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -924,7 +924,7 @@
         "category": "not_found",
         "code": "tenancy.no_default_workspace_exception",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -932,7 +932,7 @@
         "category": "authentication",
         "code": "tenancy.oidc_authentication_exception",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -940,7 +940,7 @@
         "category": "internal",
         "code": "tenancy.pair_store_violation",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -948,7 +948,7 @@
         "category": "authorization",
         "code": "tenancy.projection_denied",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -956,7 +956,7 @@
         "category": "unavailable",
         "code": "tenancy.revoke_uncertain",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": true
     },
@@ -964,7 +964,7 @@
         "category": "internal",
         "code": "tenancy.template_integrity_exception",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -972,7 +972,7 @@
         "category": "not_found",
         "code": "tenancy.tenant_could_not_be_identified_by_host_exception",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tenancy",
+        "owner": "corex/tenancy",
         "path": null,
         "retryable": false
     },
@@ -980,7 +980,7 @@
         "category": "authorization",
         "code": "tools.approval_invalid",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tools",
+        "owner": "corex/tools",
         "path": null,
         "retryable": false
     },
@@ -988,7 +988,7 @@
         "category": "authorization",
         "code": "tools.approval_required",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tools",
+        "owner": "corex/tools",
         "path": null,
         "retryable": false
     },
@@ -996,7 +996,7 @@
         "category": "authorization",
         "code": "tools.forbidden",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tools",
+        "owner": "corex/tools",
         "path": null,
         "retryable": false
     },
@@ -1004,7 +1004,7 @@
         "category": "conflict",
         "code": "tools.idempotency_conflict",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tools",
+        "owner": "corex/tools",
         "path": null,
         "retryable": false
     },
@@ -1012,7 +1012,7 @@
         "category": "validation",
         "code": "tools.input_invalid",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tools",
+        "owner": "corex/tools",
         "path": null,
         "retryable": false
     },
@@ -1020,7 +1020,7 @@
         "category": "internal",
         "code": "tools.internal_error",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tools",
+        "owner": "corex/tools",
         "path": null,
         "retryable": false
     },
@@ -1028,7 +1028,7 @@
         "category": "internal",
         "code": "tools.output_contract_failed",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tools",
+        "owner": "corex/tools",
         "path": null,
         "retryable": false
     },
@@ -1036,7 +1036,7 @@
         "category": "rate_limit",
         "code": "tools.rate_limited",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tools",
+        "owner": "corex/tools",
         "path": null,
         "retryable": true
     },
@@ -1044,7 +1044,7 @@
         "category": "validation",
         "code": "tools.schema_limit",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tools",
+        "owner": "corex/tools",
         "path": null,
         "retryable": false
     },
@@ -1052,7 +1052,7 @@
         "category": "unavailable",
         "code": "tools.schema_unavailable",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tools",
+        "owner": "corex/tools",
         "path": null,
         "retryable": true
     },
@@ -1060,7 +1060,7 @@
         "category": "conflict",
         "code": "tools.tool_revision_conflict",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tools",
+        "owner": "corex/tools",
         "path": null,
         "retryable": false
     },
@@ -1068,7 +1068,7 @@
         "category": "not_found",
         "code": "tools.tool_unavailable",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tools",
+        "owner": "corex/tools",
         "path": null,
         "retryable": false
     },
@@ -1076,7 +1076,7 @@
         "category": "internal",
         "code": "tools.unknown_effect",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-tools",
+        "owner": "corex/tools",
         "path": null,
         "retryable": false
     },
@@ -1084,7 +1084,7 @@
         "category": "validation",
         "code": "webhooks.unknown_message_contract",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-webhooks",
+        "owner": "corex/webhooks",
         "path": null,
         "retryable": false
     },
@@ -1092,7 +1092,7 @@
         "category": "validation",
         "code": "webhooks.unknown_message_schema",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-webhooks",
+        "owner": "corex/webhooks",
         "path": null,
         "retryable": false
     },
@@ -1100,7 +1100,7 @@
         "category": "validation",
         "code": "webhooks.webhook_egress_denied",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-webhooks",
+        "owner": "corex/webhooks",
         "path": null,
         "retryable": false
     },
@@ -1108,7 +1108,7 @@
         "category": "conflict",
         "code": "webhooks.webhook_endpoint_changed",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-webhooks",
+        "owner": "corex/webhooks",
         "path": null,
         "retryable": false
     },
@@ -1116,7 +1116,7 @@
         "category": "validation",
         "code": "webhooks.webhook_payload_too_large",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-webhooks",
+        "owner": "corex/webhooks",
         "path": null,
         "retryable": false
     },
@@ -1124,7 +1124,7 @@
         "category": "conflict",
         "code": "webhooks.webhook_replay_expired",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-webhooks",
+        "owner": "corex/webhooks",
         "path": null,
         "retryable": false
     },
@@ -1132,7 +1132,7 @@
         "category": "authorization",
         "code": "webhooks.webhook_secret_denied",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-webhooks",
+        "owner": "corex/webhooks",
         "path": null,
         "retryable": false
     },
@@ -1140,7 +1140,7 @@
         "category": "authorization",
         "code": "webhooks.webhook_sensitive_denied",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-webhooks",
+        "owner": "corex/webhooks",
         "path": null,
         "retryable": false
     },
@@ -1148,7 +1148,7 @@
         "category": "validation",
         "code": "webhooks.webhook_subscription_cap",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-webhooks",
+        "owner": "corex/webhooks",
         "path": null,
         "retryable": false
     },

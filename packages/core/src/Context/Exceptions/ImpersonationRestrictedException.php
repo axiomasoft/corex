@@ -27,7 +27,7 @@ final class ImpersonationRestrictedException extends CodedException
         parent::__construct($message);
     }
 
-    /** L2 — `CoreX\Tenancy\Impersonation\Internal\ImpersonatedModelWriteGuard` (axiomasoft/corex-tenancy; named, not `{@see}`-linked — core must not import it). */
+    /** L2 — `CoreX\Tenancy\Impersonation\Internal\ImpersonatedModelWriteGuard` (corex/tenancy; named, not `{@see}`-linked — core must not import it). */
     public static function forModelWrite(string $modelClass): self
     {
         return new self(

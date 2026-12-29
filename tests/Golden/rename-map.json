@@ -1,19 +1,19 @@
 {
     "ambiguous_packages": {
         "corex/core": [
-            "axiomasoft/corex",
-            "axiomasoft/corex-intl",
-            "axiomasoft/corex-panels"
+            "corex/core",
+            "corex/intl",
+            "corex/panels"
         ],
         "corex/modules": [
-            "axiomasoft/corex",
-            "axiomasoft/corex-operations",
-            "axiomasoft/corex-tools"
+            "corex/core",
+            "corex/operations",
+            "corex/tools"
         ],
         "corex/operations": [
-            "axiomasoft/corex-operations",
-            "axiomasoft/corex-tools",
-            "axiomasoft/corex-webhooks"
+            "corex/operations",
+            "corex/tools",
+            "corex/webhooks"
         ]
     },
     "generated": [
@@ -3400,82 +3400,82 @@
         {
             "from": "corex/access",
             "kind": "package",
-            "to": "axiomasoft/corex-access"
+            "to": "corex/access"
         },
         {
             "from": "corex/attributes",
             "kind": "package",
-            "to": "axiomasoft/corex-custom-fields"
+            "to": "corex/custom-fields"
         },
         {
             "from": "corex/intl",
             "kind": "package",
-            "to": "axiomasoft/corex-intl"
+            "to": "corex/intl"
         },
         {
             "from": "corex/media",
             "kind": "package",
-            "to": "axiomasoft/corex-media"
+            "to": "corex/media"
         },
         {
             "from": "corex/notifications",
             "kind": "package",
-            "to": "axiomasoft/corex-notifications"
+            "to": "corex/notifications"
         },
         {
             "from": "corex/panels",
             "kind": "package",
-            "to": "axiomasoft/corex-panels"
+            "to": "corex/panels"
         },
         {
             "from": "corex/recurrence",
             "kind": "package",
-            "to": "axiomasoft/corex-recurrence"
+            "to": "corex/recurrence"
         },
         {
             "from": "corex/search",
             "kind": "package",
-            "to": "axiomasoft/corex-search"
+            "to": "corex/search"
         },
         {
             "from": "corex/search-intl",
             "kind": "package",
-            "to": "axiomasoft/corex-search-intl"
+            "to": "corex/search-intl"
         },
         {
             "from": "corex/search-meilisearch",
             "kind": "package",
-            "to": "axiomasoft/corex-search-meilisearch"
+            "to": "corex/search-meilisearch"
         },
         {
             "from": "corex/tasks",
             "kind": "package",
-            "to": "axiomasoft/corex-tasks"
+            "to": "corex/tasks"
         },
         {
             "from": "corex/tasks-workflow",
             "kind": "package",
-            "to": "axiomasoft/corex-recurring-tasks"
+            "to": "corex/recurring-tasks"
         },
         {
             "from": "corex/tenancy",
             "kind": "package",
-            "to": "axiomasoft/corex-tenancy"
+            "to": "corex/tenancy"
         },
         {
             "from": "corex/transfer",
             "kind": "package",
-            "to": "axiomasoft/corex-import-export"
+            "to": "corex/import-export"
         },
         {
             "from": "corex/wakeup",
             "kind": "package",
-            "to": "axiomasoft/corex-scheduler"
+            "to": "corex/scheduler"
         },
         {
             "from": "corex/workflow",
             "kind": "package",
-            "to": "axiomasoft/corex-workflow"
+            "to": "corex/workflow"
         },
         {
             "kind": "class",

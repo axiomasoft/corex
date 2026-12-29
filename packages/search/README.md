@@ -1,4 +1,4 @@
-# axiomasoft/corex-search
+# corex/search
 
 Applications resolve `CoreX\Search\Query\Contracts\Search` and call `query($scope, $query)`. Each hit contains a record reference and a typed projection from the current owner. The caller selects an entity, text and its search fields, equality filters, sort keys, result fields and optional statistics. The page limit is 1–100.
 
@@ -23,4 +23,4 @@ validated replay and safe mapping.
 
 Register the package provider, then run `php artisan packman:schema:migrate --scope=tenant --database=<tenant>`. Module sets are installed by `ModuleLifecycle::enable()`; template preparation includes them with `--modules`. Inspect the journal with `packman:schema:status`.
 
-Fresh installations use `axiomasoft/corex-search:tenant` v2.
+Fresh installations use `corex/search:tenant` v2.

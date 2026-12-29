@@ -6,7 +6,7 @@
             "reason",
             "actor"
         ],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     },
@@ -14,7 +14,7 @@
         "category": "conflict",
         "code": "operations.note_locked",
         "detail_keys": [],
-        "owner": "axiomasoft/corex-operations",
+        "owner": "corex/operations",
         "path": null,
         "retryable": false
     }

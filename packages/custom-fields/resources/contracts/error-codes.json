@@ -1,9 +1,9 @@
 {
     "schema": "packman-error-codes/1",
-    "package": "axiomasoft/corex-custom-fields",
+    "package": "corex/custom-fields",
     "codes": [
         {
-            "package": "axiomasoft/corex-custom-fields",
+            "package": "corex/custom-fields",
             "enum": "CoreX\\CustomFields\\Errors\\Enums\\CustomFieldsErrorCode",
             "case": "AccessDenied",
             "code": "custom-fields.access_denied",
@@ -14,7 +14,7 @@
             "category": "authorization"
         },
         {
-            "package": "axiomasoft/corex-custom-fields",
+            "package": "corex/custom-fields",
             "enum": "CoreX\\CustomFields\\Errors\\Enums\\CustomFieldsErrorCode",
             "case": "ClaimLost",
             "code": "custom-fields.claim_lost",
@@ -25,7 +25,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-custom-fields",
+            "package": "corex/custom-fields",
             "enum": "CoreX\\CustomFields\\Errors\\Enums\\CustomFieldsErrorCode",
             "case": "DocumentRevisionMismatch",
             "code": "custom-fields.document_revision_mismatch",
@@ -36,7 +36,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-custom-fields",
+            "package": "corex/custom-fields",
             "enum": "CoreX\\CustomFields\\Errors\\Enums\\CustomFieldsErrorCode",
             "case": "FieldTypeUnavailable",
             "code": "custom-fields.field_type_unavailable",
@@ -47,7 +47,7 @@
             "category": "unavailable"
         },
         {
-            "package": "axiomasoft/corex-custom-fields",
+            "package": "corex/custom-fields",
             "enum": "CoreX\\CustomFields\\Errors\\Enums\\CustomFieldsErrorCode",
             "case": "IdempotencyConflict",
             "code": "custom-fields.idempotency_conflict",
@@ -58,7 +58,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-custom-fields",
+            "package": "corex/custom-fields",
             "enum": "CoreX\\CustomFields\\Errors\\Enums\\CustomFieldsErrorCode",
             "case": "InvalidFieldValue",
             "code": "custom-fields.invalid_field_value",
@@ -69,7 +69,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-custom-fields",
+            "package": "corex/custom-fields",
             "enum": "CoreX\\CustomFields\\Errors\\Enums\\CustomFieldsErrorCode",
             "case": "SchemaRevisionMismatch",
             "code": "custom-fields.schema_revision_mismatch",

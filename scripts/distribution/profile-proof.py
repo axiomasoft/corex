@@ -31,7 +31,7 @@ RECEIPT_PATH = ROOT / "build/distribution/profile-receipt.json"
 CARET = re.compile(r"^\^(\d+)\.(\d+)(?:\.(\d+))?$")
 INTERPRETER_MINORS = ("8.3", "8.4", "8.5")
 PROFILE_PHP = "8.4"
-REMOVAL_NAMES = {"axiomasoft/corex-search-intl": "Search Intl"}
+REMOVAL_NAMES = {"corex/search-intl": "Search Intl"}
 TASKS_WORKFLOW_VERSIONS = {"enabled": "fixture:version1", "unsupported-version": "fixture:missing-version"}
 PROBE = r"""<?php
 declare(strict_types=1);
@@ -75,7 +75,7 @@ if ($sqlite !== '') {
 }
 $bridge = null;
 if (getenv('COREX_SCENARIO_FIELDS_BRIDGE') !== false) {
-    $package = 'axiomasoft/corex-search-custom-fields';
+    $package = 'corex/search-custom-fields';
     $subscriber = 'CoreX\\SearchCustomFields\\Invalidation\\Contracts\\FieldSearchSubscriber';
     $contributions = [];
     if (in_array($package, $packages, true)) {
@@ -96,7 +96,7 @@ $taskBridge = null;
 if (getenv('COREX_SCENARIO_TASKS_WORKFLOW') !== false) {
     $captures = $app->tagged('corex.tasks.completion-captures');
     $taskBridge = [
-        'installed' => in_array('axiomasoft/corex-tasks-workflow', $packages, true),
+        'installed' => in_array('corex/tasks-workflow', $packages, true),
         'enabled' => $app['config']->get('corex-tasks-workflow.enabled'),
         'definition_ref' => $app['config']->get('corex-tasks-workflow.definition_ref'),
         'version_ref' => $app['config']->get('corex-tasks-workflow.version_ref'),
@@ -754,7 +754,7 @@ def install_app(
                 encoding="utf-8",
             )
     closure = dist_closure(packages, load_json(repository / "packages.json")["packages"])
-    if "axiomasoft/corex-operations" in closure:
+    if "corex/operations" in closure:
         providers = consumer / "bootstrap/providers.php"
         contents = providers.read_text(encoding="utf-8")
         providers.write_text(contents.replace("return [", "return [\n    \\CoreX\\Operations\\OperationsServiceProvider::class,", 1), encoding="utf-8")
@@ -948,7 +948,7 @@ def assert_providers(consumer: Path, report: dict, cell_id: str) -> None:
         if not is_corex_package(name) and name != "flex/crm":
             continue
         expected = package.get("extra", {}).get("laravel", {}).get("providers", [])
-        if name == "axiomasoft/corex-operations":
+        if name == "corex/operations":
             expected = [r"CoreX\Operations\OperationsServiceProvider"]
         for provider in expected:
             if provider not in providers:
@@ -1102,8 +1102,8 @@ def prove(candidate: Path | None, *, mode: str, only: str | None, php: str | Non
             "mode": mode,
             "matrix": results,
             "dod": {
-                "DOD-14": "NOT_APPLICABLE" if not portable else ("PASS" if all("axiomasoft/corex-search-meilisearch" not in cell["installed"] for cell in portable) else "FAIL"),
-                "DOD-15": "NOT_APPLICABLE" if not portable else ("PASS" if all("axiomasoft/corex-search-intl" in cell["removed"] for cell in portable) else "FAIL"),
+                "DOD-14": "NOT_APPLICABLE" if not portable else ("PASS" if all("corex/search-meilisearch" not in cell["installed"] for cell in portable) else "FAIL"),
+                "DOD-15": "NOT_APPLICABLE" if not portable else ("PASS" if all("corex/search-intl" in cell["removed"] for cell in portable) else "FAIL"),
                 "DOD-26": "NOT_APPLICABLE" if mode == "edges" else "PASS",
             },
         }

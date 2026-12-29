@@ -23,11 +23,11 @@
         "default_database": "a",
         "http": true,
         "packages": [
-          "axiomasoft/corex",
-          "axiomasoft/corex-scheduler",
-          "axiomasoft/corex-recurring-tasks",
-          "axiomasoft/corex-tasks",
-          "axiomasoft/corex-search-custom-fields"
+          "corex/core",
+          "corex/scheduler",
+          "corex/recurring-tasks",
+          "corex/tasks",
+          "corex/search-custom-fields"
         ],
         "extension_fixture": {
           "id": "equipment-registry",
@@ -145,14 +145,14 @@
         "default_database": "control",
         "http": true,
         "packages": [
-          "axiomasoft/corex",
-          "axiomasoft/corex-intl",
-          "axiomasoft/corex-tenancy",
-          "axiomasoft/corex-access",
-          "axiomasoft/corex-operations"
+          "corex/core",
+          "corex/intl",
+          "corex/tenancy",
+          "corex/access",
+          "corex/operations"
         ],
         "prerequisites": [
-          "axiomasoft/tenant-laravel"
+          "tenant/laravel"
         ],
         "product": "flex/crm"
       },

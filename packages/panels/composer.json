@@ -1,14 +1,14 @@
 {
-    "name": "axiomasoft/corex-panels",
+    "name": "corex/panels",
     "description": "Trusted CoreX context integration for Packman panels and saved views.",
     "type": "library",
     "license": "MIT",
     "require": {
-        "php": "^8.4",
+        "php": ">=8.5 <8.7",
         "ext-filter": "*",
-        "axiomasoft/corex": "^2.0@dev",
-        "axiomasoft/packman": "^0.1",
-        "axiomasoft/packman-panels": "^0.1",
+        "corex/core": "^2.0",
+        "packman/core": "^0.1",
+        "packman/panels": "^0.1",
         "illuminate/contracts": "^13.0",
         "illuminate/support": "^13.0"
     },
@@ -19,9 +19,9 @@
         "orchestra/testbench": "^11.3",
         "orchestra/testbench-core": "^11.5",
         "pestphp/pest": "^5.2",
-        "axiomasoft/packman-schema": "^0.1",
+        "packman/schema": "^0.1",
         "psr/clock": "^1.0",
-        "axiomasoft/corex-custom-fields": "^2.0@dev"
+        "corex/custom-fields": "^2.0"
     },
     "autoload": {
         "psr-4": {
@@ -64,7 +64,7 @@
             "url": "../core",
             "options": {
                 "versions": {
-                    "axiomasoft/corex": "2.0.x-dev"
+                    "corex/core": "2.0.x-dev"
                 },
                 "reference": "config"
             }
@@ -74,7 +74,7 @@
             "url": "../custom-fields",
             "options": {
                 "versions": {
-                    "axiomasoft/corex-custom-fields": "2.0.x-dev"
+                    "corex/custom-fields": "2.0.x-dev"
                 },
                 "reference": "config"
             }

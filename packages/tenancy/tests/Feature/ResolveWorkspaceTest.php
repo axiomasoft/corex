@@ -32,7 +32,7 @@ beforeEach(function (): void {
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
 
-    $this->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    $this->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
 
     config(['corex-tenancy.workspace.path_segment' => 'w']);
     app()->forgetInstance(TenancyOptions::class);
@@ -99,8 +99,8 @@ function initializedAccountRW(array $overrides = []): Account
 
     initTenantContext($account);
 
-    resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex:tenant'], 'tenant');
-    resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex-tenancy:tenant'], 'tenant');
+    resolve(SchemaMigrator::class)->migrateSets(['corex/core:tenant'], 'tenant');
+    resolve(SchemaMigrator::class)->migrateSets(['corex/tenancy:tenant'], 'tenant');
 
     return $account;
 }

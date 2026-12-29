@@ -18,11 +18,11 @@ use Packman\Schema\Contracts\Migration\SchemaSets;
 final class SchemaGate
 {
     private const array VERSION_THREE_TENANT_PATHS = [
-        'axiomasoft/corex:tenant' => 'packages/core/database/migrations/tenant',
-        'axiomasoft/corex-import-export:tenant' => 'packages/import-export/database/migrations/tenant',
-        'axiomasoft/corex-notifications:tenant' => 'packages/notifications/database/migrations/tenant',
-        'axiomasoft/corex-media:tenant' => 'packages/media/database/migrations/tenant',
-        'axiomasoft/corex-operations:tenant' => 'packages/operations/database/migrations/tenant',
+        'corex/core:tenant' => 'packages/core/database/migrations/tenant',
+        'corex/import-export:tenant' => 'packages/import-export/database/migrations/tenant',
+        'corex/notifications:tenant' => 'packages/notifications/database/migrations/tenant',
+        'corex/media:tenant' => 'packages/media/database/migrations/tenant',
+        'corex/operations:tenant' => 'packages/operations/database/migrations/tenant',
     ];
 
     /** @var list<SchemaHit> */
@@ -903,12 +903,12 @@ final class SchemaGate
             }
         };
         $app = $resolver::create(options: ['extra' => ['providers' => $providers, 'dont-discover' => ['*']]]);
-        $codes = ['axiomasoft/corex' => '01', 'axiomasoft/corex-tenancy' => '02', 'axiomasoft/corex-access' => '03',
-            'axiomasoft/corex-operations' => '05', 'axiomasoft/corex-webhooks' => '06',
-            'axiomasoft/corex-panels' => '07', 'axiomasoft/corex-custom-fields' => '08', 'axiomasoft/corex-intl' => '09',
-            'axiomasoft/corex-media' => '10', 'axiomasoft/corex-notifications' => '11', 'axiomasoft/corex-search' => '12',
-            'axiomasoft/corex-import-export' => '13', 'axiomasoft/corex-scheduler' => '14', 'axiomasoft/corex-workflow' => '15',
-            'axiomasoft/corex-tasks' => '16', 'axiomasoft/corex-recurring-tasks' => '17', 'flex/crm' => '50'];
+        $codes = ['corex/core' => '01', 'corex/tenancy' => '02', 'corex/access' => '03',
+            'corex/operations' => '05', 'corex/webhooks' => '06',
+            'corex/panels' => '07', 'corex/custom-fields' => '08', 'corex/intl' => '09',
+            'corex/media' => '10', 'corex/notifications' => '11', 'corex/search' => '12',
+            'corex/import-export' => '13', 'corex/scheduler' => '14', 'corex/workflow' => '15',
+            'corex/tasks' => '16', 'corex/recurring-tasks' => '17', 'flex/crm' => '50'];
         $sets = [];
 
         try {

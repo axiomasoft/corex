@@ -486,7 +486,7 @@ final class DatabaseLifecyclePlans implements LifecyclePlans
         $quarantined = [];
         $actions = [];
         $blockers = [];
-        $owner = 'axiomasoft/corex';
+        $owner = 'corex/core';
 
         try {
             $host = $this->inventory();

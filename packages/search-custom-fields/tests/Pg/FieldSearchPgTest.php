@@ -94,7 +94,7 @@ final class FieldSearchPgTest extends SchemaPgTestCase
     protected function defineDatabaseMigrations(): void
     {
         parent::defineDatabaseMigrations();
-        $this->migrateSchemaSets(['axiomasoft/corex-search:tenant'], DB::getDefaultConnection());
+        $this->migrateSchemaSets(['corex/search:tenant'], DB::getDefaultConnection());
     }
 
     protected function setUp(): void

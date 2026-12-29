@@ -32,7 +32,7 @@ beforeEach(function (): void {
     app()->forgetInstance(CoreOptions::class);
     DB::statement('DROP SCHEMA IF EXISTS public CASCADE');
     DB::statement('CREATE SCHEMA public');
-    $this->migrateSchemaSets(['axiomasoft/corex:tenant'], DB::getDefaultConnection());
+    $this->migrateSchemaSets(['corex/core:tenant'], DB::getDefaultConnection());
     app()->instance(ImpersonationService::class, new NullImpersonationService);
 });
 

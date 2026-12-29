@@ -1,9 +1,9 @@
 {
     "schema": "packman-error-codes/1",
-    "package": "axiomasoft/corex-notifications",
+    "package": "corex/notifications",
     "codes": [
         {
-            "package": "axiomasoft/corex-notifications",
+            "package": "corex/notifications",
             "enum": "CoreX\\Notifications\\Errors\\Enums\\NotificationsErrorCode",
             "case": "NotificationAccessDenied",
             "code": "notifications.notification_access_denied",
@@ -14,7 +14,7 @@
             "category": "authorization"
         },
         {
-            "package": "axiomasoft/corex-notifications",
+            "package": "corex/notifications",
             "enum": "CoreX\\Notifications\\Errors\\Enums\\NotificationsErrorCode",
             "case": "NotificationOperationConflict",
             "code": "notifications.notification_operation_conflict",

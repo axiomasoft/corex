@@ -49,7 +49,7 @@ use RuntimeException;
 
 final class Effects implements ExportSchemaWitness, ExportSource
 {
-    public const string MEDIA = 'axiomasoft/corex-media';
+    public const string MEDIA = 'corex/media';
 
     public const string ENTITY = 'cas.equipment';
 
@@ -103,7 +103,7 @@ final class Effects implements ExportSchemaWitness, ExportSource
             }
         }
         $sets = ScenarioSetup::install('owner-effects', true);
-        $sets['budget'] = app(SchemaMigrator::class)->migrateSets(['axiomasoft/corex-operations:budget']);
+        $sets['budget'] = app(SchemaMigrator::class)->migrateSets(['corex/operations:budget']);
         $a = Scenario::connection('a');
         $w2 = Scenario::workspace(Scenario::W2);
         $a->table('wsp_workspaces')->insert(['id' => $w2->id, 'slug' => $w2->slug, 'name' => $w2->slug, 'type' => $w2->type, 'path' => $w2->path]);

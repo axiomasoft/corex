@@ -51,7 +51,7 @@ def public_proof(consumer: Path, binary: str, version: str) -> dict:
 require 'vendor/autoload.php';
 $provider = new ReflectionClass(CoreX\Tasks\TasksServiceProvider::class);
 echo json_encode([
-    'version' => Composer\InstalledVersions::getPrettyVersion('axiomasoft/corex-tasks'),
+    'version' => Composer\InstalledVersions::getPrettyVersion('corex/tasks'),
     'provider' => $provider->getFileName(),
 ], JSON_THROW_ON_ERROR);
 """
@@ -59,7 +59,7 @@ echo json_encode([
     if completed.returncode:
         raise ConsumerError(completed.stderr or "public consumer failed")
     result = json.loads(completed.stdout)
-    expected = consumer / "vendor/axiomasoft/corex-tasks/src/TasksServiceProvider.php"
+    expected = consumer / "vendor/corex/tasks/src/TasksServiceProvider.php"
     if result != {"version": version, "provider": str(expected)}:
         raise ConsumerError(f"public consumer loaded unexpected Tasks provider: {result}")
     return {"assertions": 2, "provider": "CoreX\\Tasks\\TasksServiceProvider"}

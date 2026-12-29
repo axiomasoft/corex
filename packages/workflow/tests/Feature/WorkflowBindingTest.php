@@ -29,7 +29,7 @@ function triggerRequest(string $key, array $snapshot = ['status' => 'new']): Tri
     return new TriggerRequest(
         context: $context,
         scope: resolve(DataScopeFactory::class)->forCurrentPrincipal($context),
-        module: 'axiomasoft/corex-workflow',
+        module: 'corex/workflow',
         entityHandle: 'test.ticket',
         eventId: 'event:1',
         eventName: 'created',
@@ -86,7 +86,7 @@ it('rejects empty definition and version refs before insert', function (string $
     captureWorkflow(new TriggerRequest(
         context: $context,
         scope: resolve(DataScopeFactory::class)->forCurrentPrincipal($context),
-        module: 'axiomasoft/corex-workflow',
+        module: 'corex/workflow',
         entityHandle: 'test.ticket',
         eventId: 'event:1',
         eventName: 'created',
@@ -110,7 +110,7 @@ it('stores the stamp inside the payload and excludes the fingerprint from the ha
     expect($stored['identity'])->toMatchArray([
         'schema' => 'workflow-definition/2',
         'point' => 'workflow.trigger',
-        'id' => 'axiomasoft/corex-workflow:test.ticket:created',
+        'id' => 'corex/workflow:test.ticket:created',
         'version' => 'version:1',
     ])->and($stored['registryFingerprint'])->toBe(resolve(ModuleRegistry::class)->compiled()->fingerprint)
         ->and($row->payload_hash)->toBe(hash(
@@ -209,15 +209,22 @@ it('treats an unrelated registry fingerprint change as the same work', function 
 });
 
 it('checks workflow triggers through the public Packman registry projection', function (): void {
-    $payload = CompiledRegistry::empty()->toArray();
-    $payload['extensions'] = [[
-        'point' => 'workflow.trigger', 'id' => 'axiomasoft/corex-workflow:test.ticket:created',
-        'owner' => 'axiomasoft/corex-workflow', 'ownerVersion' => '2.0.0', 'payload' => ['event' => 'created'],
-    ]];
-    $payload['fingerprint'] = CompiledRegistry::hashCanonical($payload['compiler'], $payload['modules'], $payload['extensions'], $payload['replacements']);
     $registry = Mockery::mock(ModuleRegistry::class);
     $registry->shouldReceive('isActive')->andReturnTrue();
-    $registry->shouldReceive('compiled')->andReturn(CompiledRegistry::fromArray($payload));
+    $registry->shouldReceive('compiled')->andReturn(new CompiledRegistry(
+        entities: [],
+        entityFields: [],
+        permissions: [],
+        api: [],
+        filament: [],
+        menu: [],
+        routes: [],
+        workflow: [],
+        extensions: [[
+            'point' => 'workflow.trigger', 'id' => 'corex/workflow:test.ticket:created',
+            'owner' => 'corex/workflow', 'ownerVersion' => '2.0.0', 'payload' => ['event' => 'created'],
+        ]],
+    ));
     $this->app->instance(ModuleRegistry::class, $registry);
     config(['corex-workflow.enforce_declarations' => true]);
     $this->app->forgetInstance(WorkflowOptions::class);

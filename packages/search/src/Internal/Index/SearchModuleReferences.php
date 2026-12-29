@@ -42,7 +42,7 @@ final readonly class SearchModuleReferences implements ModuleReferences, Referen
 
     public function owner(): string
     {
-        return 'axiomasoft/corex-search';
+        return 'corex/search';
     }
 
     public function scan(ModuleRef $module, DataScope $scope, ?ReferenceCursor $after): ReferencePage

@@ -142,7 +142,7 @@ $foreignKeyTargets = static function (string $source) use ($literalModelTables):
 
 /**
  * Таблицы, создаваемые миграцией: `Schema::create('X'` (только литералы —
- * конфиг-driven имена в axiomasoft/corex проверяются директорией, не именем).
+ * конфиг-driven имена в corex/core проверяются директорией, не именем).
  *
  * @return list<string>
  */
@@ -277,7 +277,7 @@ test('tenant-layer migrations declare no foreign key to a root_ table', function
 // Pre-mortem migration-path partition.
 // ---------------------------------------------------------------------------
 
-test('every axiomasoft/corex-tenancy migration is classified root or tenant by its directory', function () use ($packageRoot, $migrationFiles, $rootLayerDir, $tenantLayerDir): void {
+test('every corex/tenancy migration is classified root or tenant by its directory', function () use ($packageRoot, $migrationFiles, $rootLayerDir, $tenantLayerDir): void {
     $all = $migrationFiles($packageRoot.'/database/migrations');
     $root = $migrationFiles($rootLayerDir);
     $tenant = $migrationFiles($tenantLayerDir);

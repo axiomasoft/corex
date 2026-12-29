@@ -45,7 +45,7 @@ function messagingSampleEnvelope(array $overrides = []): MessageEnvelope
 {
     return new MessageEnvelope(
         messageId: $overrides['messageId'] ?? 'msg-1',
-        source: $overrides['source'] ?? 'axiomasoft/corex',
+        source: $overrides['source'] ?? 'corex/core',
         name: $overrides['name'] ?? 'membership.expired',
         contractVersion: $overrides['contractVersion'] ?? 1,
         occurredAt: $overrides['occurredAt'] ?? new DateTimeImmutable('2026-01-01T00:00:00Z'),
@@ -91,7 +91,7 @@ function outboxRelayMigrate(): void
     config(['database.default' => 'pgsql']);
     DB::statement('DROP SCHEMA IF EXISTS public CASCADE');
     DB::statement('CREATE SCHEMA public');
-    test()->migrateSchemaSets(['axiomasoft/corex:tenant'], 'pgsql');
+    test()->migrateSchemaSets(['corex/core:tenant'], 'pgsql');
     messagingWorkScope();
     outboxAppendBindRegistry(outboxAppendDeclaredContract());
 }

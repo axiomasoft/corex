@@ -24,7 +24,7 @@ use Psr\Clock\ClockInterface;
 #[Internal]
 final readonly class TransferReferences
 {
-    private const string OWNER = 'axiomasoft/corex-import-export';
+    private const string OWNER = 'corex/import-export';
 
     public function __construct(
         private ReferenceAdmission $admission,

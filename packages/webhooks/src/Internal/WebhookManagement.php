@@ -172,7 +172,7 @@ final readonly class WebhookManagement
     public static function deliveryOrdering(): OrderingRegistry
     {
         return OrderingFactory::fromOperations([new Operation(
-            module: 'axiomasoft/corex-operations',
+            module: 'corex/operations',
             id: 'webhook-deliveries.list',
             version: 'v2',
             method: 'GET',

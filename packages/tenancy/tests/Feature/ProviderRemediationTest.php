@@ -6,8 +6,8 @@ use Packman\Schema\Enums\SchemaScope;
 
 it('registers control plane and tenant schema on distinct scopes', function (): void {
     $sets = resolve(SchemaSets::class);
-    expect($sets->get('axiomasoft/corex-tenancy:root')->scope)->toBe(SchemaScope::Central)
-        ->and($sets->get('axiomasoft/corex-tenancy:tenant')->scope)->toBe(SchemaScope::Tenant)
+    expect($sets->get('corex/tenancy:root')->scope)->toBe(SchemaScope::Central)
+        ->and($sets->get('corex/tenancy:tenant')->scope)->toBe(SchemaScope::Tenant)
         ->and(glob(database_path('migrations/*.php')))->toBe([]);
 });
 

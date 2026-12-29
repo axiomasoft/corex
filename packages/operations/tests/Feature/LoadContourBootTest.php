@@ -25,14 +25,14 @@ final class LoadContourBootTest extends TestCase
         self::assertArrayHasKey(OperationsServiceProvider::class, $surface['symbols']);
         self::assertSame('spi', $surface['symbols'][OperationsServiceProvider::class]['layer']);
         self::assertSame('call', $surface['symbols'][OperationsServiceProvider::class]['spi_kind']);
-        self::assertSame(['ext-filter', 'ext-mbstring', 'php', 'axiomasoft/corex', 'illuminate/auth', 'illuminate/console', 'illuminate/contracts', 'illuminate/database', 'illuminate/http', 'illuminate/support', 'illuminate/validation', 'psr/clock', 'symfony/http-kernel', 'axiomasoft/packman', 'axiomasoft/packman-modules', 'axiomasoft/packman-schema'], array_keys($require));
+        self::assertSame(['ext-filter', 'ext-mbstring', 'php', 'corex/core', 'illuminate/auth', 'illuminate/console', 'illuminate/contracts', 'illuminate/database', 'illuminate/http', 'illuminate/support', 'illuminate/validation', 'psr/clock', 'symfony/http-kernel', 'packman/core', 'packman/modules', 'packman/schema'], array_keys($require));
         self::assertSame('^13.0', $require['illuminate/http']);
         self::assertSame('^13.0', $require['illuminate/support']);
         self::assertSame('^13.0', $require['illuminate/validation']);
         self::assertSame(['opis/json-schema', 'ext-curl'], array_keys($composer['suggest']));
-        self::assertSame(['axiomasoft/corex-webhooks'], array_values(array_filter(
+        self::assertSame(['corex/webhooks'], array_values(array_filter(
             array_keys($composer['require-dev']),
-            static fn (string $dependency): bool => str_starts_with($dependency, 'axiomasoft/corex-'),
+            static fn (string $dependency): bool => str_starts_with($dependency, 'corex/'),
         )));
         self::assertMatchesRegularExpression('/\A13\./', Application::VERSION);
         self::assertSame([], $this->foreignInternalImports());
@@ -40,7 +40,7 @@ final class LoadContourBootTest extends TestCase
         $gate = json_decode((string) file_get_contents(dirname(__DIR__, 4).'/scripts/package-graph-gate.json'), true);
         $edges = array_values(array_filter(
             $gate['allowlist'],
-            static fn (array $entry): bool => $entry['from'] === 'axiomasoft/corex-operations',
+            static fn (array $entry): bool => $entry['from'] === 'corex/operations',
         ));
 
         self::assertSame([], $edges);

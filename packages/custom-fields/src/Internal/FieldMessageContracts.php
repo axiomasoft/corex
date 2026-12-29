@@ -19,7 +19,7 @@ final class FieldMessageContracts
     public static function all(): array
     {
         return array_map(static fn (string $name): MessageContract => new MessageContract(name: $name, version: 2,
-            class: MessageClass::IntegrationEvent, owner: 'axiomasoft/corex-custom-fields', maxPiiClass: PiiClass::Pseudonymous,
+            class: MessageClass::IntegrationEvent, owner: 'corex/custom-fields', maxPiiClass: PiiClass::Pseudonymous,
             channel: 'fields', dataSchema: 'urn:corex:schema:'.$name.'.v2', derived: true),
             [FieldSchemaChangeRequested::NAME, FieldSchemaChanged::NAME, FieldValuesChanged::NAME]);
     }

@@ -18,7 +18,7 @@ function stampRequest(string $definitionRef = 'definition:1', string $versionRef
             'fixture-deployment', '11111111-1111-7111-8111-111111111111', null,
             'fixture-binding', 1, 'fixture-incarnation', str_repeat('a', 64), 'user', 'actor',
         ),
-        module: 'axiomasoft/corex-workflow',
+        module: 'corex/workflow',
         entityHandle: 'test.ticket',
         eventId: 'event:1',
         eventName: 'created',
@@ -42,7 +42,7 @@ it('derives the trigger identity and keeps the fingerprint out of the replay has
     ));
 
     expect($stamp->point)->toBe('workflow.trigger')
-        ->and($stamp->id)->toBe('axiomasoft/corex-workflow:test.ticket:created')
+        ->and($stamp->id)->toBe('corex/workflow:test.ticket:created')
         ->and($stamp->version)->toBe('version:1')
         ->and($stored['registryFingerprint'])->toBe('fingerprint-a')
         ->and(WorkflowDefinitionStamp::payloadHash('trigger', 'workflow:stamp:1', WorkflowDefinitionStamp::canonicalPayload($stored)))

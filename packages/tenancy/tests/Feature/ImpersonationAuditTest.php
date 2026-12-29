@@ -31,7 +31,7 @@ beforeEach(function (): void {
     DB::statement('DROP SCHEMA IF EXISTS public CASCADE');
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
-    test()->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    test()->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
 });
 
 afterEach(function (): void {

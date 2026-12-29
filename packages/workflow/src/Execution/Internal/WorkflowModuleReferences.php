@@ -22,7 +22,7 @@ final readonly class WorkflowModuleReferences implements ModuleTableReferences
 
     public function owner(): string
     {
-        return 'axiomasoft/corex-workflow';
+        return 'corex/workflow';
     }
 
     public function moduleTables(): array

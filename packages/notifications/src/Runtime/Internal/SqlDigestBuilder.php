@@ -67,7 +67,7 @@ final readonly class SqlDigestBuilder implements DigestBuilder
         $scopeKey = hash('sha256', $encodedScope);
 
         return $this->connection->transaction(function () use ($scope, $encodedScope, $scopeKey, $recipient, $window): ?DigestRef {
-            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'axiomasoft/corex-notifications', kind: 'digest', witness: ['recipient' => $recipient, 'window' => $window]);
+            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'corex/notifications', kind: 'digest', witness: ['recipient' => $recipient, 'window' => $window]);
             $this->currentScope->assert(scope: $scope, connection: $this->connection);
             $logical = NotificationScope::logical($scope);
             $recipientIdentity = [...$logical, 'kind' => $recipient->kind, 'id' => $recipient->id];

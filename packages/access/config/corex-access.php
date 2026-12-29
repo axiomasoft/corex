@@ -35,7 +35,7 @@ return [
     | Workspace scope class override
     |--------------------------------------------------------------------------
     | null (default) = use the scope named by the kernel
-    | CoreX\Context\Laravel\WorkspaceScopeProvider, which axiomasoft/corex-tenancy
+    | CoreX\Context\Laravel\WorkspaceScopeProvider, which corex/tenancy
     | binds; no binding = boxed profile, explicitly no workspace scope.
     | A class set here overrides the provider and MUST exist — a missing
     | class fails at boot instead of silently leaving models unscoped.
@@ -51,10 +51,10 @@ return [
     | `Identity\PrincipalUserProvider` reads this table via query-builder and
     | returns a CoreX\Access\Laravel\PrincipalIdentity(user, <id>) — the shared seam BOTH login
     | lanes construct through: the OIDC lane
-    | (axiomasoft/corex-tenancy) ends in `Auth::loginUsingId($sub)`, which resolves
+    | (corex/tenancy) ends in `Auth::loginUsingId($sub)`, which resolves
     | through this exact provider. `connection`/`table` name a table by
-    | STRING, never an imported model — axiomasoft/corex-access does not depend on
-    | axiomasoft/corex-tenancy, so a boxed profile without it points `table` at
+    | STRING, never an imported model — corex/access does not depend on
+    | corex/tenancy, so a boxed profile without it points `table` at
     | its own users table instead. `enabled=false` skips registering the
     | `corex-principal` auth driver entirely.
     */

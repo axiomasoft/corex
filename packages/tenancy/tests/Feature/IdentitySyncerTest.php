@@ -17,7 +17,7 @@ use Packman\Schema\Contracts\Migration\SchemaMigrator;
 uses()->group('pg');
 
 // integration-FK migration for the tenant schema needs sys_departments — owned by
-// axiomasoft/corex, assembled here the same way a real golden-template build would.
+// corex/core, assembled here the same way a real golden-template build would.
 
 const TENANT_DB_IS = 'acc_is_test';
 
@@ -27,7 +27,7 @@ beforeEach(function (): void {
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
 
-    $this->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    $this->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
 
     DB::statement('DROP DATABASE IF EXISTS '.TENANT_DB_IS);
     DB::statement('CREATE DATABASE '.TENANT_DB_IS);
@@ -104,8 +104,8 @@ function migrateUsersTableIS(AccountRef $ref): void
     $manager = resolve(TenancyManager::class);
 
     $manager->runFor($ref, null, function (): void {
-        resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex:tenant'], 'tenant');
-        resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex-tenancy:tenant'], 'tenant');
+        resolve(SchemaMigrator::class)->migrateSets(['corex/core:tenant'], 'tenant');
+        resolve(SchemaMigrator::class)->migrateSets(['corex/tenancy:tenant'], 'tenant');
     });
 }
 

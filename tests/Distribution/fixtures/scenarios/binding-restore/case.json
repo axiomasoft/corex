@@ -11,10 +11,10 @@
     "default_database": "control",
     "http": true,
     "packages": [
-      "axiomasoft/corex", "axiomasoft/corex-tenancy", "axiomasoft/corex-access",
-      "axiomasoft/corex-search", "axiomasoft/corex-scheduler"
+      "corex/core", "corex/tenancy", "corex/access",
+      "corex/search", "corex/scheduler"
     ],
-    "prerequisites": ["axiomasoft/tenant-laravel"]
+    "prerequisites": ["tenant/laravel"]
   },
   "processes": {
     "producer": ["php", "{fixture}/probe.php", "produce"],

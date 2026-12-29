@@ -130,7 +130,7 @@ final readonly class StartIntentWorker
                     effect: $effect, ownerRef: $id, claimToken: Value::text(Value::field(row: $row, name: 'claim_token')), attempt: Value::integer(Value::field(row: $row, name: 'attempt')),
                     deadline: new DateTimeImmutable(Value::text(Value::field(row: $row, name: 'lease_until')), new DateTimeZone('UTC')), digest: $digest,
                     singleInstanceReference: true,
-                ), producer: 'axiomasoft/corex-workflow', ledger: $this->effects);
+                ), producer: 'corex/workflow', ledger: $this->effects);
 
                 if (! $this->intents->compareAndSet(db: $db, scope: $scope, row: $row, expectedState: 'claimed', changes: ['state' => 'sending', 'provider_ticket' => $ticket->id])) {
                     return;

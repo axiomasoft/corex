@@ -30,7 +30,7 @@ beforeEach(function (): void {
     DB::statement('CREATE SCHEMA public');
     LocalWorkContexts::install(app())->initialize(new AccountRef('delivery', 'delivery', 'active', [], []));
     WorkScopeFixture::install(app(), principalId: 'publisher', principalKind: 'service')->scope();
-    $this->migrateSchemaSets(['axiomasoft/corex:tenant'], DB::getDefaultConnection());
+    $this->migrateSchemaSets(['corex/core:tenant'], DB::getDefaultConnection());
 });
 
 it('records committed audit only after the outer transaction succeeds', function (): void {

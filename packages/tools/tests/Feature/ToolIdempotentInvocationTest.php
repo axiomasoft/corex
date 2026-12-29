@@ -123,7 +123,7 @@ final class ToolIdempotentInvocationTest extends TestCase
     {
         Schema::dropIfExists('sys_api_idempotency');
         Schema::dropIfExists('idempotent_effects');
-        resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex-operations:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
+        resolve(SchemaMigrator::class)->migrateSets(['corex/operations:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
         Schema::create('idempotent_effects', static function (Blueprint $table): void {
             $table->id();
             $table->string('value');
@@ -313,7 +313,7 @@ final class ToolIdempotentInvocationTest extends TestCase
         $this->prepareTenantStorage();
         $guard = $this->mountTransport();
         $guard->connection = $this->connection;
-        resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex-operations:budget'], null);
+        resolve(SchemaMigrator::class)->migrateSets(['corex/operations:budget'], null);
         $budget = resolve(ApiSchemaConnections::class)->budget();
         $this->app->instance(BudgetExecution::class, new BudgetAdmission(
             budget: new SqlOperationBudget(

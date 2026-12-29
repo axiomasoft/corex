@@ -21,7 +21,7 @@ return [
     'schema' => 'corex-public-error-contract/2',
     'contracts' => [
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.not_found',
             'category' => 'not_found',
             'retryable' => false,
@@ -30,7 +30,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-webhooks',
+            'owner' => 'corex/webhooks',
             'code' => 'webhooks.unknown_message_contract',
             'category' => 'validation',
             'retryable' => false,
@@ -39,7 +39,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-webhooks',
+            'owner' => 'corex/webhooks',
             'code' => 'webhooks.webhook_subscription_cap',
             'category' => 'validation',
             'retryable' => false,
@@ -48,7 +48,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-webhooks',
+            'owner' => 'corex/webhooks',
             'code' => 'webhooks.webhook_endpoint_changed',
             'category' => 'conflict',
             'retryable' => false,
@@ -57,7 +57,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-webhooks',
+            'owner' => 'corex/webhooks',
             'code' => 'webhooks.webhook_replay_expired',
             'category' => 'conflict',
             'retryable' => false,
@@ -66,7 +66,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.account_unavailable',
             'category' => 'authorization',
             'retryable' => false,
@@ -75,7 +75,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.access_denied',
             'category' => 'authorization',
             'retryable' => false,
@@ -84,7 +84,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.authentication_required',
             'category' => 'authentication',
             'retryable' => false,
@@ -93,7 +93,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.catalogue_limit',
             'category' => 'authorization',
             'retryable' => false,
@@ -102,7 +102,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.conflict',
             'category' => 'conflict',
             'retryable' => false,
@@ -111,7 +111,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.context_required',
             'category' => 'authorization',
             'retryable' => false,
@@ -120,7 +120,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.cursor_invalid',
             'category' => 'validation',
             'retryable' => false,
@@ -129,7 +129,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.forbidden',
             'category' => 'authorization',
             'retryable' => false,
@@ -138,7 +138,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.idempotency_conflict',
             'category' => 'conflict',
             'retryable' => false,
@@ -147,7 +147,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.idempotency_contract_mismatch',
             'category' => 'conflict',
             'retryable' => false,
@@ -156,7 +156,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.idempotency_in_progress',
             'category' => 'conflict',
             'retryable' => true,
@@ -165,7 +165,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.idempotency_key_forbidden',
             'category' => 'validation',
             'retryable' => false,
@@ -174,7 +174,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.idempotency_key_invalid',
             'category' => 'validation',
             'retryable' => false,
@@ -183,7 +183,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.idempotency_key_required',
             'category' => 'validation',
             'retryable' => false,
@@ -192,7 +192,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.idempotency_not_supported',
             'category' => 'validation',
             'retryable' => false,
@@ -201,7 +201,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex',
+            'owner' => 'corex/core',
             'code' => 'core.internal_error',
             'category' => 'internal',
             'retryable' => false,
@@ -210,7 +210,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.invalid_request',
             'category' => 'validation',
             'retryable' => false,
@@ -219,7 +219,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.module_unavailable',
             'category' => 'not_found',
             'retryable' => false,
@@ -228,7 +228,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.operation_not_found',
             'category' => 'not_found',
             'retryable' => false,
@@ -237,7 +237,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.operation_unsupported',
             'category' => 'not_found',
             'retryable' => false,
@@ -246,7 +246,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.ordering_version_unsupported',
             'category' => 'validation',
             'retryable' => false,
@@ -255,7 +255,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.rate_limited',
             'category' => 'rate_limit',
             'retryable' => false,
@@ -264,7 +264,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.reconciliation_required',
             'category' => 'conflict',
             'retryable' => false,
@@ -273,7 +273,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.request_rejected',
             'category' => 'validation',
             'retryable' => false,
@@ -282,7 +282,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.resource_not_found',
             'category' => 'not_found',
             'retryable' => false,
@@ -291,7 +291,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.scope_required',
             'category' => 'authorization',
             'retryable' => false,
@@ -300,7 +300,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'code' => 'operations.validation_failed',
             'category' => 'validation',
             'retryable' => false,
@@ -311,7 +311,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-custom-fields',
+            'owner' => 'corex/custom-fields',
             'code' => 'custom-fields.access_denied',
             'category' => 'authorization',
             'retryable' => false,
@@ -320,7 +320,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-custom-fields',
+            'owner' => 'corex/custom-fields',
             'code' => 'custom-fields.claim_lost',
             'category' => 'conflict',
             'retryable' => false,
@@ -329,7 +329,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-custom-fields',
+            'owner' => 'corex/custom-fields',
             'code' => 'custom-fields.document_revision_mismatch',
             'category' => 'conflict',
             'retryable' => false,
@@ -338,7 +338,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-custom-fields',
+            'owner' => 'corex/custom-fields',
             'code' => 'custom-fields.field_type_unavailable',
             'category' => 'unavailable',
             'retryable' => false,
@@ -347,7 +347,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-custom-fields',
+            'owner' => 'corex/custom-fields',
             'code' => 'custom-fields.idempotency_conflict',
             'category' => 'conflict',
             'retryable' => false,
@@ -356,7 +356,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-custom-fields',
+            'owner' => 'corex/custom-fields',
             'code' => 'custom-fields.invalid_field_value',
             'category' => 'validation',
             'retryable' => false,
@@ -365,7 +365,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-custom-fields',
+            'owner' => 'corex/custom-fields',
             'code' => 'custom-fields.schema_revision_mismatch',
             'category' => 'conflict',
             'retryable' => false,
@@ -374,7 +374,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-search',
+            'owner' => 'corex/search',
             'code' => 'search.feature_unavailable',
             'category' => 'unsupported',
             'retryable' => false,
@@ -383,7 +383,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-search',
+            'owner' => 'corex/search',
             'code' => 'search.generation_changed',
             'category' => 'conflict',
             'retryable' => false,
@@ -392,7 +392,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-search',
+            'owner' => 'corex/search',
             'code' => 'search.index_not_ready',
             'category' => 'unavailable',
             'retryable' => false,
@@ -401,7 +401,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-search',
+            'owner' => 'corex/search',
             'code' => 'search.invalid_cursor',
             'category' => 'validation',
             'retryable' => false,
@@ -410,7 +410,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-search',
+            'owner' => 'corex/search',
             'code' => 'search.metadata_denied',
             'category' => 'authorization',
             'retryable' => false,
@@ -419,7 +419,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/corex-search',
+            'owner' => 'corex/search',
             'code' => 'search.witness_changed',
             'category' => 'conflict',
             'retryable' => false,
@@ -428,7 +428,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/packman',
+            'owner' => 'packman/core',
             'code' => 'packman.schema_duplicate_migration',
             'category' => 'internal',
             'retryable' => false,
@@ -437,7 +437,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/packman',
+            'owner' => 'packman/core',
             'code' => 'packman.schema_duplicate_set',
             'category' => 'internal',
             'retryable' => false,
@@ -446,7 +446,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/packman',
+            'owner' => 'packman/core',
             'code' => 'packman.schema_invalid_set',
             'category' => 'internal',
             'retryable' => false,
@@ -455,7 +455,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/packman',
+            'owner' => 'packman/core',
             'code' => 'packman.schema_unknown_set',
             'category' => 'not_found',
             'retryable' => false,
@@ -464,7 +464,7 @@ return [
             'declaration' => 'registered-enum',
         ],
         [
-            'owner' => 'axiomasoft/packman',
+            'owner' => 'packman/core',
             'code' => 'packman.schema_unsupported_driver',
             'category' => 'unsupported',
             'retryable' => false,
@@ -475,31 +475,31 @@ return [
     ],
     'dynamic_adapters' => [
         [
-            'owner' => 'axiomasoft/corex-webhooks',
+            'owner' => 'corex/webhooks',
             'source' => 'packages/webhooks/src/Internal/WebhookTopicCatalogue.php',
             'adapter' => 'declared-webhook-topic-admission',
             'sha256' => '128a7ce3c3edac8add5500e57cc6e1996f9ad6c025788ca9c6d7480b28d274e7',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'source' => 'packages/operations/src/Errors/Exceptions/ApiError.php',
             'adapter' => 'api-error-instance-descriptor',
             'sha256' => '2494f5c0a39a2fd7603695134bc174791ba81a7cbe81d339c608e8bc0ec57bc7',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'source' => 'packages/operations/src/Idempotency/Data/StoredOperationOutcome.php',
             'adapter' => 'stored-api-error-outcome',
             'sha256' => 'c605ca206a504069a79f65e20db3fd7b6272129403653982af3fb7bef0c92a0b',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'source' => 'packages/operations/src/Invocation/Internal/DefaultOperationInvoker.php',
             'adapter' => 'field-path-api-error',
             'sha256' => 'a5bd979e4d75035544639c18225bd04762210c4ea9af6504fdc6d834c0ffccf1',
         ],
         [
-            'owner' => 'axiomasoft/corex-operations',
+            'owner' => 'corex/operations',
             'source' => 'packages/operations/src/Errors/Internal/ErrorMapper.php',
             'adapter' => 'descriptor-and-framework-status-map',
             'sha256' => 'd259917c54546a9ed45c2a5f94aa39605e7880d2b4e936d3028e762ca905a6bc',

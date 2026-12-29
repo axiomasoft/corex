@@ -23,7 +23,7 @@ use stdClass;
 /**
  * The boxed-and-cloud login lane's own {@see UserProvider} reads a users-shaped table through query-builder, entirely by
  * {@see AuthOptions} identity fields — connection/table/column names — so
- * `axiomasoft/corex-access` never imports a model from `axiomasoft/corex-tenancy`. Every
+ * `corex/access` never imports a model from `corex/tenancy`. Every
  * lookup goes through {@see query()}, which always applies the "live user"
  * filter (active = true AND deleted_at IS NULL): without it in
  * retrieveById() too, a session survives the very deactivation meant to end

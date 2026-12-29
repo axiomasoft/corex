@@ -76,7 +76,7 @@ switch ($mode) {
     case 'produce':
         ScenarioSetup::install('notification-visibility', false);
         $refs = withRecipient(static function (NotificationCenter $center, NotificationContext $context) use ($proof): array {
-            app(ModuleLifecycle::class)->enable('axiomasoft/corex-notifications', cascade: true);
+            app(ModuleLifecycle::class)->enable('corex/notifications', cascade: true);
             app(DirectGrants::class)->grant(identity(), NotificationRelated::HANDLE, 'read');
             $proof->same(true, visibleRelated(), 'The installed Access checker sees the original related grant');
             $hidden = $center->notify($context, input('one-fact', true));

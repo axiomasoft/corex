@@ -59,7 +59,7 @@ it('commits and retires CoreX owner references with real Vaulter pins on Postgre
 
     $scope = resolve(DataScopeFactory::class)->forCurrentPrincipal($context->tenant);
     $probe = resolve(MediaModuleReferences::class);
-    $page = $probe->scan(new ModuleRef('axiomasoft/corex-media'), $scope, null);
+    $page = $probe->scan(new ModuleRef('corex/media'), $scope, null);
     $actions = collect($page->actions)->keyBy('resourceId');
     $action = $actions->get($first->id);
     expect($actions->keys()->all())->toContain($first->id, $second->id)

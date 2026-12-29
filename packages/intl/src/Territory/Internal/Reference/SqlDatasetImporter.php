@@ -63,7 +63,7 @@ final readonly class SqlDatasetImporter implements DatasetImporter
         $snapshotId = $candidate->manifest->snapshotId;
 
         return $this->connection->transaction(function () use ($scope, $datasetKey, $snapshotId, $candidate, $expected, $parsed): DatasetReceipt {
-            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'axiomasoft/corex-intl', kind: 'dataset-publish', witness: ['dataset' => $datasetKey, 'snapshot' => $snapshotId]);
+            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'corex/intl', kind: 'dataset-publish', witness: ['dataset' => $datasetKey, 'snapshot' => $snapshotId]);
             $this->current->assert(scope: $scope, connection: $this->connection);
             $current = $this->connection->table('corex_reference_current')
                 ->where('dataset_key', $datasetKey)

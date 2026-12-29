@@ -148,7 +148,7 @@ final readonly class BulkRetention
         if (! is_array($stamp)) {
             throw new InvalidArgumentException('Bulk retention owner stamp is invalid.');
         }
-        $this->admission->enlist($scope, $this->connection, new ModuleRef('axiomasoft/corex-operations'), ...BulkReferences::stampTargets($stamp));
+        $this->admission->enlist($scope, $this->connection, new ModuleRef('corex/operations'), ...BulkReferences::stampTargets($stamp));
     }
 
     private function assertLimit(int $limit): void

@@ -24,13 +24,13 @@ beforeEach(function (): void {
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
 
-    // Assembles the golden-template chain: axiomasoft/corex owns
-    // sys_departments/sys_department_user, axiomasoft/corex-tenancy owns
+    // Assembles the golden-template chain: corex/core owns
+    // sys_departments/sys_department_user, corex/tenancy owns
     // users/wsp_*/the integration FK — two ordered migrate calls, same as
     // a real golden-template build.
-    $this->migrateSchemaSets(['axiomasoft/corex:tenant'], 'pgsql');
+    $this->migrateSchemaSets(['corex/core:tenant'], 'pgsql');
 
-    $this->migrateSchemaSets(['axiomasoft/corex-tenancy:tenant'], 'pgsql');
+    $this->migrateSchemaSets(['corex/tenancy:tenant'], 'pgsql');
 });
 
 function makeUserWsp(array $overrides = []): User

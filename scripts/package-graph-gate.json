@@ -1,8 +1,8 @@
 {
     "allowlist": [
         {
-            "from": "axiomasoft/corex-custom-fields",
-            "to": "axiomasoft/corex",
+            "from": "corex/custom-fields",
+            "to": "corex/core",
             "import_file": "packages/custom-fields/src/CustomFieldsServiceProvider.php",
             "guard_file": "packages/custom-fields/src/CustomFieldsServiceProvider.php",
             "guard_contains": [
@@ -12,8 +12,8 @@
             "reason": "EntityRegistry and ModuleRegistry resolved only when both are bound in the container."
         },
         {
-            "from": "axiomasoft/corex-custom-fields",
-            "to": "axiomasoft/corex",
+            "from": "corex/custom-fields",
+            "to": "corex/core",
             "import_file": "packages/custom-fields/src/Internal/Schema/ModuleFieldCatalogue.php",
             "guard_file": "packages/custom-fields/src/CustomFieldsServiceProvider.php",
             "guard_contains": [
@@ -26,26 +26,26 @@
     "undeclared_dependency_exceptions": [],
     "forbidden_edges": [
         {
-            "from": "axiomasoft/corex-notifications",
-            "to": "axiomasoft/corex-scheduler",
+            "from": "corex/notifications",
+            "to": "corex/scheduler",
             "reason": "Scheduling contracts live in the kernel; notifications must not depend on wakeup."
         },
         {
             "from": "flex/crm",
-            "to": "axiomasoft/corex-operations",
+            "to": "corex/operations",
             "reason": "Operation handlers implement the kernel CoreX\\Invocation contract; the product must not depend on the operations runtime (audit 2026-10-08 P-02)."
         },
         {
-            "from": "axiomasoft/corex-operations",
-            "to": "axiomasoft/corex-import-export",
+            "from": "corex/operations",
+            "to": "corex/import-export",
             "reason": "Operations owns the neutral Bulk SPI; only the host composes transfer owners."
         }
     ],
     "reservations": [
         {
             "prefix": "CoreX\\SearchMeilisearch\\",
-            "host": "axiomasoft/corex-search",
-            "owner": "axiomasoft/corex-search-meilisearch",
+            "host": "corex/search",
+            "owner": "corex/search-meilisearch",
             "reason": "host-reserved adapter namespace; host defines zero classes under the prefix"
         }
     ],

@@ -28,7 +28,7 @@ final class NotificationSchemaUpgradeTest extends GoldenTestCase
     #[DataProvider('interruptionPoints')]
     public function test_an_interrupted_retention_upgrade_preserves_rows_and_can_be_retried_on_sqlite(bool $beforeJournal, bool $columnAlreadyAdded): void
     {
-        $set = $this->schemaRegistry()->get('axiomasoft/corex-notifications:tenant');
+        $set = $this->schemaRegistry()->get('corex/notifications:tenant');
         $this->useSchemaSelection([$set]);
         $connection = DB::connection('schema_golden');
         self::assertSame(':memory:', $connection->getDatabaseName());

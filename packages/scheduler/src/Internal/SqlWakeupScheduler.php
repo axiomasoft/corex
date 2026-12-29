@@ -54,7 +54,7 @@ final readonly class SqlWakeupScheduler implements WakeupScheduler
     private function store(Connection $db, TenantContext $context, WakeupRequest $request): ScheduleResult
     {
         $definition = $this->handlers->definition($request->kind);
-        ReferenceWrites::enlist(connection: $db, scope: $request->scope, producer: 'axiomasoft/corex-scheduler', kind: 'wakeup', witness: ['handler' => $request->kind, 'version' => $request->handlerVersion]);
+        ReferenceWrites::enlist(connection: $db, scope: $request->scope, producer: 'corex/scheduler', kind: 'wakeup', witness: ['handler' => $request->kind, 'version' => $request->handlerVersion]);
         $data = WakeupInput::payload($request->payload);
         $digest = $this->input->digest(request: $request, data: $data);
         $identity = WakeupInput::identity(db: $db, scope: $request->scope, kind: $request->kind, key: $request->requestKey);

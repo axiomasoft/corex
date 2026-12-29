@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-import-export",
+    "package": "corex/import-export",
     "symbols": {
         "CoreX\\ImportExport\\Contracts\\CancellationSignal": {
             "kind": "interface",

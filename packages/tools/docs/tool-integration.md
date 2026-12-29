@@ -68,8 +68,8 @@ Disjoint from archive; proves install optionality without every unselected sibli
 
 ## Cold install and transport parity
 
-- `delivery/tool-install-qualification-20260915/` archives `axiomasoft/corex`, `axiomasoft/corex`, and
-  `axiomasoft/corex-operations` as immutable ZIP dists for two neutral consumers (`verify-installed.py`).
+- `delivery/tool-install-qualification-20260915/` archives `corex/core`, `corex/core`, and
+  `corex/operations` as immutable ZIP dists for two neutral consumers (`verify-installed.py`).
 - Mount `CoreX\Tools\Mcp\Laravel\McpToolEndpoint` at `POST /mcp` behind the host's
   authentication middleware. For MCP `2025-11-25`, it uses the same `ToolCatalogue` and
   `ToolInvoker` as direct calls. Exposed operations share current authorization and durable receipts

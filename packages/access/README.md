@@ -1,6 +1,6 @@
-# axiomasoft/corex-access
+# corex/access
 
-Install `axiomasoft/corex-access` to check permissions and constrain Eloquent queries in a CoreX application. Laravel discovers its provider and the package registers its authorization panel. A host supplies a CoreX principal and uses the current account context for each decision.
+Install `corex/access` to check permissions and constrain Eloquent queries in a CoreX application. Laravel discovers its provider and the package registers its authorization panel. A host supplies a CoreX principal and uses the current account context for each decision.
 
 ## Check records and list visible rows
 
@@ -59,7 +59,7 @@ The provider reads users through the configured connection and returns `CoreX\Ac
 
 ## Installation
 
-Install `axiomasoft/corex-access`, configure the package and assemble its migrations on the intended tenant connection. Composer repositories are application owned and are not inherited from dependencies.
+Install `corex/access`, configure the package and assemble its migrations on the intended tenant connection. Composer repositories are application owned and are not inherited from dependencies.
 
 ## Development
 

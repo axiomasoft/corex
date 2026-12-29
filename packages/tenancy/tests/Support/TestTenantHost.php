@@ -24,6 +24,8 @@ use Tenant\Data\Context\Selection;
 use Tenant\Data\Verification\BindingExpectation;
 use Tenant\Data\Verification\BindingVerificationInput;
 use Tenant\Data\Verification\VerifiedBinding;
+use Tenant\Enums\ContextKind;
+use Tenant\Enums\IsolationMode;
 use Tenant\Laravel\Data\ResourceDescriptor;
 
 /** Test host authority; Tenant's real Laravel facilities own all mutations/restoration. */
@@ -56,7 +58,7 @@ final class TestTenantHost implements AccountIsolationMapper, BindingVerifier, C
 
     public function context(ContextState $state): ?TenantContext
     {
-        if ($state->kind !== 'active') {
+        if ($state->kind !== ContextKind::Active || $state->context === null) {
             return null;
         }
         $id = $state->context->identity->id;
@@ -70,7 +72,7 @@ final class TestTenantHost implements AccountIsolationMapper, BindingVerifier, C
 
     public function resolve(Selection $selection, Purpose $purpose): ResolvedIsolation
     {
-        if ($selection->mode === 'central') {
+        if ($selection->mode === IsolationMode::Central) {
             return new ResolvedIsolation(ContextState::central(), new FacetBindings([]));
         }
         $id = $selection->identity?->id ?? throw new RuntimeException('Account identity is required.');
@@ -80,7 +82,7 @@ final class TestTenantHost implements AccountIsolationMapper, BindingVerifier, C
         );
 
         return new ResolvedIsolation(
-            ContextState::active(new IsolationContext('tenant', $selection->identity, $selection->expectedProfile, $this->binding($id), $selection->extensions)),
+            ContextState::active(new IsolationContext(IsolationMode::Tenant, $selection->identity, $selection->expectedProfile, $this->binding($id), $selection->extensions)),
             new FacetBindings(['tenant:database' => $descriptor, 'tenant:binding-verification' => $descriptor, 'tenant:resource' => $descriptor]),
         );
     }

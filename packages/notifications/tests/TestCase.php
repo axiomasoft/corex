@@ -49,8 +49,8 @@ abstract class TestCase extends Orchestra
         Schema::dropIfExists('ntf_recipient_state');
         Schema::dropIfExists('ntf_notifications');
         Schema::dropIfExists('sys_wakeup_requests');
-        $this->migrateSchemaSets(['axiomasoft/corex-scheduler:tenant'], DB::getDefaultConnection());
-        $this->migrateSchemaSets(['axiomasoft/corex-notifications:tenant'], DB::getDefaultConnection());
+        $this->migrateSchemaSets(['corex/scheduler:tenant'], DB::getDefaultConnection());
+        $this->migrateSchemaSets(['corex/notifications:tenant'], DB::getDefaultConnection());
     }
 
     #[Override]

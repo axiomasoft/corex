@@ -4,9 +4,9 @@ CoreX packages are Laravel components that can be used independently of FlexCRM,
 
 ## Platform and application kernel
 
-`axiomasoft/packman`, `axiomasoft/packman-modules` and `axiomasoft/packman-schema` own module discovery and compilation, the module lifecycle, and execution of declared schema sets. CoreX supplies adapters for its context, feature flags and audit, and coordinates lifecycle admission and owner references through public Packman contracts. `axiomasoft/packman-panels` owns panels, saved views and their tables. `corex-panels` registers that engine and supplies trusted context.
+`packman/core`, `packman/modules` and `packman/schema` own module discovery and compilation, the module lifecycle, and execution of declared schema sets. CoreX supplies adapters for its context, feature flags and audit, and coordinates lifecycle admission and owner references through public Packman contracts. `packman/panels` owns panels, saved views and their tables. `corex-panels` registers that engine and supplies trusted context.
 
-`axiomasoft/corex` provides context, identity, data scope, errors, configuration, time, the base model, storage ports, settings, audit, messaging/outbox, feature flags and departments. This application kernel is independent of the other CoreX packages.
+`corex/core` provides context, identity, data scope, errors, configuration, time, the base model, storage ports, settings, audit, messaging/outbox, feature flags and departments. This application kernel is independent of the other CoreX packages.
 
 `CoreX\Foundation` connects the CoreX context to Packman. Module definitions and lifecycle use `Packman\Modules`. Schema declarations use `Packman\Schema`.
 
@@ -74,7 +74,7 @@ An arrow points toward a dependency. The diagram shows component roles. Each Com
 
 ## Package responsibilities
 
-The kernel is `axiomasoft/corex`. Other Composer names use `axiomasoft/corex-<name>`.
+The kernel is `corex/core`. Other Composer names use `corex/core-<name>`.
 
 | Name | PHP namespace | Responsibility |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ Explicitly register `CoreX\Operations\OperationsServiceProvider` to enable Opera
 
 ## Naming and extension rules
 
-1. Use the same capability name for the directory, Composer suffix, configuration key and provider. For example, `packages/import-export`, `axiomasoft/corex-import-export`, `corex-import-export` and `CoreX\ImportExport\ImportExportServiceProvider` all refer to the same package.
+1. Use the same capability name for the directory, Composer suffix, configuration key and provider. For example, `packages/import-export`, `corex/import-export`, `corex-import-export` and `CoreX\ImportExport\ImportExportServiceProvider` all refer to the same package.
 2. Form the namespace from the PascalCase package name. Use `<PackageName>ServiceProvider` for the provider. The kernel uses `CoreServiceProvider`.
 3. Name submodules for their domain responsibility. Each `Internal` namespace belongs to one Composer package. Applications and neighboring packages may import only supported public types.
 4. The public API must support the complete operation, including creation, resumption, reading results and handling errors. Supply an entry point for the stock engine so consumers can use it without implementing a port or writing to another owner's tables.
@@ -146,7 +146,7 @@ Durable operations support creation, reopening and reading results through the p
 
 ## External engines and adapters
 
-The Composer manifests and public engine contracts identify the current owners. Earlier designs kept Tenant and ModuleLoader embedded and used `axioma-studio/azguard-core` and earlier Vaulter names. The current integrations use `axiomasoft/tenant`, Packman, `axiomasoft/azguard` and `axiomasoft/vaulter-*`.
+The Composer manifests and public engine contracts identify the current owners. Earlier designs kept Tenant and ModuleLoader embedded and used `azguard/core` and earlier Vaulter names. The current integrations use `tenant/core`, Packman, `azguard/core` and `vaulter/{core,media}`.
 
 | Owner | What CoreX adapts | Public contract | Integration |
 | --- | --- | --- | --- |
@@ -156,7 +156,7 @@ The Composer manifests and public engine contracts identify the current owners. 
 | Chatom | Entities to conversation spaces/channels, host visibility, tenant keys, search and notification events | `Spaces`, `Channels`, `Messages`, `Spaces\Contracts\TenantContext`, `SearchProjectionSink` | The host wires the integration through the [Chatom recipe](chatom-host-composition.md). |
 | Vaulter | Entity attachments and references to blobs/documents, policy, context and retention by the reference owner | `BlobStore`, `BlobPins`, `FileOperations`, `DocumentType`, `PermissionDriver` | `corex-media` uses BlobStore and BlobPins in a shared VaulterDatabase transaction. |
 
-A `corex-chatom-forum` adapter is appropriate when CoreX mounts public `axiomasoft/chatom-forum` as a module. Chatom owns message bodies and tables. A single integration covers this responsibility without separate `messenger`, `chat` and `chatom` packages.
+A `corex-chatom-forum` adapter is appropriate when CoreX mounts public `chatom/forum` as a module. Chatom owns message bodies and tables. A single integration covers this responsibility without separate `messenger`, `chat` and `chatom` packages.
 
 The CoreX outbox delivers domain events and integration facts. Chatom stores user messages, participants, channels and read state. A chat table cannot replace the domain outbox. The bridge reads the active Tenant context via Chatom's `TenantContext::current()` and preserves the existing isolation. It projects Chatom events into CoreX Search and Notifications idempotently through public ports.
 

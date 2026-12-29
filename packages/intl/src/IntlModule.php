@@ -21,7 +21,7 @@ final class IntlModule extends ModuleDefinition implements WithSchema
     #[Override]
     public function manifest(): ModuleManifest
     {
-        return ModuleManifest::make('axiomasoft/corex-intl')
+        return ModuleManifest::make('corex/intl')
             ->title('Internationalization')
             ->description('Typed locale, money/rate snapshots, and offline geography reference utilities.')
             ->tablePrefix($this->tablePrefix());

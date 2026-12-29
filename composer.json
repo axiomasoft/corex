@@ -10,61 +10,75 @@
         }
     ],
     "require": {
-        "php": "^8.4",
-        "axiomasoft/corex": "^2.0@dev",
-        "flex/crm": "^1.0@dev",
-        "axiomasoft/corex-tasks": "^2.0@dev",
-        "axiomasoft/corex-tasks-workflow": "^2.0@dev",
-        "axiomasoft/corex-panels": "^2.0@dev",
-        "axiomasoft/corex-media": "^2.0@dev",
-        "axiomasoft/corex-notifications": "^2.0@dev",
-        "axiomasoft/corex-scheduler": "^2.0@dev",
-        "axiomasoft/corex-tenancy": "^2.0@dev",
-        "axiomasoft/corex-operations": "^2.0@dev",
-        "axiomasoft/corex-recurring-tasks": "^2.0@dev",
-        "axiomasoft/corex-intl": "^2.0@dev",
-        "axiomasoft/corex-search-intl": "^2.0@dev",
-        "axiomasoft/corex-search-custom-fields": "^2.0@dev",
-        "axiomasoft/corex-custom-fields": "^2.0@dev",
-        "axiomasoft/corex-import-export": "^2.0@dev",
-        "axiomasoft/corex-search-meilisearch": "^2.0@dev",
-        "axiomasoft/corex-recurrence": "^2.0@dev",
-        "axiomasoft/corex-search": "^2.0@dev"
+        "php": ">=8.5 <8.7",
+        "corex/core": "^2.0",
+        "corex/access": "^2.0",
+        "corex/chat": "^2.0",
+        "corex/custom-fields": "^2.0",
+        "corex/import-export": "^2.0",
+        "corex/intl": "^2.0",
+        "corex/media": "^2.0",
+        "corex/notifications": "^2.0",
+        "corex/operations": "^2.0",
+        "corex/panels": "^2.0",
+        "corex/recurrence": "^2.0",
+        "corex/recurring-tasks": "^2.0",
+        "corex/scheduler": "^2.0",
+        "corex/search": "^2.0",
+        "corex/search-custom-fields": "^2.0",
+        "corex/search-intl": "^2.0",
+        "corex/search-meilisearch": "^2.0",
+        "corex/tasks": "^2.0",
+        "corex/tasks-workflow": "^2.0",
+        "corex/tenancy": "^2.0",
+        "corex/tools": "^2.0",
+        "corex/webhooks": "^2.0",
+        "corex/workflow": "^2.0",
+        "flex/crm": "^1.0@dev"
     },
     "require-dev": {
-        "axiomasoft/corex-workflow": "^2.0@dev",
-        "laravel/pint": "^1.32",
-        "rector/rector": "^2.6",
-        "pestphp/pest": "^5.2",
-        "orchestra/testbench": "^11.3",
-        "phpstan/phpstan": "^2.2.16",
+        "azguard/audit": "^2.0",
+        "azguard/core": "^2.0",
+        "azguard/filament": "^2.0",
+        "azguard/scopes": "^2.0",
+        "chatom/attachments": "^1.0",
+        "chatom/core": "^1.0",
+        "chatom/forum": "^1.0",
+        "chatom/poll": "^1.0",
+        "chatom/testkit": "^1.0",
+        "chatom/voice-message": "^1.0",
+        "chatom/webhooks": "^1.0",
+        "composer/pcre": "^3.4",
         "larastan/larastan": "^3.12",
+        "laravel/octane": "^2.21",
         "laravel/pao": "^1.1",
-        "opis/json-schema": "^2.4.1",
+        "laravel/pint": "^1.32",
+        "league/flysystem-aws-s3-v3": "^3.35",
         "open-telemetry/api": "^1.4",
         "open-telemetry/sdk": "^1.4",
-        "axiomasoft/corex-access": "^2.0@dev",
+        "opis/json-schema": "^2.4.1",
+        "orchestra/testbench": "^11.3",
+        "packman/core": "^0.1",
+        "packman/devtools": "^0.1",
+        "packman/filament": "^0.1",
+        "packman/modules": "^0.1.1",
+        "packman/panels": "^0.1",
+        "packman/plugins": "^0.1",
+        "packman/schema": "^0.1",
+        "packman/testkit": "^0.1",
+        "pestphp/pest": "^5.2",
         "phpstan/extension-installer": "^1.4.3",
+        "phpstan/phpstan": "^2.2.16",
         "phpstan/phpstan-strict-rules": "^2.0.12",
+        "rector/rector": "^2.6",
         "shipmonk/composer-dependency-analyser": "^1.8.4",
-        "axiomasoft/corex-tools": "^2.0@dev",
-        "axiomasoft/corex-webhooks": "^2.0@dev",
-        "webmozart/assert": "^2.4.1",
-        "league/flysystem-aws-s3-v3": "3.35.3",
-        "laravel/octane": "2.21.0",
-        "axiomasoft/packman": "^0.1",
-        "axiomasoft/packman-modules": "^0.1.1",
-        "axiomasoft/packman-schema": "^0.1",
-        "axiomasoft/azguard": "^2.0@dev",
-        "axiomasoft/packman-panels": "^0.1",
-        "axiomasoft/packman-plugins": "^0.1",
-        "axiomasoft/tenant": "^1.0@dev",
-        "axiomasoft/tenant-laravel": "^1.0@dev",
-        "axiomasoft/vaulter-core": "^1.0@dev",
-        "axiomasoft/vaulter-media": "^1.0@dev",
-        "axiomasoft/packman-devtools": "^0.1",
-        "axiomasoft/packman-testkit": "^0.1",
-        "composer/pcre": "^3.4"
+        "tenant/core": "^1.0",
+        "tenant/laravel": "^1.0",
+        "tenant/panels": "^1.0",
+        "tenant/postgres": "^1.0",
+        "vaulter/core": "^1.0",
+        "vaulter/media": "^1.0",
+        "webmozart/assert": "^2.4.1"
     },
     "autoload-dev": {
         "psr-4": {
@@ -93,7 +107,8 @@
             "CoreX\\Webhooks\\Tests\\": "packages/webhooks/tests/",
             "CoreX\\Workflow\\Tests\\": "packages/workflow/tests/",
             "Flex\\Crm\\Tests\\": "products/flex-crm/tests/",
-            "CoreX\\Tooling\\Rector\\Laravel\\": "scripts/quality/rector/Laravel/src/"
+            "CoreX\\Tooling\\Rector\\Laravel\\": "scripts/quality/rector/Laravel/src/",
+            "CoreX\\Chat\\Tests\\": "packages/chat/tests/"
         },
         "classmap": [
             "tests/TestCase.php",
@@ -122,28 +137,29 @@
             "url": "packages/*",
             "options": {
                 "versions": {
-                    "axiomasoft/corex": "2.0.x-dev",
-                    "axiomasoft/corex-access": "2.0.x-dev",
-                    "axiomasoft/corex-custom-fields": "2.0.x-dev",
-                    "axiomasoft/corex-import-export": "2.0.x-dev",
-                    "axiomasoft/corex-intl": "2.0.x-dev",
-                    "axiomasoft/corex-media": "2.0.x-dev",
-                    "axiomasoft/corex-notifications": "2.0.x-dev",
-                    "axiomasoft/corex-operations": "2.0.x-dev",
-                    "axiomasoft/corex-panels": "2.0.x-dev",
-                    "axiomasoft/corex-recurrence": "2.0.x-dev",
-                    "axiomasoft/corex-recurring-tasks": "2.0.x-dev",
-                    "axiomasoft/corex-scheduler": "2.0.x-dev",
-                    "axiomasoft/corex-search": "2.0.x-dev",
-                    "axiomasoft/corex-search-custom-fields": "2.0.x-dev",
-                    "axiomasoft/corex-search-intl": "2.0.x-dev",
-                    "axiomasoft/corex-search-meilisearch": "2.0.x-dev",
-                    "axiomasoft/corex-tasks": "2.0.x-dev",
-                    "axiomasoft/corex-tasks-workflow": "2.0.x-dev",
-                    "axiomasoft/corex-tenancy": "2.0.x-dev",
-                    "axiomasoft/corex-tools": "2.0.x-dev",
-                    "axiomasoft/corex-webhooks": "2.0.x-dev",
-                    "axiomasoft/corex-workflow": "2.0.x-dev"
+                    "corex/access": "2.0.0",
+                    "corex/chat": "2.0.0",
+                    "corex/core": "2.0.0",
+                    "corex/custom-fields": "2.0.0",
+                    "corex/import-export": "2.0.0",
+                    "corex/intl": "2.0.0",
+                    "corex/media": "2.0.0",
+                    "corex/notifications": "2.0.0",
+                    "corex/operations": "2.0.0",
+                    "corex/panels": "2.0.0",
+                    "corex/recurrence": "2.0.0",
+                    "corex/recurring-tasks": "2.0.0",
+                    "corex/scheduler": "2.0.0",
+                    "corex/search": "2.0.0",
+                    "corex/search-custom-fields": "2.0.0",
+                    "corex/search-intl": "2.0.0",
+                    "corex/search-meilisearch": "2.0.0",
+                    "corex/tasks": "2.0.0",
+                    "corex/tasks-workflow": "2.0.0",
+                    "corex/tenancy": "2.0.0",
+                    "corex/tools": "2.0.0",
+                    "corex/webhooks": "2.0.0",
+                    "corex/workflow": "2.0.0"
                 },
                 "reference": "config"
             }
@@ -159,805 +175,102 @@
             }
         },
         {
-            "type": "package",
-            "package": {
-                "name": "axiomasoft/packman",
-                "version": "0.1.2",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/axiomasoft/packman.git",
-                    "reference": "d4eaf2ad01d22a822368765d154ae51ff70981f2"
+            "type": "path",
+            "url": "extra/vendors/packman/packages/*",
+            "options": {
+                "versions": {
+                    "packman/core": "0.1.4",
+                    "packman/devtools": "0.1.4",
+                    "packman/filament": "0.1.4",
+                    "packman/modules": "0.1.4",
+                    "packman/panels": "0.1.4",
+                    "packman/plugins": "0.1.4",
+                    "packman/schema": "0.1.4",
+                    "packman/testkit": "0.1.4"
                 },
-                "require": {
-                    "php": "^8.4",
-                    "psr/clock": "^1.0"
-                },
-                "suggest": {
-                    "illuminate/console": "Optional Laravel Artisan console commands (`packman:doctor`, `packman:config:validate`).",
-                    "illuminate/contracts": "Optional Laravel container, event dispatcher, config, and validation bindings.",
-                    "illuminate/database": "Optional schema status checks in Laravel applications.",
-                    "illuminate/support": "Optional PackmanServiceProvider auto-discovery and Laravel adapters."
-                },
-                "type": "library",
-                "extra": {
-                    "packman": {
-                        "schema-version": 1,
-                        "package-type": "kernel",
-                        "stability": "stable",
-                        "error-prefix": "packman",
-                        "owns": [
-                            "Attributes",
-                            "Config",
-                            "Context",
-                            "Data",
-                            "Doctor",
-                            "Errors",
-                            "Events",
-                            "Features",
-                            "Foundation",
-                            "Settings"
-                        ]
-                    },
-                    "laravel": {
-                        "providers": [
-                            "Packman\\PackmanServiceProvider"
-                        ]
-                    },
-                    "branch-alias": {
-                        "dev-main": "0.1.x-dev"
-                    }
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Packman\\": "packages/core/src/"
-                    }
-                },
-                "license": "MIT",
-                "authors": [
-                    {
-                        "name": "Dmitry Vostrikov",
-                        "email": "dv.vostrikov@gmail.com"
-                    }
-                ],
-                "description": "Packman unified ecosystem kernel — attributes, foundation registrars, context contracts, JsonDocument, configuration options/compiler/cache, RFC 9457 error registry, doctor diagnostics, domain events, features, and settings contracts.",
-                "keywords": [
-                    "packman",
-                    "php",
-                    "kernel",
-                    "attributes",
-                    "config",
-                    "errors",
-                    "doctor",
-                    "laravel"
-                ]
+                "reference": "config"
             }
         },
         {
-            "type": "package",
-            "package": {
-                "name": "axiomasoft/packman-modules",
-                "version": "0.1.2",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/axiomasoft/packman.git",
-                    "reference": "d4eaf2ad01d22a822368765d154ae51ff70981f2"
+            "type": "path",
+            "url": "extra/vendors/azguard/packages/*",
+            "options": {
+                "versions": {
+                    "azguard/audit": "2.0.0",
+                    "azguard/core": "2.0.0",
+                    "azguard/filament": "2.0.0",
+                    "azguard/scopes": "2.0.0"
                 },
-                "require": {
-                    "php": "^8.4",
-                    "axiomasoft/packman": "^0.1",
-                    "axiomasoft/packman-schema": "^0.1",
-                    "illuminate/console": "^12.0|^13.0",
-                    "illuminate/container": "^12.0|^13.0",
-                    "illuminate/contracts": "^12.0|^13.0",
-                    "illuminate/database": "^12.0|^13.0",
-                    "illuminate/events": "^12.0|^13.0",
-                    "illuminate/queue": "^12.0|^13.0",
-                    "illuminate/support": "^12.0|^13.0",
-                    "psr/clock": "^1.0"
-                },
-                "type": "library",
-                "extra": {
-                    "packman": {
-                        "error-prefix": "modules"
-                    },
-                    "laravel": {
-                        "providers": [
-                            "Packman\\Modules\\ModulesServiceProvider"
-                        ]
-                    },
-                    "phpstan": {
-                        "includes": [
-                            "packages/modules/extension.neon"
-                        ]
-                    },
-                    "branch-alias": {
-                        "dev-main": "0.1.x-dev"
-                    }
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Packman\\Modules\\": "packages/modules/src/"
-                    }
-                },
-                "license": "MIT",
-                "description": "Universal Packman Composer-discovered DB-backed platform module and plugin compiler, lifecycle FSM, schema ownership claims, and PHPStan boundary rules."
+                "reference": "config"
             }
         },
         {
-            "type": "package",
-            "package": {
-                "name": "axiomasoft/packman-schema",
-                "version": "0.1.2",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/axiomasoft/packman.git",
-                    "reference": "d4eaf2ad01d22a822368765d154ae51ff70981f2"
+            "type": "path",
+            "url": "extra/vendors/chatom/packages/*",
+            "options": {
+                "versions": {
+                    "chatom/attachments": "1.0.0",
+                    "chatom/core": "1.0.0",
+                    "chatom/forum": "1.0.0",
+                    "chatom/poll": "1.0.0",
+                    "chatom/testkit": "1.0.0",
+                    "chatom/voice-message": "1.0.0",
+                    "chatom/webhooks": "1.0.0"
                 },
-                "require": {
-                    "php": "^8.4",
-                    "axiomasoft/packman": "^0.1",
-                    "illuminate/console": "^12.0|^13.0",
-                    "illuminate/contracts": "^12.0|^13.0",
-                    "illuminate/database": "^12.0|^13.0",
-                    "illuminate/support": "^12.0|^13.0",
-                    "psr/clock": "^1.0"
-                },
-                "type": "library",
-                "extra": {
-                    "packman": {
-                        "error-prefix": "schema"
-                    },
-                    "laravel": {
-                        "providers": [
-                            "Packman\\Schema\\Laravel\\SchemaServiceProvider"
-                        ]
-                    },
-                    "branch-alias": {
-                        "dev-main": "0.1.x-dev"
-                    }
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Packman\\Schema\\": "packages/schema/src/"
-                    }
-                },
-                "license": "MIT",
-                "description": "Universal Packman schema governance, schema sets, table ownership, prefix fingerprinting, PostgreSQL constraint naming, and step compiler."
+                "reference": "config"
             }
         },
         {
-            "type": "package",
-            "package": {
-                "name": "axiomasoft/azguard",
-                "version": "dev-main",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/axiomasoft/azguard.git",
-                    "reference": "42bdb639d3ab4ea2571c3026113cac7727c88b18"
+            "type": "path",
+            "url": "extra/vendors/vaulter/packages/*",
+            "options": {
+                "versions": {
+                    "vaulter/core": "1.0.0",
+                    "vaulter/media": "1.0.0"
                 },
-                "require": {
-                    "php": "^8.4",
-                    "axiomasoft/packman": "^0.1",
-                    "axiomasoft/packman-panels": "^0.1",
-                    "axiomasoft/packman-plugins": "^0.1.1",
-                    "axiomasoft/packman-schema": "^0.1",
-                    "illuminate/auth": "^13.0",
-                    "illuminate/console": "^13.0",
-                    "illuminate/contracts": "^13.0",
-                    "illuminate/database": "^13.0",
-                    "illuminate/filesystem": "^13.0",
-                    "illuminate/http": "^13.0",
-                    "illuminate/log": "^13.0",
-                    "illuminate/queue": "^13.0",
-                    "illuminate/routing": "^13.0",
-                    "illuminate/support": "^13.0"
-                },
-                "suggest": {
-                    "dragonmantank/cron-expression": "Required to validate cron expressions and run Laravel scheduled maintenance without laravel/framework."
-                },
-                "type": "library",
-                "extra": {
-                    "branch-alias": {
-                        "dev-main": "2.0.x-dev"
-                    },
-                    "laravel": {
-                        "providers": [
-                            "AzGuard\\AzGuardServiceProvider"
-                        ]
-                    },
-                    "packman": {
-                        "schema-version": 1,
-                        "package-type": "capability",
-                        "stability": "stable",
-                        "error-prefix": "azguard",
-                        "owns": [
-                            "Attributes",
-                            "Authorization",
-                            "Catalog",
-                            "Changes",
-                            "Concerns",
-                            "Configuration",
-                            "Context",
-                            "Contracts",
-                            "Diagnostics",
-                            "Directories",
-                            "Errors",
-                            "Events",
-                            "Exceptions",
-                            "Extensions",
-                            "Facades",
-                            "Kernel",
-                            "Laravel",
-                            "Panels",
-                            "Permissions",
-                            "Plugins",
-                            "Policies",
-                            "Registrars",
-                            "Roles",
-                            "Schema",
-                            "Sources",
-                            "Storage",
-                            "Support",
-                            "Tenancy",
-                            "Testing"
-                        ]
-                    }
-                },
-                "autoload": {
-                    "psr-4": {
-                        "AzGuard\\": "packages/core/src/"
-                    }
-                },
-                "license": "MIT",
-                "authors": [
-                    {
-                        "name": "Dmitry Vostrikov",
-                        "email": "dv.vostrikov@gmail.com"
-                    }
-                ],
-                "description": "Panel-based authorization for Laravel: permission sources, explicit policy authority, scoped assignments",
-                "homepage": "https://github.com/axiomasoft/azguard",
-                "keywords": [
-                    "laravel",
-                    "authorization",
-                    "permissions",
-                    "roles",
-                    "rbac",
-                    "access-control",
-                    "gate"
-                ],
-                "support": {
-                    "email": "dv.vostrikov@gmail.com",
-                    "issues": "https://github.com/axiomasoft/azguard/issues",
-                    "security": "https://github.com/axiomasoft/azguard/blob/main/SECURITY.md",
-                    "source": "https://github.com/axiomasoft/azguard"
-                }
+                "reference": "config"
             }
         },
         {
-            "type": "package",
-            "package": {
-                "name": "axiomasoft/packman-panels",
-                "version": "0.1.2",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/axiomasoft/packman.git",
-                    "reference": "d4eaf2ad01d22a822368765d154ae51ff70981f2"
+            "type": "path",
+            "url": "extra/vendors/tenant/php/*",
+            "options": {
+                "versions": {
+                    "tenant/core": "1.0.0",
+                    "tenant/laravel": "1.0.0",
+                    "tenant/panels": "1.0.0",
+                    "tenant/postgres": "1.0.0"
                 },
-                "require": {
-                    "php": "^8.4",
-                    "axiomasoft/packman": "^0.1",
-                    "axiomasoft/packman-schema": "^0.1",
-                    "illuminate/contracts": "^12.0|^13.0",
-                    "illuminate/database": "^12.0|^13.0",
-                    "illuminate/support": "^12.0|^13.0",
-                    "psr/clock": "^1.0"
-                },
-                "suggest": {
-                    "axiomasoft/packman-modules": "Optional module and entity registry integration for ModulePanelCatalogue and EntityViewSchemaProvider.",
-                    "axiomasoft/packman-plugins": "Optional extension plugin integration for WithPanels providers."
-                },
-                "type": "library",
-                "extra": {
-                    "packman": {
-                        "error-prefix": "panels"
-                    },
-                    "laravel": {
-                        "providers": [
-                            "Packman\\Panels\\Laravel\\PanelsServiceProvider"
-                        ]
-                    },
-                    "branch-alias": {
-                        "dev-main": "0.1.x-dev"
-                    }
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Packman\\Panels\\": "packages/panels/src/"
-                    }
-                },
-                "license": "MIT",
-                "description": "Universal Packman headless panel descriptors, two-phase PanelRegistry/PanelRecipe builder, slot/form data projection, admission evaluation, and SQL saved views."
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "axiomasoft/packman-plugins",
-                "version": "0.1.2",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/axiomasoft/packman.git",
-                    "reference": "d4eaf2ad01d22a822368765d154ae51ff70981f2"
-                },
-                "require": {
-                    "php": "^8.4",
-                    "axiomasoft/packman": "^0.1.1",
-                    "illuminate/console": "^12.0|^13.0",
-                    "illuminate/container": "^12.0|^13.0",
-                    "illuminate/contracts": "^12.0|^13.0",
-                    "illuminate/support": "^12.0|^13.0"
-                },
-                "suggest": {
-                    "axiomasoft/packman-schema": "Optional schema ownership integration for plugins declaring owned schema nouns."
-                },
-                "type": "library",
-                "extra": {
-                    "packman": {
-                        "error-prefix": "plugins"
-                    },
-                    "laravel": {
-                        "providers": [
-                            "Packman\\Plugins\\Laravel\\PluginsServiceProvider"
-                        ]
-                    },
-                    "branch-alias": {
-                        "dev-main": "0.1.x-dev"
-                    }
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Packman\\Plugins\\": "packages/plugins/src/"
-                    }
-                },
-                "license": "MIT",
-                "description": "Universal Packman intra-package plugin graph compiler, capabilities, typed slots, and immutable contribution registry.",
-                "conflict": {
-                    "axiomasoft/packman-schema": "<0.1.1"
-                }
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "axiomasoft/tenant",
-                "description": "Portable isolation context and scoped execution contracts.",
-                "type": "library",
-                "require": {
-                    "php": ">=8.4 <8.6",
-                    "ext-intl": "*",
-                    "axiomasoft/packman": "^0.1"
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Tenant\\": "packages/core/src/"
-                    },
-                    "files": [
-                        "packages/core/src/aliases.php"
-                    ]
-                },
-                "extra": {
-                    "packman": {
-                        "schema-version": 1,
-                        "package-type": "domain",
-                        "stability": "stable",
-                        "error-prefix": "tenant",
-                        "owns": [
-                            "Attributes",
-                            "Composition",
-                            "Contracts",
-                            "Data",
-                            "Enums",
-                            "Errors",
-                            "Exceptions",
-                            "Extensions",
-                            "Internal",
-                            "Runtime"
-                        ]
-                    },
-                    "branch-alias": {
-                        "dev-main": "1.0.x-dev"
-                    }
-                },
-                "version": "dev-main",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/axiomasoft/tenant.git",
-                    "reference": "6325c62d5a9c0afe1f7bce769b32b7b24c726294"
-                }
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "axiomasoft/tenant-laravel",
-                "description": "Guarded Laravel facilities for the Tenant runtime.",
-                "type": "library",
-                "require": {
-                    "php": ">=8.4 <8.6",
-                    "ext-intl": "*",
-                    "ext-posix": "*",
-                    "axiomasoft/packman": "^0.1",
-                    "axiomasoft/tenant": "^1.0",
-                    "illuminate/cache": "^12.0 || ^13.0",
-                    "illuminate/database": "^12.0 || ^13.0",
-                    "illuminate/events": "^12.0 || ^13.0",
-                    "illuminate/filesystem": "^12.0 || ^13.0",
-                    "illuminate/http": "^12.0 || ^13.0",
-                    "illuminate/queue": "^12.0 || ^13.0",
-                    "illuminate/session": "^12.0 || ^13.0",
-                    "illuminate/support": "^12.0 || ^13.0",
-                    "laravel/framework": "^12.0 || ^13.0",
-                    "league/flysystem-local": "^3.0"
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Tenant\\Laravel\\": "packages/laravel/src/"
-                    },
-                    "files": [
-                        "packages/laravel/src/aliases.php"
-                    ]
-                },
-                "extra": {
-                    "laravel": {
-                        "providers": [
-                            "Tenant\\Laravel\\TenantServiceProvider"
-                        ]
-                    },
-                    "packman": {
-                        "schema-version": 1,
-                        "package-type": "addon",
-                        "stability": "stable",
-                        "error-prefix": "tenant",
-                        "owns": [
-                            "Codec",
-                            "Configuration",
-                            "Contracts",
-                            "Data",
-                            "Diagnostics",
-                            "Http",
-                            "Internal",
-                            "Laravel",
-                            "Queue",
-                            "Registrars"
-                        ]
-                    },
-                    "branch-alias": {
-                        "dev-main": "1.0.x-dev"
-                    }
-                },
-                "version": "dev-main",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/axiomasoft/tenant.git",
-                    "reference": "6325c62d5a9c0afe1f7bce769b32b7b24c726294"
-                }
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "axiomasoft/vaulter-core",
-                "description": "Vaulter kernel: module registry, operation pipeline, idempotency, events and outbox, problem details, tenancy and diagnostics. Install axiomasoft/vaulter for the full product.",
-                "type": "library",
-                "license": "MIT",
-                "keywords": [
-                    "laravel",
-                    "kernel",
-                    "modules",
-                    "idempotency",
-                    "outbox",
-                    "tenancy"
-                ],
-                "homepage": "https://github.com/axiomasoft/vaulter",
-                "authors": [
-                    {
-                        "name": "Dmitry Vostrikov",
-                        "email": "dv.vostrikov@gmail.com"
-                    }
-                ],
-                "support": {
-                    "issues": "https://github.com/axiomasoft/vaulter/issues",
-                    "source": "https://github.com/axiomasoft/vaulter"
-                },
-                "replace": {
-                    "axioma-studio/vaulter-core": "self.version"
-                },
-                "require": {
-                    "php": ">=8.4 <8.6",
-                    "axiomasoft/packman": "^0.1",
-                    "axiomasoft/packman-plugins": "^0.1.1",
-                    "axiomasoft/packman-schema": "^0.1",
-                    "illuminate/console": "^13.0",
-                    "illuminate/contracts": "^13.0",
-                    "illuminate/database": "^13.0",
-                    "illuminate/http": "^13.0",
-                    "illuminate/routing": "^13.0",
-                    "illuminate/support": "^13.0",
-                    "illuminate/validation": "^13.0",
-                    "psr/http-message": "^1.1|^2.0",
-                    "psr/log": "^3.0",
-                    "staudenmeir/laravel-cte": "^1.12"
-                },
-                "suggest": {
-                    "axiomasoft/vaulter-filament": "Filament admin UI for documents, folders and permissions.",
-                    "axiomasoft/vaulter-media": "Content-addressed file/blob layer (CAS): the concrete ContentStore/StorageDriver/BlobStore engine behind the Contracts\\Cas seam. Required for Drive file upload/download/versioning.",
-                    "axiomasoft/vaulter-drive": "File/folder tree behaviour + resumable uploads: StorageManager, the DriveHandle factory, PurgeTrash/SweepUploads. Required for Vaulter::for()/forStorage() and the Drive REST surface.",
-                    "axiomasoft/vaulter-documents": "Document-node behaviour: document types and codecs, revisions, comments and export. Required for Vaulter::registerHandler()/registerExporter() and the document REST surface.",
-                    "axiomasoft/packman-testkit": "Testing kit (`Packman\\Testkit\\*`) powering core test suites.",
-                    "orchestra/testbench": "Testing kit: the base of every suite and of FreshApplication; the kit is loaded by tests only.",
-                    "opis/json-schema": "Testing kit: the OpenAPI contract check (VAULTER_OPENAPI_VALIDATE=1).",
-                    "symfony/yaml": "Testing kit: reads openapi/vaulter-v1.yaml for the contract check."
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Vaulter\\": "packages/core/src/"
-                    }
-                },
-                "extra": {
-                    "packman": {
-                        "schema-version": 1,
-                        "package-type": "foundation",
-                        "stability": "stable",
-                        "error-prefix": "vaulter",
-                        "owns": [
-                            "Attributes",
-                            "Configuration",
-                            "Console",
-                            "Contracts",
-                            "Data",
-                            "Database",
-                            "Doctor",
-                            "Errors",
-                            "Events",
-                            "Exceptions",
-                            "Http",
-                            "Idempotency",
-                            "Internal",
-                            "Laravel",
-                            "Models",
-                            "Modules",
-                            "Observability",
-                            "Operations",
-                            "Providers",
-                            "Schema",
-                            "Security",
-                            "Support",
-                            "Tenancy",
-                            "Testing",
-                            "ValueObjects"
-                        ]
-                    },
-                    "laravel": {
-                        "providers": [
-                            "Vaulter\\VaulterServiceProvider"
-                        ]
-                    },
-                    "branch-alias": {
-                        "dev-main": "1.0.x-dev"
-                    }
-                },
-                "version": "dev-main",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/axiomasoft/vaulter.git",
-                    "reference": "b230f6e27b53c92145fa81be2fdeb89ea5c8ae03"
-                }
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "axiomasoft/vaulter-media",
-                "description": "Content-addressed file/blob layer (CAS) for Vaulter — sha256 dedup, race-free commit, two-phase GC over Flysystem.",
-                "type": "library",
-                "license": "MIT",
-                "keywords": [
-                    "laravel",
-                    "cas",
-                    "content-addressed",
-                    "blob",
-                    "storage",
-                    "dedup",
-                    "vaulter"
-                ],
-                "homepage": "https://github.com/axiomasoft/vaulter",
-                "authors": [
-                    {
-                        "name": "Dmitry Vostrikov",
-                        "email": "dv.vostrikov@gmail.com"
-                    }
-                ],
-                "support": {
-                    "issues": "https://github.com/axiomasoft/vaulter/issues",
-                    "source": "https://github.com/axiomasoft/vaulter"
-                },
-                "replace": {
-                    "axioma-studio/vaulter-media": "self.version"
-                },
-                "require": {
-                    "php": ">=8.4 <8.6",
-                    "axiomasoft/packman": "^0.1",
-                    "axiomasoft/packman-plugins": "^0.1",
-                    "axiomasoft/packman-schema": "^0.1",
-                    "axiomasoft/vaulter-core": "self.version"
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Vaulter\\Media\\": "packages/media/src/"
-                    }
-                },
-                "extra": {
-                    "packman": {
-                        "schema-version": 1,
-                        "package-type": "capability",
-                        "stability": "stable",
-                        "error-prefix": "media",
-                        "owns": [
-                            "Cas",
-                            "Configuration",
-                            "Console",
-                            "Content",
-                            "Contracts",
-                            "Data",
-                            "Doctor",
-                            "Enums",
-                            "Errors",
-                            "Exceptions",
-                            "Http",
-                            "Models",
-                            "Providers",
-                            "Repositories",
-                            "Schema",
-                            "Support",
-                            "Testing",
-                            "ValueObjects"
-                        ]
-                    },
-                    "laravel": {
-                        "providers": [
-                            "Vaulter\\Media\\VaulterMediaServiceProvider"
-                        ]
-                    },
-                    "branch-alias": {
-                        "dev-main": "1.0.x-dev"
-                    }
-                },
-                "version": "dev-main",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/axiomasoft/vaulter.git",
-                    "reference": "b230f6e27b53c92145fa81be2fdeb89ea5c8ae03"
-                }
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "axiomasoft/packman-devtools",
-                "description": "Shared monorepo quality gates, API/error/config scanners, scaffolding stubs, Rector rules, AI pack sync, and subtree split tools for Packman.",
-                "type": "library",
-                "license": "MIT",
-                "bin": [
-                    "packages/devtools/bin/packman"
-                ],
-                "require": {
-                    "php": "^8.4",
-                    "axiomasoft/packman": "^0.1",
-                    "illuminate/support": "^12.0|^13.0",
-                    "nette/neon": "^3.4",
-                    "nikic/php-parser": "^5.4",
-                    "opis/json-schema": "^2.4",
-                    "phpstan/phpdoc-parser": "^2.1",
-                    "rector/rector": "^2.0",
-                    "symfony/console": "^7.2|^8.0",
-                    "symfony/finder": "^7.2|^8.0",
-                    "symfony/process": "^7.2|^8.0",
-                    "symfony/yaml": "^7.2|^8.0"
-                },
-                "suggest": {
-                    "driftingly/rector-laravel": "Optional Laravel Rector rule sets (^2.0) alongside PackmanRectorSet."
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Packman\\DevTools\\": "packages/devtools/src/"
-                    }
-                },
-                "extra": {
-                    "packman": {
-                        "profile": "laravel-package",
-                        "dev_only": true
-                    },
-                    "branch-alias": {
-                        "dev-main": "0.1.x-dev"
-                    }
-                },
-                "version": "0.1.2",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/axiomasoft/packman.git",
-                    "reference": "d4eaf2ad01d22a822368765d154ae51ff70981f2"
-                }
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "axiomasoft/packman-testkit",
-                "description": "Shared testing harnesses, PostgreSQL database isolation, concurrency barriers, contract assertions, and fake recorders for Packman packages.",
-                "type": "library",
-                "license": "MIT",
-                "require": {
-                    "php": "^8.4",
-                    "axiomasoft/packman": "^0.1",
-                    "axiomasoft/packman-schema": "^0.1",
-                    "illuminate/contracts": "^12.0|^13.0",
-                    "illuminate/database": "^12.0|^13.0",
-                    "illuminate/http": "^12.0|^13.0",
-                    "illuminate/routing": "^12.0|^13.0",
-                    "illuminate/support": "^12.0|^13.0",
-                    "illuminate/testing": "^12.0|^13.0",
-                    "opis/json-schema": "^2.4",
-                    "orchestra/testbench": "^10.0|^11.0",
-                    "phpunit/phpunit": "^11.5|^12.0|^13.0"
-                },
-                "suggest": {
-                    "axiomasoft/packman-modules": "Enables ModuleContractTests and module discovery harness assertions.",
-                    "axiomasoft/packman-plugins": "Enables PluginContractTests and PluginGraph deterministic compilation checks.",
-                    "pestphp/pest": "First-class Pest integration helpers.",
-                    "symfony/yaml": "Enables YAML OpenAPI specification loading in OpenApiResponse."
-                },
-                "autoload": {
-                    "psr-4": {
-                        "Packman\\Testkit\\": "packages/testkit/src/"
-                    }
-                },
-                "extra": {
-                    "packman": {
-                        "profile": "laravel-package",
-                        "dev_only": true
-                    },
-                    "branch-alias": {
-                        "dev-main": "0.1.x-dev"
-                    }
-                },
-                "version": "0.1.2",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/axiomasoft/packman.git",
-                    "reference": "d4eaf2ad01d22a822368765d154ae51ff70981f2"
-                }
+                "reference": "config"
             }
         }
     ],
     "extra": {
         "laravel": {
             "dont-discover": [
-                "axiomasoft/tenant-laravel",
-                "axiomasoft/vaulter-core",
-                "axiomasoft/vaulter-media"
+                "corex/chat",
+                "tenant/laravel",
+                "tenant/postgres",
+                "vaulter/core",
+                "vaulter/media",
+                "chatom/core",
+                "chatom/attachments",
+                "chatom/forum",
+                "chatom/poll",
+                "chatom/voice-message",
+                "chatom/webhooks"
             ]
         },
         "phpstan/extension-installer": {
             "ignore": [
-                "axiomasoft/corex",
-                "axiomasoft/corex-tenancy",
+                "corex/core",
+                "corex/tenancy",
                 "composer/pcre",
                 "larastan/larastan",
                 "nesbot/carbon",
                 "pestphp/pest",
                 "phpstan/phpstan-strict-rules",
-                "axiomasoft/packman-modules"
+                "packman/modules"
             ]
         }
     },
@@ -1007,6 +320,8 @@
         "quality:ceilings": "php scripts/quality-ceiling-guard.php",
         "deps:analyse": "bash scripts/dependency-analyser.sh --all",
         "php-api": "php scripts/php-api.php --strict --check",
-        "schema-gate": "php scripts/schema-gate.php"
+        "schema-gate": "php scripts/schema-gate.php",
+        "vendors:sync": "php scripts/sync-vendors.php",
+        "vendors:verify": "php scripts/sync-vendors.php --verify"
     }
 }

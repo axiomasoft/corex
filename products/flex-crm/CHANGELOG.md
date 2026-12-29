@@ -14,7 +14,7 @@
 
 ## Unreleased — kernel invocation contract (audit 2026-10-08 P-02)
 
-- CRM operation handlers implement `CoreX\Invocation\Contracts\OperationHandler` from the kernel. `axiomasoft/corex-operations` moves from `require` to `require-dev` + `suggest`: install it in the host to serve the CRM API; the product itself no longer depends on the operations runtime (enforced by package-graph-gate).
+- CRM operation handlers implement `CoreX\Invocation\Contracts\OperationHandler` from the kernel. `corex/operations` moves from `require` to `require-dev` + `suggest`: install it in the host to serve the CRM API; the product itself no longer depends on the operations runtime (enforced by package-graph-gate).
 
 ## Unreleased — Laravel 13 platform (P09.9, D132)
 

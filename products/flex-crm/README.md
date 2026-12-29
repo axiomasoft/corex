@@ -15,9 +15,9 @@ These actions and models belong to the CRM implementation. The public PHP manife
 
 ## Installation and lifecycle
 
-Install `flex/crm` with Composer on Laravel 13. Applications can install `axiomasoft/corex-access` for permissions and record filtering. For HTTP dispatch of the declared operations, install `axiomasoft/corex-operations` and register its `OperationsServiceProvider`.
+Install `flex/crm` with Composer on Laravel 13. Applications can install `corex/access` for permissions and record filtering. For HTTP dispatch of the declared operations, install `corex/operations` and register its `OperationsServiceProvider`.
 
-1. Prepare the tenant connection. Install the host tables `users`, `wsp_workspaces` and `wsp_workspace_members`, using `axiomasoft/corex-tenancy` or a compatible host schema. CRM expects UUID user and workspace keys and references these tables through foreign keys.
+1. Prepare the tenant connection. Install the host tables `users`, `wsp_workspaces` and `wsp_workspace_members`, using `corex/tenancy` or a compatible host schema. CRM expects UUID user and workspace keys and references these tables through foreign keys.
 2. Run `php artisan modules:compile`. Composer discovers `CrmModule` as a `packman-module`. Enable `flex/crm` in the target tenant through `ModuleLifecycle::enable()`. For tenant template preparation, use `php artisan packman:schema:migrate --scope=tenant --modules --database=tenant`.
 3. Inspect the migration journal with `php artisan packman:schema:status`. Disabling the module preserves its data. Enabling it again is idempotent.
 

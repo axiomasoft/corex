@@ -54,7 +54,7 @@ trait WebhookDeliveryFixture
         $this->selectSchema();
         $this->connection = DB::connection('api_tenant');
 
-        $this->migrateSchemaSets(['axiomasoft/corex-webhooks:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
+        $this->migrateSchemaSets(['corex/webhooks:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
         $this->clock = new FrozenClock(new DateTimeImmutable('2026-09-26T12:00:00.000000+00:00'));
         $this->contexts = new ContextFixture;
         $this->contexts->initialize(new AccountRef('account-1', 'account', 'active', [], []));

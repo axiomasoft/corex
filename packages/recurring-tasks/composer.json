@@ -1,23 +1,23 @@
 {
-    "name": "axiomasoft/corex-recurring-tasks",
+    "name": "corex/recurring-tasks",
     "description": "Recurring task materialization with durable scheduling.",
     "type": "packman-module",
     "license": "MIT",
     "require": {
-        "php": "^8.4",
-        "axiomasoft/corex": "^2.0@dev",
-        "axiomasoft/corex-recurrence": "^2.0@dev",
-        "axiomasoft/corex-tasks": "^2.0@dev",
-        "axiomasoft/packman": "^0.1",
-        "axiomasoft/packman-modules": "^0.1.1",
-        "axiomasoft/packman-schema": "^0.1",
+        "php": ">=8.5 <8.7",
+        "corex/core": "^2.0",
+        "corex/recurrence": "^2.0",
+        "corex/tasks": "^2.0",
+        "packman/core": "^0.1",
+        "packman/modules": "^0.1.1",
+        "packman/schema": "^0.1",
         "ext-bcmath": "*",
         "illuminate/contracts": "^13.0",
         "illuminate/database": "^13.0",
         "illuminate/support": "^13.0"
     },
     "require-dev": {
-        "axiomasoft/corex-scheduler": "^2.0@dev",
+        "corex/scheduler": "^2.0",
         "larastan/larastan": "^3.12",
         "laravel/pint": "^1.32",
         "mockery/mockery": "^1.6",
@@ -72,7 +72,7 @@
             "url": "../core",
             "options": {
                 "versions": {
-                    "axiomasoft/corex": "2.0.x-dev"
+                    "corex/core": "2.0.x-dev"
                 },
                 "reference": "config"
             }
@@ -82,7 +82,7 @@
             "url": "../recurrence",
             "options": {
                 "versions": {
-                    "axiomasoft/corex-recurrence": "2.0.x-dev"
+                    "corex/recurrence": "2.0.x-dev"
                 },
                 "reference": "config"
             }
@@ -92,7 +92,7 @@
             "url": "../tasks",
             "options": {
                 "versions": {
-                    "axiomasoft/corex-tasks": "2.0.x-dev"
+                    "corex/tasks": "2.0.x-dev"
                 },
                 "reference": "config"
             }
@@ -102,7 +102,7 @@
             "url": "../scheduler",
             "options": {
                 "versions": {
-                    "axiomasoft/corex-scheduler": "2.0.x-dev"
+                    "corex/scheduler": "2.0.x-dev"
                 },
                 "reference": "config"
             }

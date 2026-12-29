@@ -73,7 +73,7 @@ final class OperationContractTest extends TestCase
         parent::setUp();
         $this->app['config']->set('app.key', 'base64:'.base64_encode(str_repeat('s', 32)));
         Schema::dropIfExists('sys_api_idempotency');
-        resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex-operations:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
+        resolve(SchemaMigrator::class)->migrateSets(['corex/operations:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
 
         $input = self::schema(['title' => ['type' => 'string']]);
         $output = self::schema([

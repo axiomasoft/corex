@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "axiomasoft/corex-webhooks configuration",
+    "title": "corex/webhooks configuration",
     "type": "object",
     "properties": {
         "corex-webhooks": {

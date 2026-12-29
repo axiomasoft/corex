@@ -222,7 +222,7 @@ final class AuthorizationLayersTest extends TestCase
         $this->app['config']->set('app.key', 'authorization-layers-secret');
         Schema::dropIfExists('sys_api_idempotency');
 
-        $this->migrateSchemaSets(['axiomasoft/corex-operations:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
+        $this->migrateSchemaSets(['corex/operations:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
 
         $this->clientScopes->allow = false;
         self::assertSame('operations.scope_required', $this->dispatch($this->validInput(), 'scope-denied')->getData(true)['code']);

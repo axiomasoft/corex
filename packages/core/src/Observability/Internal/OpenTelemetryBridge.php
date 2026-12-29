@@ -77,7 +77,6 @@ final readonly class OpenTelemetryBridge implements TracePropagation
         }
 
         $scope = null;
-        $span = null;
 
         try {
             $span = $this->consumerSpan(metadata: $metadata, operation: $operation);
@@ -87,7 +86,6 @@ final readonly class OpenTelemetryBridge implements TracePropagation
             }
         } catch (Throwable) {
             $span = null;
-            $scope = null;
         }
 
         try {

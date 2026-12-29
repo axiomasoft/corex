@@ -61,7 +61,7 @@ final readonly class TenancyOptions
         $centralConnection = self::nonEmpty(violations: $violations, path: 'central_connection', value: $config['central_connection'] ?? 'pgsql');
 
         if (($config['bootstrappers'] ?? []) !== []) {
-            $violations->add(path: 'corex-tenancy.bootstrappers', message: 'is no longer supported; compose facilities through axiomasoft/tenant-laravel');
+            $violations->add(path: 'corex-tenancy.bootstrappers', message: 'is no longer supported; compose facilities through tenant/laravel');
         }
 
         $storage = is_array($config['storage'] ?? null) ? $config['storage'] : [];

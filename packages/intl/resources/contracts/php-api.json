@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-intl",
+    "package": "corex/intl",
     "symbols": {
         "CoreX\\Intl\\Currency\\Contracts\\CurrencyConverter": {
             "kind": "interface",

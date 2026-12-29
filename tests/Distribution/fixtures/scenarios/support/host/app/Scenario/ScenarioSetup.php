@@ -87,7 +87,7 @@ final class ScenarioSetup
 
         if ($case === 'workspace-sweep') {
             ScenarioQueue::inScope(Scenario::BOXED, Scenario::W2, Scenario::USER_B, static fn () => app(ModuleLifecycle::class)->enable(
-                'axiomasoft/corex-tasks', cascade: true,
+                'corex/tasks', cascade: true,
             ));
         }
 

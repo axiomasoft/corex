@@ -54,6 +54,6 @@ abstract class TestCase extends IntlTestCase
     #[Override]
     protected function defineDatabaseMigrationsAfterDatabaseRefreshed(): void
     {
-        $this->migrateSchemaSets(['axiomasoft/corex-intl:tenant'], DB::getDefaultConnection());
+        $this->migrateSchemaSets(['corex/intl:tenant'], DB::getDefaultConnection());
     }
 }

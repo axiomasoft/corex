@@ -56,7 +56,7 @@ final readonly class MoveTaskToStage implements MoveTaskToStageCommand
 
     private function move(MoveTaskToStageData $data, TenantContext $context, Connection $connection): TaskReference
     {
-        ReferenceWrites::enlist(connection: $connection, scope: ReferenceWrites::current(), producer: 'axiomasoft/corex-tasks', kind: 'task-move', witness: ['task' => $data->taskId]);
+        ReferenceWrites::enlist(connection: $connection, scope: ReferenceWrites::current(), producer: 'corex/tasks', kind: 'task-move', witness: ['task' => $data->taskId]);
         $connectionName = $connection->getName();
 
         $scope = $this->completion->scope(context: $context, connection: $connection);

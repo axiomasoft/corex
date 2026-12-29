@@ -28,7 +28,7 @@ admission and non-user actor provenance using the application's actual mechanism
 every call. Never build this binding from a user-supplied actor/account/connection.
 The package intentionally supplies no permissive fallback adapter.
 Existing CoreX `TenantContextResolver`, `AccountConnectionResolver` and `ModuleRegistry`
-must also be bound. Cloud consumers can use axiomasoft/corex-tenancy's existing bindings; no CRM
+must also be bound. Cloud consumers can use corex/tenancy's existing bindings; no CRM
 code depends on its implementation classes. Boxed constant context is unsupported here.
 
 Mandatory admission checks run on every scoped read and again within mutation transactions:

@@ -30,7 +30,7 @@ final readonly class MediaModuleReferences implements ModuleTableReferences, Ref
 
     public function owner(): string
     {
-        return 'axiomasoft/corex-media';
+        return 'corex/media';
     }
 
     public function moduleTables(): array

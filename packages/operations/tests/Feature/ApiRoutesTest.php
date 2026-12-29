@@ -64,7 +64,7 @@ final class ApiRoutesTest extends TestCase
         $this->app['config']->set('app.key', 'api-routes-idempotency-secret');
         Schema::dropIfExists('sys_api_idempotency');
 
-        $this->migrateSchemaSets(['axiomasoft/corex-operations:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
+        $this->migrateSchemaSets(['corex/operations:tenant'], resolve(ApiSchemaConnections::class)->tenant()->getName());
         $schema = ['type' => 'object'];
         $sync = Api::operation('notes.create', 'POST', '/notes', RouteNoteHandler::class, 'notes.write', $schema, $schema, version: 'v2')
             ->asCommand()->idempotency('required')->effect('tenant_transactional')->capability('notes.write.v1');
@@ -94,7 +94,7 @@ final class ApiRoutesTest extends TestCase
             ModuleRef $owner,
             ModuleRef $target,
         ): bool => $scope->accountId === 'A' && $connection->transactionLevel() > 0
-            && $owner->package === 'axiomasoft/corex-operations' && $target->package === 'example/notes');
+            && $owner->package === 'corex/operations' && $target->package === 'example/notes');
         $this->app->instance(ReferenceAdmission::class, $references);
         $this->app->instance(OperationAuthorizer::class, new class implements OperationAuthorizer
         {

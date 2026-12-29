@@ -227,7 +227,7 @@ it('does not mistake first-class closure creation for invoking its typed result'
 
 it('follows typed Packman callbacks without exempting unrelated methods or auditing vendor exports', function (): void {
     unusedPublicFixture([
-        'vendor/axiomasoft/packman/packages/core/src/Dispatch.php' => '<?php namespace Packman\Fixture; #[\Packman\Attributes\Spi] interface Port { public function execute(): void; } final class Dispatch { public function invoke(Port $port): void { $port->execute(); } }',
+        'vendor/packman/core/packages/core/src/Dispatch.php' => '<?php namespace Packman\Fixture; #[\Packman\Attributes\Spi] interface Port { public function execute(): void; } final class Dispatch { public function invoke(Port $port): void { $port->execute(); } }',
         'packages/demo/src/Entry.php' => '<?php namespace Demo; final class Entry implements \Packman\Fixture\Port { public function execute(): void {} } final class Unrelated { public function execute(): void {} }',
     ], function (string $root, Filesystem $files, Closure $run): void {
         $result = $run();

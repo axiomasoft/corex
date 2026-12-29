@@ -21,7 +21,7 @@ final class NotificationsModule extends ModuleDefinition implements WithSchema
     #[Override]
     public function manifest(): ModuleManifest
     {
-        return ModuleManifest::make('axiomasoft/corex-notifications')
+        return ModuleManifest::make('corex/notifications')
             ->title('Notifications')
             ->description('Durable tenant-scoped notification primitives.')
             ->tablePrefix($this->tablePrefix());

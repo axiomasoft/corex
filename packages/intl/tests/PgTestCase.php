@@ -41,7 +41,7 @@ abstract class PgTestCase extends TestCase
 
     protected function migrateIntl(): int
     {
-        $this->migrateSchemaSets(['axiomasoft/corex-intl:tenant'], 'pgsql');
+        $this->migrateSchemaSets(['corex/intl:tenant'], 'pgsql');
 
         return 0;
     }

@@ -16,7 +16,7 @@ it('enforces all 27 grant profile matrix cells in the atomic claim', function ()
     DB::statement('DROP SCHEMA IF EXISTS public CASCADE');
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
-    test()->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    test()->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
 
     $central = DB::connection('pgsql');
     $staffId = (string) Str::uuid();

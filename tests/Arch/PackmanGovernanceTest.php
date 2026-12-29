@@ -42,11 +42,11 @@ final class PackmanGovernanceTest extends TestCase
         $configured = $manifest['gates']['table_owners'];
         // The catalogue lists these upstream-owned tables separately from the per-table rows.
         $expected = [
-            'mod_modules' => 'axiomasoft/packman-modules',
-            'mod_records' => 'axiomasoft/packman-modules',
-            'mod_lifecycle_log' => 'axiomasoft/packman-modules',
-            'sys_saved_view_scopes' => 'axiomasoft/packman-panels',
-            'sys_saved_views' => 'axiomasoft/packman-panels',
+            'mod_modules' => 'packman/modules',
+            'mod_records' => 'packman/modules',
+            'mod_lifecycle_log' => 'packman/modules',
+            'sys_saved_view_scopes' => 'packman/panels',
+            'sys_saved_views' => 'packman/panels',
         ];
         foreach (file($root.'/docs/architecture/table-ownership.md') as $line) {
             if (preg_match('/^\| ([a-z0-9_]+) \| ([a-z0-9-]+\/[a-z0-9-]+) \|/', $line, $match) === 1

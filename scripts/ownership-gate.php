@@ -242,7 +242,7 @@ try {
             }
             $sourcesMatch = $sharedNames !== [] && array_diff(array_keys($packages), $sharedNames) === [];
             foreach (array_keys($packages) as $owner) {
-                $expectedSources = $owner === 'axiomasoft/corex'
+                $expectedSources = $owner === 'corex/core'
                     ? ['packages/core/src/CoreServiceProvider.php']
                     : ($plannedSources[$owner][$kind][$id] ?? []);
 

@@ -14,7 +14,7 @@ use Packman\Attributes\SpiKind;
 /**
  * Single point of tenant-context switching (connection/cache/session/queue).
  * Boxed installs bind a null-manager (constant context); cloud installs bind
- * the implementation of `axiomasoft/corex-tenancy` — the choice is a container
+ * the implementation of `corex/tenancy` — the choice is a container
  * binding, never an `if(cloud)` branch.
  *
  * Switching semantics of the cloud implementation:

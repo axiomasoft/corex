@@ -26,13 +26,13 @@ final class TransferAdmissionFixture
     {
         $gate = Mockery::mock(ReferenceAdmission::class);
         $gate->shouldReceive('enlist')->andReturnUsing(static function (DataScope $scope, ConnectionInterface $connection, ModuleRef $target) use ($app): void {
-            if ($connection->transactionLevel() < 1 || $target->package !== 'axiomasoft/corex-import-export') {
+            if ($connection->transactionLevel() < 1 || $target->package !== 'corex/import-export') {
                 throw new LogicException('The transfer must enlist its real owner transaction.');
             }
             $app->make(CurrentWorkScope::class)->assert($scope, $connection);
         });
         $gate->shouldReceive('reserve')->andReturnUsing(static function (DataScope $scope, ProviderAttempt $attempt, ModuleRef $target) use ($app): AdmissionTicket {
-            if ($target->package !== 'axiomasoft/corex-import-export') {
+            if ($target->package !== 'corex/import-export') {
                 throw new LogicException('Unexpected effect owner.');
             }
             $app->make(CurrentWorkScope::class)->assert($scope);

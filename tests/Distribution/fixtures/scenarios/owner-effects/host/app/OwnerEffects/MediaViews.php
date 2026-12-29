@@ -74,7 +74,7 @@ final class MediaViews implements SavedViewInventory, ViewAccessPolicy
             $db->table('scenario_media_directory_leases')->insertOrIgnore([...$key, 'token' => (string) Str::uuid7(), 'plan' => $plan->id]);
         }
         $row = $db->table('scenario_media_directory_leases')->where($key)->where('plan', $plan->id)->sole();
-        $lease = new OwnerLease('axiomasoft/packman-panels', $row->namespace, $plan->id, $row->token);
+        $lease = new OwnerLease('packman/panels', $row->namespace, $plan->id, $row->token);
 
         if ($previous !== null && $previous != $lease) {
             throw new RuntimeException('The original view lease changed.');

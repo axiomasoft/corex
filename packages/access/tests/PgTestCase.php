@@ -79,23 +79,23 @@ abstract class PgTestCase extends CoreAuthTestCase
     /** Tenant-DB aut_* migrations under test — no cross-package FK. */
     protected function migrateAutSchema(): void
     {
-        $this->migrateSchemaSets(['axiomasoft/corex-access:tenant'], 'pgsql');
+        $this->migrateSchemaSets(['corex/access:tenant'], 'pgsql');
     }
 
     /** Cloud-only cross-package FK — requires the users/wsp_workspaces fixtures below to already exist. */
     protected function migrateCloudFks(): void
     {
-        $this->migrateSchemaSets(['axiomasoft/corex-access:tenant-cloud'], 'pgsql');
+        $this->migrateSchemaSets(['corex/access:tenant-cloud'], 'pgsql');
     }
 
-    /** Minimal users/wsp_workspaces fixtures — real axiomasoft/corex-tenancy is not a dependency (boxed doctrine). */
+    /** Minimal users/wsp_workspaces fixtures — real corex/tenancy is not a dependency (boxed doctrine). */
     protected function migrateFixtures(): void
     {
         $this->migratePath(__DIR__.'/database/migrations/pg');
     }
 
     /**
-     * The REAL `sys_departments` migration from axiomasoft/corex (not a fixture) —
+     * The REAL `sys_departments` migration from corex/core (not a fixture) —
      * closes the debt of dept/dept_tree never running against a real
      * ltree-backed table. Requires {@see migrateFixtures()} to have
      * already created `users` (department_id's FK target column, though the
@@ -104,7 +104,7 @@ abstract class PgTestCase extends CoreAuthTestCase
      */
     protected function migrateCoreDepartments(): void
     {
-        $this->migrateSchemaSets(['axiomasoft/corex:tenant'], 'pgsql');
+        $this->migrateSchemaSets(['corex/core:tenant'], 'pgsql');
     }
 
     private function migratePath(string $path): void

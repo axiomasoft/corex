@@ -35,7 +35,7 @@ it('starts a committed intent once and recovers the original provider reference 
     $context = resolve(TenantContextResolver::class)->current();
     $scope = resolve(DataScopeFactory::class)->forCurrentPrincipal($context);
     $request = new TriggerRequest(
-        $context, $scope, 'axiomasoft/corex-workflow', 'test.ticket', 'event:1', 'created', 'ticket:1',
+        $context, $scope, 'corex/workflow', 'test.ticket', 'event:1', 'created', 'ticket:1',
         'definition:1', 'version:1', JsonDocuments::capture(['flag' => true]), 'committed-start',
     );
 
@@ -69,7 +69,7 @@ it('recovers an original receipt while its route is closing through the authoriz
     $context = resolve(TenantContextResolver::class)->current();
     $scope = resolve(DataScopeFactory::class)->forCurrentPrincipal($context);
     $request = new TriggerRequest(
-        $context, $scope, 'axiomasoft/corex-workflow', 'test.ticket', 'event:2', 'created', 'ticket:2',
+        $context, $scope, 'corex/workflow', 'test.ticket', 'event:2', 'created', 'ticket:2',
         'definition:1', 'version:1', JsonDocuments::capture(['flag' => true]), 'closing-start',
     );
     $db = DB::connection();
@@ -103,7 +103,7 @@ it('quarantines contradictory confirmation and keeps the original accepted engin
     $context = resolve(TenantContextResolver::class)->current();
     $scope = resolve(DataScopeFactory::class)->forCurrentPrincipal($context);
     $request = new TriggerRequest(
-        $context, $scope, 'axiomasoft/corex-workflow', 'test.ticket', 'event:3', 'created', 'ticket:3',
+        $context, $scope, 'corex/workflow', 'test.ticket', 'event:3', 'created', 'ticket:3',
         'definition:1', 'version:1', JsonDocuments::capture(['flag' => true]), 'contradictory-start',
     );
 
@@ -137,7 +137,7 @@ it('pins acceptance before reconciling when the accepted projection was lost', f
     $context = resolve(TenantContextResolver::class)->current();
     $scope = resolve(DataScopeFactory::class)->forCurrentPrincipal($context);
     $request = new TriggerRequest(
-        $context, $scope, 'axiomasoft/corex-workflow', 'test.ticket', 'event:4', 'created', 'ticket:4',
+        $context, $scope, 'corex/workflow', 'test.ticket', 'event:4', 'created', 'ticket:4',
         'definition:1', 'version:1', JsonDocuments::capture(['flag' => true]), 'unprojected-acceptance',
     );
     $db = DB::connection();
@@ -246,7 +246,7 @@ it('fences contradictory acceptance after a later confirmation of the original r
     $context = resolve(TenantContextResolver::class)->current();
     $scope = resolve(DataScopeFactory::class)->forCurrentPrincipal($context);
     $request = new TriggerRequest(
-        $context, $scope, 'axiomasoft/corex-workflow', 'test.ticket', 'event:5', 'created', 'ticket:5',
+        $context, $scope, 'corex/workflow', 'test.ticket', 'event:5', 'created', 'ticket:5',
         'definition:1', 'version:1', JsonDocuments::capture(['flag' => true]), 'repeated-acceptance',
     );
     $db = DB::connection();
@@ -330,7 +330,7 @@ it('fences a closed route if a late observation identifies another engine run', 
     $context = resolve(TenantContextResolver::class)->current();
     $scope = resolve(DataScopeFactory::class)->forCurrentPrincipal($context);
     $request = new TriggerRequest(
-        $context, $scope, 'axiomasoft/corex-workflow', 'test.ticket', 'event:6', 'created', 'ticket:6',
+        $context, $scope, 'corex/workflow', 'test.ticket', 'event:6', 'created', 'ticket:6',
         'definition:1', 'version:1', JsonDocuments::capture(['flag' => true]), 'closed-route-coordinate',
     );
     $db = DB::connection();

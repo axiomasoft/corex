@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-workflow",
+    "package": "corex/workflow",
     "symbols": {
         "CoreX\\Workflow\\Contracts\\EngineAdapter": {
             "kind": "interface",

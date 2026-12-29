@@ -21,7 +21,7 @@ final readonly class IntlModuleReferences implements ModuleTableReferences
 
     public function owner(): string
     {
-        return 'axiomasoft/corex-intl';
+        return 'corex/intl';
     }
 
     public function moduleTables(): array

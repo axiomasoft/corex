@@ -29,7 +29,7 @@ test('package graph gate reports no violations', function (): void {
     expect($joined)->toContain('package-graph-gate: OK')
         ->and($joined)->not->toContain('LEGACY NAMESPACE SPLIT:')
         ->and($joined)->toContain('HOST-RESERVED NAMESPACE: CoreX\\SearchMeilisearch\\')
-        ->and($joined)->not->toContain('UNDECLARED DEPENDENCY EXCEPTION: axiomasoft/corex-recurring-tasks -> axiomasoft/corex-scheduler');
+        ->and($joined)->not->toContain('UNDECLARED DEPENDENCY EXCEPTION: corex/recurring-tasks -> corex/scheduler');
 
     $reportPath = packageGraphTestReport();
     expect(is_file($reportPath))->toBeTrue();
@@ -66,7 +66,7 @@ test('package graph gate forbids a notifications import of corex-scheduler', fun
     $joined = implode("\n", $output);
 
     expect($exitCode)->toBe(1, "gate exit {$exitCode}:\n".implode("\n", $output))
-        ->and($joined)->toContain('axiomasoft/corex-notifications → axiomasoft/corex-scheduler')
+        ->and($joined)->toContain('corex/notifications → corex/scheduler')
         ->and($joined)->toContain('DigestTick.php');
 });
 
@@ -366,7 +366,7 @@ test('package graph gate reports R1 for wakeup import outside Integration/Wakeup
         expect($exitCode)->toBe(1, "gate exit {$exitCode}:\n".implode("\n", $output))
             ->and($joined)->toContain('[R1]')
             ->and($joined)->toContain('WakeupForeignContextProbe.php')
-            ->and($joined)->toContain('axiomasoft/corex-scheduler');
+            ->and($joined)->toContain('corex/scheduler');
     } finally {
         if (is_file($probePath)) {
             unlink($probePath);

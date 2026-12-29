@@ -18,11 +18,11 @@
         "default_database": "control",
         "http": true,
         "packages": [
-          "axiomasoft/corex-tenancy",
-          "axiomasoft/corex-panels",
-          "axiomasoft/corex-custom-fields",
-          "axiomasoft/corex-search",
-          "axiomasoft/corex-search-meilisearch"
+          "corex/tenancy",
+          "corex/panels",
+          "corex/custom-fields",
+          "corex/search",
+          "corex/search-meilisearch"
         ],
         "meilisearch": "1.16.0",
         "extension_fixture": {
@@ -30,8 +30,8 @@
           "version": "1.0.0"
         },
         "prerequisites": [
-          "axiomasoft/tenant-laravel",
-          "axiomasoft/packman-panels"
+          "tenant/laravel",
+          "packman/panels"
         ],
         "forbid": []
       }

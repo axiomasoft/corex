@@ -21,7 +21,7 @@ final class SchedulerModule extends ModuleDefinition implements WithSchema
     #[Override]
     public function manifest(): ModuleManifest
     {
-        return ModuleManifest::make('axiomasoft/corex-scheduler')
+        return ModuleManifest::make('corex/scheduler')
             ->title('Scheduler')
             ->description('Durable local wakeup requests.')
             ->tablePrefix($this->tablePrefix());

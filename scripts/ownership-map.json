@@ -1,7 +1,7 @@
 {
     "schema": "corex-ownership-map/1",
     "packages": {
-        "axiomasoft/corex-access": {
+        "corex/access": {
             "dir": "access",
             "root": "CoreX\\Access",
             "config": "corex-access",
@@ -9,7 +9,7 @@
             "env_prefix": "COREX_ACCESS_",
             "command_prefix": "corex:access:"
         },
-        "axiomasoft/corex-custom-fields": {
+        "corex/custom-fields": {
             "dir": "custom-fields",
             "root": "CoreX\\CustomFields",
             "config": "corex-custom-fields",
@@ -17,7 +17,7 @@
             "env_prefix": "COREX_CUSTOM_FIELDS_",
             "command_prefix": "corex:custom-fields:"
         },
-        "axiomasoft/corex": {
+        "corex/core": {
             "dir": "core",
             "root": "CoreX",
             "config": "corex",
@@ -25,7 +25,7 @@
             "env_prefix": "COREX_",
             "command_prefix": "corex:"
         },
-        "axiomasoft/corex-intl": {
+        "corex/intl": {
             "dir": "intl",
             "root": "CoreX\\Intl",
             "config": "corex-intl",
@@ -33,7 +33,7 @@
             "env_prefix": "COREX_INTL_",
             "command_prefix": "corex:intl:"
         },
-        "axiomasoft/corex-media": {
+        "corex/media": {
             "dir": "media",
             "root": "CoreX\\Media",
             "config": "corex-media",
@@ -41,7 +41,7 @@
             "env_prefix": "COREX_MEDIA_",
             "command_prefix": "corex:media:"
         },
-        "axiomasoft/corex-notifications": {
+        "corex/notifications": {
             "dir": "notifications",
             "root": "CoreX\\Notifications",
             "config": "corex-notifications",
@@ -49,7 +49,7 @@
             "env_prefix": "COREX_NOTIFICATIONS_",
             "command_prefix": "corex:notifications:"
         },
-        "axiomasoft/corex-operations": {
+        "corex/operations": {
             "dir": "operations",
             "root": "CoreX\\Operations",
             "config": "corex-operations",
@@ -57,7 +57,7 @@
             "env_prefix": "COREX_OPERATIONS_",
             "command_prefix": "corex:operations:"
         },
-        "axiomasoft/corex-panels": {
+        "corex/panels": {
             "dir": "panels",
             "root": "CoreX\\Panels",
             "config": "corex-panels",
@@ -65,7 +65,7 @@
             "env_prefix": "COREX_PANELS_",
             "command_prefix": "corex:panels:"
         },
-        "axiomasoft/corex-recurrence": {
+        "corex/recurrence": {
             "dir": "recurrence",
             "root": "CoreX\\Recurrence",
             "config": "corex-panels",
@@ -73,7 +73,7 @@
             "env_prefix": null,
             "command_prefix": null
         },
-        "axiomasoft/corex-search": {
+        "corex/search": {
             "dir": "search",
             "root": "CoreX\\Search",
             "config": "corex-search",
@@ -81,7 +81,7 @@
             "env_prefix": "COREX_SEARCH_",
             "command_prefix": "corex:search:"
         },
-        "axiomasoft/corex-search-custom-fields": {
+        "corex/search-custom-fields": {
             "dir": "search-custom-fields",
             "root": "CoreX\\SearchCustomFields",
             "config": "corex-search-custom-fields",
@@ -89,7 +89,7 @@
             "env_prefix": "COREX_SEARCH_CUSTOM_FIELDS_",
             "command_prefix": null
         },
-        "axiomasoft/corex-search-intl": {
+        "corex/search-intl": {
             "dir": "search-intl",
             "root": "CoreX\\SearchIntl",
             "config": "corex-search-intl",
@@ -97,7 +97,7 @@
             "env_prefix": "COREX_SEARCH_INTL_",
             "command_prefix": null
         },
-        "axiomasoft/corex-search-meilisearch": {
+        "corex/search-meilisearch": {
             "dir": "search-meilisearch",
             "root": "CoreX\\SearchMeilisearch",
             "config": "corex-search-meilisearch",
@@ -105,7 +105,7 @@
             "env_prefix": "COREX_SEARCH_MEILISEARCH_",
             "command_prefix": null
         },
-        "axiomasoft/corex-tasks": {
+        "corex/tasks": {
             "dir": "tasks",
             "root": "CoreX\\Tasks",
             "config": "corex-tasks",
@@ -113,7 +113,7 @@
             "env_prefix": "COREX_TASKS_",
             "command_prefix": "corex:tasks:"
         },
-        "axiomasoft/corex-tasks-workflow": {
+        "corex/tasks-workflow": {
             "dir": "tasks-workflow",
             "root": "CoreX\\TasksWorkflow",
             "config": "corex-tasks-workflow",
@@ -121,7 +121,7 @@
             "env_prefix": "COREX_TASKS_WORKFLOW_",
             "command_prefix": null
         },
-        "axiomasoft/corex-recurring-tasks": {
+        "corex/recurring-tasks": {
             "dir": "recurring-tasks",
             "root": "CoreX\\RecurringTasks",
             "config": "corex-recurring-tasks",
@@ -129,7 +129,7 @@
             "env_prefix": "COREX_RECURRING_TASKS_",
             "command_prefix": "corex:recurring-tasks:"
         },
-        "axiomasoft/corex-tenancy": {
+        "corex/tenancy": {
             "dir": "tenancy",
             "root": "CoreX\\Tenancy",
             "config": "corex-tenancy",
@@ -138,7 +138,7 @@
             "command_prefix": "corex:tenancy:",
             "upstream_config": []
         },
-        "axiomasoft/corex-import-export": {
+        "corex/import-export": {
             "dir": "import-export",
             "root": "CoreX\\ImportExport",
             "config": "corex-import-export",
@@ -146,7 +146,7 @@
             "env_prefix": "COREX_IMPORT_EXPORT_",
             "command_prefix": "corex:import-export:"
         },
-        "axiomasoft/corex-scheduler": {
+        "corex/scheduler": {
             "dir": "scheduler",
             "root": "CoreX\\Scheduler",
             "config": "corex-scheduler",
@@ -154,7 +154,7 @@
             "env_prefix": "COREX_SCHEDULER_",
             "command_prefix": "corex:scheduler:"
         },
-        "axiomasoft/corex-workflow": {
+        "corex/workflow": {
             "dir": "workflow",
             "root": "CoreX\\Workflow",
             "config": "corex-workflow",
@@ -162,7 +162,7 @@
             "env_prefix": "COREX_WORKFLOW_",
             "command_prefix": "corex:workflow:"
         },
-        "axiomasoft/corex-tools": {
+        "corex/tools": {
             "dir": "tools",
             "root": "CoreX\\Tools",
             "config": "corex-tools",
@@ -170,7 +170,7 @@
             "env_prefix": "COREX_TOOLS_",
             "command_prefix": "corex:tools:"
         },
-        "axiomasoft/corex-webhooks": {
+        "corex/webhooks": {
             "dir": "webhooks",
             "root": "CoreX\\Webhooks",
             "config": "corex-webhooks",
@@ -181,9 +181,9 @@
     },
     "kernel": {
         "packages": [
-            "axiomasoft/corex"
+            "corex/core"
         ],
-        "target": "axiomasoft/corex",
+        "target": "corex/core",
         "config": "corex",
         "tag_prefix": "corex-",
         "env_prefix": "COREX_",

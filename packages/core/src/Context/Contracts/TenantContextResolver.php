@@ -10,7 +10,7 @@ use Packman\Attributes\SpiKind;
 
 /**
  * Resolves the active TenantContext. Cloud implementations live in
- * axiomasoft/corex-tenancy; boxed installs default to SingleAccountResolver.
+ * corex/tenancy; boxed installs default to SingleAccountResolver.
  */
 #[Spi(kind: SpiKind::Implement, since: '1.0')]
 interface TenantContextResolver

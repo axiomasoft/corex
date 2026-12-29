@@ -28,7 +28,7 @@ abstract class PgTestCase extends Orchestra
         DB::statement('CREATE SCHEMA public');
         DB::purge('pgsql');
 
-        resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex-import-export:tenant'], DB::getDefaultConnection());
+        resolve(SchemaMigrator::class)->migrateSets(['corex/import-export:tenant'], DB::getDefaultConnection());
     }
 
     #[Override]

@@ -34,17 +34,17 @@ it('migrates the access cloud constraints and their transitive tenant prerequisi
     app()->instance(SchemaSets::class, new TaggedSchemaSets([new AccessSchemaSets, new TenancySchemaSets, new CoreSchemaSets]));
     app()->forgetInstance(SchemaMigrator::class);
 
-    $this->migrateSchemaSets(['axiomasoft/corex-access:tenant-cloud'], 'pgsql');
+    $this->migrateSchemaSets(['corex/access:tenant-cloud'], 'pgsql');
 
     $constraint = DB::connection('pgsql')->selectOne("select confrelid::regclass::text as target from pg_constraint where conname = 'aut_role_assignments_workspace_fk'");
     expect($constraint?->target)->toBe('wsp_workspaces')
         ->and(Schema::connection('pgsql')->hasTable('sys_department_user'))->toBeTrue()
         ->and(Schema::connection('pgsql')->hasTable('root_accounts'))->toBeFalse()
-        ->and(resolve(SchemaMigrator::class)->migrateSets(['axiomasoft/corex-access:tenant-cloud'], 'pgsql'))->toBe([]);
+        ->and(resolve(SchemaMigrator::class)->migrateSets(['corex/access:tenant-cloud'], 'pgsql'))->toBe([]);
 });
 
 it('migrates the domain and upstream module platform sets with distinct ownership', function (): void {
-    $this->migrateSchemaSets(['axiomasoft/corex:tenant', 'axiomasoft/packman-modules:tenant'], 'pgsql');
+    $this->migrateSchemaSets(['corex/core:tenant', 'packman/modules:tenant'], 'pgsql');
     expect(Schema::connection('pgsql')->hasTable('sys_settings'))->toBeTrue()
         ->and(Schema::connection('pgsql')->hasTable('sys_audit_log'))->toBeTrue()
         ->and(Schema::connection('pgsql')->hasTable('sys_feature_flags'))->toBeTrue()
@@ -88,7 +88,7 @@ it('preserves explicit microsecond precision on every sys and module timestamp '
 });
 
 it('preserves the monotonic audit sequence cursor ', function (): void {
-    $this->migrateSchemaSets(['axiomasoft/corex:tenant'], 'pgsql');
+    $this->migrateSchemaSets(['corex/core:tenant'], 'pgsql');
     config(['corex.audit.enabled' => true]);
     app()->forgetInstance(CoreOptions::class);
     $previous = DB::getDefaultConnection();
@@ -122,8 +122,8 @@ it('ignores central legacy journal entries when tenant sets share one database',
     $registry = new TaggedSchemaSets([new FixtureSchemaSets([(new CoreSchemaSets)->sets()[0], (new TenancySchemaSets)->sets()[0]])]);
     app()->instance(SchemaSets::class, $registry);
     app()->forgetInstance(SchemaMigrator::class);
-    $this->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
-    $this->migrateSchemaSets(['axiomasoft/corex:tenant'], 'pgsql');
+    $this->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
+    $this->migrateSchemaSets(['corex/core:tenant'], 'pgsql');
     $status = resolve(SchemaMigrator::class)->status(SchemaScope::Tenant, 'pgsql')[0];
     expect($status->unknown)->toBe([])->and($status->pending)->toBe([]);
     $this->artisan('packman:schema:status', ['--database' => 'pgsql'])->assertSuccessful();

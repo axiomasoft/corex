@@ -1,11 +1,11 @@
 {
     "packages": [
         {
-            "name": "axiomasoft/corex",
+            "name": "corex/core",
             "version": "dev-main"
         },
         {
-            "name": "axiomasoft/corex",
+            "name": "corex/core",
             "version": "dev-main"
         }
     ]

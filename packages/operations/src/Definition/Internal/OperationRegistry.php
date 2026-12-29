@@ -27,12 +27,14 @@ final readonly class OperationRegistry implements \CoreX\Operations\Definition\C
         $operations = [];
         $keys = [];
 
+        $registryFingerprint = CanonicalRegistryFingerprint::of($this->modules->compiled());
+
         foreach ($this->modules->compiled()->api as $api) {
             if ($api->mode !== 'operation' || $api->version !== $version) {
                 continue;
             }
 
-            $operation = OperationFactory::fromDeclaration(api: $api, registryFingerprint: $this->modules->compiled()->fingerprint);
+            $operation = OperationFactory::fromDeclaration(api: $api, registryFingerprint: $registryFingerprint);
             $key = $operation->method.':'.preg_replace('/\{[a-zA-Z_][a-zA-Z0-9_]*\}/', '{}', $operation->path);
 
             if (isset($keys[$key]) || isset($keys['id:'.$operation->id])) {

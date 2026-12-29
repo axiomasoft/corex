@@ -151,7 +151,7 @@ final readonly class DeliveryCoordinator implements DeliveryExecution
             attempt: $claim->attempts,
             deadline: $claim->deadline,
             digest: DeliveryStore::providerDigest(messageHash: $claim->messageHash, namespace: $namespace, target: $input->target->reference),
-        ), producer: 'axiomasoft/corex-notifications', ledger: $ledger);
+        ), producer: 'corex/notifications', ledger: $ledger);
 
         if (! $this->deliveries->startSending(claim: $claim, ticketId: $ticket->id)) {
             $ledger->observe($ticket, new ProviderObservation(kind: ProviderObservationKind::Absent, reference: 'owner-send-not-started', observer: DeliveryIntents::Owner));

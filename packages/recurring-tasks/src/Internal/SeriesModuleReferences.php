@@ -21,7 +21,7 @@ final readonly class SeriesModuleReferences implements ModuleTableReferences
 
     public function owner(): string
     {
-        return 'axiomasoft/corex-recurring-tasks';
+        return 'corex/recurring-tasks';
     }
 
     public function moduleTables(): array

@@ -1,6 +1,6 @@
 # CoreX modules on Packman
 
-CoreX uses `axiomasoft/packman-modules` for discovery, manifest compilation, entity registries
+CoreX uses `packman/modules` for discovery, manifest compilation, entity registries
 and module lifecycle. Module definitions and executable schema sets belong to their owning
 Composer packages; the application selects and activates the installed modules.
 
@@ -26,7 +26,7 @@ through public upstream contracts. There is no second CoreX loader, registry or 
 
 ## Schema ownership
 
-`axiomasoft/packman-modules:tenant` owns `mod_modules`, `mod_records` and `mod_lifecycle_log`.
+`packman/modules:tenant` owns `mod_modules`, `mod_records` and `mod_lifecycle_log`.
 The schema registry is provided by Packman Schema. Install the relevant tenant sets with
 `php artisan packman:schema:migrate --scope=tenant --database=<tenant>`; the host selects the
 trusted connection and supplies `--force` in production. Package migration files are executed

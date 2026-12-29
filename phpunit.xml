@@ -32,6 +32,9 @@
         <testsuite name="SavedViewsPackage">
             <directory>packages/panels/tests/SavedViews</directory>
         </testsuite>
+        <testsuite name="ChatPackage">
+            <directory>packages/chat/tests</directory>
+        </testsuite>
         <testsuite name="CorePackage">
             <directory>packages/core/tests/Foundation/Tooling</directory>
             <directory>packages/core/tests/Unit</directory>

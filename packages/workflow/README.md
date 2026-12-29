@@ -1,10 +1,10 @@
 # CoreX Workflow
 
-`axiomasoft/corex-workflow` supplies durable, tenant-scoped intent capture and typed ports for an independently owned workflow engine adapter. It does not install an engine or schedule a worker itself.
+`corex/workflow` supplies durable, tenant-scoped intent capture and typed ports for an independently owned workflow engine adapter. It does not install an engine or schedule a worker itself.
 
 ## Installation
 
-Install with `composer require axiomasoft/corex-workflow` from the approved CoreX channel. Install its package-owned schema on the intended tenant connection and bind an application-selected engine adapter before processing workflow intents. The application schedules its own engine worker.
+Install with `composer require corex/workflow` from the approved CoreX channel. Install its package-owned schema on the intended tenant connection and bind an application-selected engine adapter before processing workflow intents. The application schedules its own engine worker.
 
 ## Public API
 
@@ -24,4 +24,4 @@ Missing bindings, unavailable adapters and declaration/fingerprint mismatches ar
 
 Register the package provider, then run `php artisan packman:schema:migrate --scope=tenant --database=<tenant>`. Module sets are installed by `ModuleLifecycle::enable()`; template preparation includes them with `--modules`. Inspect the journal with `packman:schema:status`.
 
-Fresh installations use `axiomasoft/corex-workflow:tenant` v2.
+Fresh installations use `corex/workflow:tenant` v2.

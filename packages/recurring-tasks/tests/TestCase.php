@@ -104,6 +104,6 @@ abstract class TestCase extends Orchestra
 
     protected function defineDatabaseMigrationsAfterDatabaseRefreshed(): void
     {
-        $this->migrateSchemaSets(['axiomasoft/corex-tasks:tenant', 'axiomasoft/corex-recurring-tasks:tenant'], 'testbench');
+        $this->migrateSchemaSets(['corex/tasks:tenant', 'corex/recurring-tasks:tenant'], 'testbench');
     }
 }

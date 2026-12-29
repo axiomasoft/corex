@@ -312,7 +312,7 @@ Effects::enter(Scenario::ACCOUNT_A, Scenario::W1, static function (DataScope $sc
             $proof->same(json_encode($reservations), json_encode($budget->table('sys_api_budget_reservations')->orderBy('id')->get()->all()), 'Settled replay leaves the entire dedicated ledger unchanged');
             $proof->same(1, $observer->table('scenario_charged_effects')->count(), 'Settled replay does not enter the tenant handler');
             $ledger = app(ProviderEffectLedger::class);
-            $effect = new ProviderEffectRef($scope->accountId, $scope->accountIncarnation, $scope->workspaceId, 'axiomasoft/corex-operations', 'budget-reservation', $hold->id);
+            $effect = new ProviderEffectRef($scope->accountId, $scope->accountIncarnation, $scope->workspaceId, 'corex/operations', 'budget-reservation', $hold->id);
             $evidence = $ledger->inspect($effect);
             $proof->same(ProviderObservationKind::Confirmed, $evidence?->observation?->kind, 'Independent provider ledger confirms the original dedicated reservation');
             $proof->same($hold->id, $evidence->observation->reference, 'Provider receipt retains the exact reservation key');

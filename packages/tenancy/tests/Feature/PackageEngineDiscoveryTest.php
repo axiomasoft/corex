@@ -14,7 +14,7 @@ it('boots the package engine and generates account ids', function (): void {
     DB::statement('DROP SCHEMA IF EXISTS public CASCADE');
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
-    $this->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    $this->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
 
     expect(resolve(TenancyManager::class))->toBeInstanceOf(TenantRuntimeManager::class);
 

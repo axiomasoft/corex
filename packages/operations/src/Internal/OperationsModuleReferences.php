@@ -21,7 +21,7 @@ final readonly class OperationsModuleReferences implements ModuleReferences
 
     public function owner(): string
     {
-        return 'axiomasoft/corex-operations';
+        return 'corex/operations';
     }
 
     public function scan(ModuleRef $module, DataScope $scope, ?ReferenceCursor $after): ReferencePage

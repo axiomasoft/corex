@@ -14,7 +14,7 @@ use Packman\Attributes\Internal;
 
 /**
  * Boxed-install default: a single constant account context, no tenant
- * bootstrap, `initialized()` always true. Cloud installs (`axiomasoft/corex-tenancy`
+ * bootstrap, `initialized()` always true. Cloud installs (`corex/tenancy`
  * present) rebind {@see TenancyManager} to its own database engine — same
  * pattern as the module-activation-gate boxed/cloud seam.
  *

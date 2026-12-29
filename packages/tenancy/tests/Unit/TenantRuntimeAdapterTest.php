@@ -23,6 +23,8 @@ use Tenant\Data\Context\Purpose;
 use Tenant\Data\Context\ResolvedIsolation;
 use Tenant\Data\Context\Selection;
 use Tenant\Data\Verification\BindingExpectation;
+use Tenant\Enums\ContextKind;
+use Tenant\Enums\IsolationMode;
 use Tenant\Exceptions\Runtime\FrameLeak;
 use Tenant\Exceptions\Runtime\OpenResource;
 use Tenant\Exceptions\Runtime\RuntimePoisoned;
@@ -73,7 +75,7 @@ function externalTenantRig(): array
 
         public function context(ContextState $state): ?TenantContext
         {
-            if ($state->kind !== 'active') {
+            if ($state->kind !== ContextKind::Active || $state->context === null) {
                 return null;
             }
             $id = $state->context->identity->id;
@@ -86,7 +88,7 @@ function externalTenantRig(): array
         public function resolve(Selection $selection, Purpose $purpose): ResolvedIsolation
         {
             return new ResolvedIsolation(ContextState::active(new IsolationContext(
-                'tenant', $selection->identity, $selection->expectedProfile,
+                IsolationMode::Tenant, $selection->identity, $selection->expectedProfile,
                 new BindingExpectation('resource-'.$selection->identity->id, 'i1', $this->route), $selection->extensions,
             )), new FacetBindings([]));
         }
@@ -118,7 +120,7 @@ it('delegates nested execution and restores account workspace after callback fai
         ->and($manager->context()->workspace->id)->toBe('A-workspace')
         ->and($runtime->current()->context->identity->id)->toBe('A');
     $manager->end();
-    expect($manager->context())->toBeNull()->and($runtime->current()->kind)->toBe('missing');
+    expect($manager->context())->toBeNull()->and($runtime->current()->kind)->toBe(ContextKind::Missing);
 });
 
 it('rejects stale verified route selection before executing application code', function (): void {
@@ -129,7 +131,7 @@ it('rejects stale verified route selection before executing application code', f
         $called = true;
     }))
         ->toThrow(StaleRoute::class);
-    expect($called)->toBeFalse()->and($runtime->current()->kind)->toBe('missing');
+    expect($called)->toBeFalse()->and($runtime->current()->kind)->toBe(ContextKind::Missing);
 });
 
 it('refuses an untrusted account and foreign workspace through the required host mapper', function (): void {

@@ -412,7 +412,7 @@ final class WebhookApiRetentionTest extends TestCase
         $this->app->forgetInstance(ApiSchemaConnections::class);
         $this->app->forgetInstance(SchemaSets::class);
         $this->app->forgetInstance(SchemaMigrator::class);
-        $this->migrateSchemaSets(["axiomasoft/corex-webhooks:{$directory}"], resolve(ApiSchemaConnections::class)->tenant()->getName());
+        $this->migrateSchemaSets(["corex/webhooks:{$directory}"], resolve(ApiSchemaConnections::class)->tenant()->getName());
     }
 
     private function configure(string $name, string $driver, string $database): void

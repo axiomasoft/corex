@@ -1,19 +1,19 @@
 {
-    "name": "axiomasoft/corex-notifications",
+    "name": "corex/notifications",
     "description": "Durable tenant-scoped notification primitives for CoreX.",
     "type": "packman-module",
     "license": "MIT",
     "require": {
-        "php": "^8.4",
-        "axiomasoft/corex": "^2.0@dev",
+        "php": ">=8.5 <8.7",
+        "corex/core": "^2.0",
         "laravel/framework": "^13.0",
         "psr/clock": "^1.0",
-        "axiomasoft/packman": "^0.1",
-        "axiomasoft/packman-modules": "^0.1.1",
-        "axiomasoft/packman-schema": "^0.1"
+        "packman/core": "^0.1",
+        "packman/modules": "^0.1.1",
+        "packman/schema": "^0.1"
     },
     "require-dev": {
-        "axiomasoft/corex-scheduler": "^2.0@dev",
+        "corex/scheduler": "^2.0",
         "ext-pdo": "*",
         "larastan/larastan": "^3.12",
         "laravel/pint": "^1.32",
@@ -71,7 +71,7 @@
             "url": "../core",
             "options": {
                 "versions": {
-                    "axiomasoft/corex": "2.0.x-dev"
+                    "corex/core": "2.0.x-dev"
                 },
                 "reference": "config"
             }
@@ -81,7 +81,7 @@
             "url": "../scheduler",
             "options": {
                 "versions": {
-                    "axiomasoft/corex-scheduler": "2.0.x-dev"
+                    "corex/scheduler": "2.0.x-dev"
                 },
                 "reference": "config"
             }

@@ -75,12 +75,12 @@ final class FixtureLifecycleOperators
     public static function provision(string $case): void
     {
         [$workspace, $actor, $packages] = match ($case) {
-            'task-lifetime' => [Scenario::W1, Scenario::USER_A, ['axiomasoft/corex-tasks']],
-            'workspace-sweep' => [Scenario::W2, Scenario::USER_B, ['axiomasoft/corex-tasks']],
+            'task-lifetime' => [Scenario::W1, Scenario::USER_A, ['corex/tasks']],
+            'workspace-sweep' => [Scenario::W2, Scenario::USER_B, ['corex/tasks']],
             'field-write', 'ddl-claim' => [Scenario::W1, Scenario::USER_A, [FieldScenario::EXTENSION]],
             'field-search' => [Scenario::W1, Scenario::USER_A, ['equipment/registry']],
-            'provider-unknown' => [Scenario::W1, Scenario::USER_A, ['axiomasoft/corex-notifications', 'axiomasoft/corex-workflow']],
-            'notification-visibility' => [Scenario::W1, Scenario::USER_A, ['axiomasoft/corex-notifications']],
+            'provider-unknown' => [Scenario::W1, Scenario::USER_A, ['corex/notifications', 'corex/workflow']],
+            'notification-visibility' => [Scenario::W1, Scenario::USER_A, ['corex/notifications']],
             default => [null, null, []],
         };
 

@@ -121,7 +121,7 @@ def validate_receipt(receipt: dict, root: Path, directory: Path, matrix: list[st
     require(receipt.get("source_hashes") == source_hashes(root), "source/hash binding changed")
     require(receipt.get("consumer_lock_sha256") == sha256(consumer / CONSUMER_LOCK), "consumer lock changed")
     require(receipt.get("octane_hashes") == octane_hashes(consumer), "installed Octane source changed")
-    installed_core = consumer / "vendor/axiomasoft/corex"
+    installed_core = consumer / "vendor/corex/core"
     source_core_hashes = core_hashes(root / "packages/core")
     require(receipt.get("installed_core_hashes") == core_hashes(installed_core) == source_core_hashes,
             "installed CoreX mirror differs from the verified source")
@@ -178,7 +178,7 @@ def produce(root: Path, directory: Path, matrix: list[str]) -> dict:
     before = source_hashes(root)
     lock_hash = sha256(consumer / CONSUMER_LOCK)
     octane_before = octane_hashes(consumer)
-    installed_core = consumer / "vendor/axiomasoft/corex"
+    installed_core = consumer / "vendor/corex/core"
     core_before = core_hashes(installed_core)
     require(core_before == core_hashes(root / "packages/core"), "refresh the installed CoreX mirror from this checkout")
     execution = Path(tempfile.mkdtemp(prefix="run-", dir=directory))
@@ -198,7 +198,7 @@ def produce(root: Path, directory: Path, matrix: list[str]) -> dict:
             "'php'=>PHP_VERSION, 'laravel'=>Composer\\InstalledVersions::getPrettyVersion('laravel/framework'),"
             "'octane'=>Composer\\InstalledVersions::getPrettyVersion('laravel/octane'),"
             "'octane_ref'=>Composer\\InstalledVersions::getReference('laravel/octane'),"
-            "'core_path'=>realpath(Composer\\InstalledVersions::getInstallPath('axiomasoft/corex')),"
+            "'core_path'=>realpath(Composer\\InstalledVersions::getInstallPath('corex/core')),"
             "'implementation'=>Laravel\\Octane\\Worker::class,"
             "'worker_file'=>(new ReflectionClass(Laravel\\Octane\\Worker::class))->getFileName()]);"
         )

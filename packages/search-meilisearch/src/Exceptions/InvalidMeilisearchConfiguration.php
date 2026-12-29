@@ -33,7 +33,7 @@ final class InvalidMeilisearchConfiguration extends CodedException
     public static function missingSdk(): self
     {
         return new self(
-            'meilisearch/meilisearch-php is not installed. Require axiomasoft/corex-search-meilisearch or run composer require meilisearch/meilisearch-php:1.16.1.',
+            'meilisearch/meilisearch-php is not installed. Require corex/search-meilisearch or run composer require meilisearch/meilisearch-php:1.16.1.',
         );
     }
 

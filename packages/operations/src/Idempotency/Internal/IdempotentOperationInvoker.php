@@ -363,7 +363,7 @@ final readonly class IdempotentOperationInvoker implements OperationInputAdmissi
         }
 
         $targets = $invocation->bulk === null ? [] : BulkReferences::targets($invocation->bulk);
-        $this->references->enlist($scope->scope, $this->connection, new ModuleRef('axiomasoft/corex-operations'), new ModuleRef($invocation->operation->module), ...$targets);
+        $this->references->enlist($scope->scope, $this->connection, new ModuleRef('corex/operations'), new ModuleRef($invocation->operation->module), ...$targets);
     }
 
     private function persistFailure(

@@ -189,7 +189,7 @@ final readonly class WebhookDeliveryWorker
         $ticket = ReferenceWrites::reserveEffect(scope: $scope, attempt: new ProviderAttempt(
             effect: $effect, ownerRef: $delivery->id, claimToken: $delivery->claimToken, attempt: $delivery->attempt,
             deadline: $delivery->leaseUntil, digest: WebhookWork::deliveryDigest($delivery),
-        ), producer: 'axiomasoft/corex-webhooks', ledger: $ledger);
+        ), producer: 'corex/webhooks', ledger: $ledger);
 
         if (! $this->store->startSending(scope: $scope, delivery: $delivery, ticket: $ticket->id)) {
             $ledger->observe($ticket, new ProviderObservation(kind: ProviderObservationKind::Absent, reference: 'owner-send-not-started', observer: WebhookWork::Owner));

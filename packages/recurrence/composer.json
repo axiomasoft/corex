@@ -1,11 +1,11 @@
 {
-    "name": "axiomasoft/corex-recurrence",
+    "name": "corex/recurrence",
     "description": "Bounded RFC 5545 recurrence expansion for CoreX consumers.",
     "type": "library",
     "license": "MIT",
     "require": {
-        "php": "^8.4",
-        "axiomasoft/packman": "^0.1",
+        "php": ">=8.5 <8.7",
+        "packman/core": "^0.1",
         "laravel/framework": "^13.0",
         "rlanvin/php-rrule": "^3.0"
     },
@@ -62,7 +62,7 @@
             "url": "../core",
             "options": {
                 "versions": {
-                    "axiomasoft/corex": "2.0.x-dev"
+                    "corex/core": "2.0.x-dev"
                 },
                 "reference": "config"
             }

@@ -214,7 +214,7 @@ final class UsageScanner
         // Follow the shared owner's typed callbacks after moving config/errors and
         // registrar composition out of CoreX. Vendor declarations provide call
         // evidence, but only packages/products below src are audited as exports.
-        $roots = ['tests', 'config', 'scripts', 'vendor/axiomasoft/packman/packages/core/src'];
+        $roots = ['tests', 'config', 'scripts', 'vendor/packman/core/packages/core/src'];
         $files[] = 'vendor/laravel/framework/src/Illuminate/Container/Container.php';
         foreach (['packages', 'products'] as $container) {
             $packages = glob($this->root.'/'.$container.'/*', GLOB_ONLYDIR);

@@ -270,7 +270,7 @@ final readonly class RebuildJournal implements RebuildWorker, SearchRebuilds
 
     private function enlist(ConnectionInterface $db, DataScope $scope, stdClass $lane): void
     {
-        ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'axiomasoft/corex-search', kind: 'search-lane', witness: [
+        ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'corex/search', kind: 'search-lane', witness: [
             'entity' => Value::text($lane->entity), 'backend' => $this->store->backend,
         ]);
     }

@@ -33,12 +33,12 @@
         "default_database": "a",
         "http": true,
         "packages": [
-          "axiomasoft/corex-operations"
+          "corex/operations"
         ],
         "forbid": [
           {
-            "package": "axiomasoft/corex-import-export",
-            "name": "axiomasoft/corex-import-export"
+            "package": "corex/import-export",
+            "name": "corex/import-export"
           }
         ]
       },
@@ -86,8 +86,8 @@
         "default_database": "a",
         "http": true,
         "packages": [
-          "axiomasoft/corex-operations",
-          "axiomasoft/corex-import-export"
+          "corex/operations",
+          "corex/import-export"
         ],
         "forbid": []
       },
@@ -135,7 +135,7 @@
         "default_database": "a",
         "http": true,
         "packages": [
-          "axiomasoft/corex-operations"
+          "corex/operations"
         ],
         "forbid": [],
         "extension_fixture": {

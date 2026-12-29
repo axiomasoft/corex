@@ -1,6 +1,6 @@
 # CoreX Tasks Workflow
 
-`axiomasoft/corex-tasks-workflow` captures a durable Workflow intent when a task first completes.
+`corex/tasks-workflow` captures a durable Workflow intent when a task first completes.
 
 ## Installation
 

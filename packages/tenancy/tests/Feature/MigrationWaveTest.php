@@ -30,7 +30,7 @@ beforeEach(function (): void {
     DB::statement('CREATE SCHEMA public');
     DB::purge('pgsql');
 
-    test()->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    test()->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
 
     if (DB::selectOne('SELECT datname FROM pg_database WHERE datname = ?', [MW_TEMPLATE_DB]) !== null) {
         DB::statement('ALTER DATABASE '.MW_TEMPLATE_DB.' WITH IS_TEMPLATE false');
@@ -200,7 +200,7 @@ it('the migration run issues pg_advisory_xact_lock(hashtext(\'fld_ddl\')) on the
     });
 
     // Default runner (no override) — this package's tenant migrations
-    // reference cross-package tables (`sys_departments`, axiomasoft/corex) that
+    // reference cross-package tables (`sys_departments`, corex/core) that
     // this test's bare fixture database doesn't have, so the migrate step
     // itself may fail past the lock statement; that failure is swallowed
     // into schema_state.status='failed' by the orchestrator (already

@@ -20,7 +20,7 @@ final class ReferenceOrigins implements ReferenceOwners
     {
         app(CurrentWorkScope::class)->assert($scope);
 
-        if ($producer === 'axiomasoft/corex-tenancy' && isset($witness['record'])) {
+        if ($producer === 'corex/tenancy' && isset($witness['record'])) {
             $source = Scenario::connection('control')->table('scenario_seed_origins')->where([
                 'physical' => str_starts_with($kind, 'root_') ? 'central' : $scope->bindingId,
                 'owner_table' => $kind, 'record' => $witness['record'],
@@ -31,11 +31,11 @@ final class ReferenceOrigins implements ReferenceOwners
             }
         }
 
-        if ($producer === 'axiomasoft/corex-custom-fields' && ($witness['entity'] ?? null) === Inventory::ENTITY) {
+        if ($producer === 'corex/custom-fields' && ($witness['entity'] ?? null) === Inventory::ENTITY) {
             return [new ModuleRef($producer), new ModuleRef(Inventory::MODULE)];
         }
 
-        if ($producer === 'axiomasoft/corex-search' && $scope->accountId === Scenario::ACCOUNT_B && $scope->workspaceId === null) {
+        if ($producer === 'corex/search' && $scope->accountId === Scenario::ACCOUNT_B && $scope->workspaceId === null) {
             $entity = $witness['entity'] ?? null;
 
             if ($kind === 'provider-send') {

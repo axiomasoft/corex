@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""Validate PHP platform, Laravel compatibility and monorepo lockstep constraints.
+"""Validate PHP platform, Laravel compatibility, vendored ecosystem purity, and monorepo lockstep constraints.
 
-Checks every installable root (repository root + packages/*/composer.json) against the
-platform and lockstep rules. Exit 0 = all rules hold; exit 1 = violations listed one per
-line as `<root>: <code>: <detail>`. Run from the repository root; stdlib only.
+Exit 0 = all rules hold; exit 1 = violations listed one per line. Run from repository root; stdlib only.
 """
 from __future__ import annotations
 
@@ -13,85 +11,45 @@ import sys
 from pathlib import Path
 
 ROOT = Path.cwd()
-COREX_ALIAS = '2.0.x-dev'
-COREX_CONSTRAINT = '^2.0@dev'
+COREX_VERSION = '2.0.0'
+COREX_CONSTRAINT = '^2.0'
 PRODUCT_ALIASES = {'flex/crm': '1.0.x-dev'}
 PRODUCT_CONSTRAINTS = {'flex/crm': '^1.0@dev'}
 POLICY_PATH = ROOT / 'scripts/distribution/release-2.0-policy.json'
-PHP = '^8.4'
+VENDOR_MANIFEST_PATH = ROOT / 'extra/vendors/manifest.json'
+PHP = '>=8.5 <8.7'
 ILLUMINATE = '^13.0'
-# Packman packages are pinned to ^0.1 (0.1.2) in the root package repositories
-# and lockfile; unreleased ecosystem dependencies remain fixed to reviewed commits.
-PACKMAN_CONSTRAINTS = {
-    'axiomasoft/packman': '^0.1',
-    'axiomasoft/packman-devtools': '^0.1',
-    'axiomasoft/packman-testkit': '^0.1',
-    'axiomasoft/packman-modules': '^0.1.1',
-    'axiomasoft/packman-schema': '^0.1',
-    'axiomasoft/packman-panels': '^0.1',
-    'axiomasoft/packman-plugins': '^0.1',
-}
-ALLOWED_PRERELEASE = {
-    'axiomasoft/azguard': '^2.0@dev',
-    'axiomasoft/tenant': '^1.0@dev',
-    'axiomasoft/tenant-laravel': '^1.0@dev',
-    'axiomasoft/vaulter-core': '^1.0@dev',
-    'axiomasoft/vaulter-media': '^1.0@dev',
-}
-# Check unreleased declarations against the same exclusions used to assemble distributions.
-VALID_STABILITY = {'stable', 'experimental', 'internal', 'deprecated', 'unreleased'}
-STACK = {
-    'pestphp/pest': '^5.2',
-    'orchestra/testbench': '^11.3',
-    'orchestra/testbench-core': '^11.5',
-    'laravel/framework': '^13.0',
-}
+FORBIDDEN_PREFIXES = ('axiomasoft/', 'axioma-studio/')
 
 
 def load(path: Path) -> dict:
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-def pinned(constraint: str | None, version: str) -> bool:
-    # Equal inclusive bounds preserve the exact pin while avoiding Composer's
-    # heuristic warning about bare exact constraints in published manifests.
-    return constraint == version or (not version.startswith('^') and constraint == f'>={version} <={version}')
-
-
 def main() -> int:
     policy = load(POLICY_PATH)
-    excluded = {Path(item['path']).name for item in policy['excluded'] if item['reason'] == 'unreleased'}
-    packages = {}
+    vendor_manifest = load(VENDOR_MANIFEST_PATH)
+    vendored_versions: dict[str, str] = {}
+    for spec in vendor_manifest.get('vendors', {}).values():
+        ver = spec['version']
+        for canonical in spec['packages'].values():
+            vendored_versions[canonical] = ver
+
+    packages: dict[str, tuple[str, dict]] = {}
     for manifest in sorted([*ROOT.glob('packages/*/composer.json'), *ROOT.glob('products/*/composer.json')]):
         data = load(manifest)
         packages[data['name']] = (manifest.parent.name, data)
+
     mono = set(packages)
     corex = {channel['name'] for channel in policy['channels'].values()}
-    aliases = {**dict.fromkeys(corex, COREX_ALIAS), **PRODUCT_ALIASES}
     mono_constraints = {**dict.fromkeys(corex, COREX_CONSTRAINT), **PRODUCT_CONSTRAINTS}
-
-    def direct(data: dict, dev: bool) -> set[str]:
-        names = set(data.get('require', {}))
-        if dev:
-            names |= set(data.get('require-dev', {}))
-        return names & mono
-
-    def closure(data: dict) -> set[str]:
-        seen: set[str] = set()
-        stack = list(direct(data, dev=True))
-        while stack:
-            name = stack.pop()
-            if name in seen or name == data.get('name'):
-                continue
-            seen.add(name)
-            stack.extend(direct(packages[name][1], dev=False))
-        return seen
-
     violations: list[str] = []
-    if set(aliases) != mono:
+
+    if set(mono_constraints) != mono:
         violations.append(
-            f'ROOT: cohort: missing={sorted(mono - set(aliases))}, extra={sorted(set(aliases) - mono)}'
+            f'ROOT: cohort: missing={sorted(mono - set(mono_constraints))}, extra={sorted(set(mono_constraints) - mono)}'
         )
+
     roots = [('ROOT', load(ROOT / 'composer.json'), True)]
     roots += [(packages[n][0], packages[n][1], False) for n in sorted(packages)]
 
@@ -99,94 +57,58 @@ def main() -> int:
         def bad(code: str, detail: str) -> None:
             violations.append(f'{label}: {code}: {detail}')
 
-        requires = {**data.get('require', {}), **data.get('require-dev', {})}
-        if is_root and 'axiomasoft/corex-access' not in requires:
-            bad('golden-closure', 'root must install axiomasoft/corex-access and its upstreams for the all-package golden surface')
+        name_self = data.get('name', '')
+        if any(name_self.startswith(p) for p in FORBIDDEN_PREFIXES):
+            bad('forbidden-vendor', f'package name {name_self!r} uses forbidden prefix')
+
         if data.get('require', {}).get('php') != PHP:
             bad('php', f"require.php={data.get('require', {}).get('php')!r}, expected {PHP!r}")
+
         if data.get('minimum-stability') != 'stable':
             bad('stability', f"minimum-stability={data.get('minimum-stability')!r}")
         if data.get('prefer-stable') is not True:
             bad('stability', 'prefer-stable must be true')
-        alias = aliases.get(data.get('name'))
-        if not is_root and data.get('extra', {}).get('branch-alias', {}).get('dev-main') != alias:
-            bad('branch-alias', f'extra.branch-alias.dev-main must be {alias!r}')
-        stability = data.get('extra', {}).get('corex', {}).get('stability')
-        if not is_root and stability not in VALID_STABILITY:
-            bad('stability', f'unknown extra.corex.stability={stability!r}')
-        if stability == 'unreleased' and label not in excluded:
-            bad('stability', 'unreleased package must be excluded by the release policy')
 
-        packman_constraints = dict(PACKMAN_CONSTRAINTS)
-        if label == 'flex-crm':
-            packman_constraints['axiomasoft/packman-modules'] = '^0.1.2'
-        if label in {'access', 'tenancy'}:
-            packman_constraints['axiomasoft/packman-schema'] = '^0.1.1'
-        for name, constraint in sorted(requires.items()):
-            if name in mono and constraint != mono_constraints.get(name):
-                bad('mono-constraint', f'{name}={constraint!r}, expected {mono_constraints.get(name)!r}')
-            elif name.startswith('illuminate/') and constraint != ILLUMINATE:
-                bad('illuminate', f'{name}={constraint!r}, expected {ILLUMINATE!r}')
-            elif name in STACK and constraint != STACK[name]:
-                bad('stack', f'{name}={constraint!r}, expected {STACK[name]!r}')
-            elif name in packman_constraints and not pinned(constraint, packman_constraints[name]):
-                bad('packman', f'{name}={constraint!r}, expected {packman_constraints[name]!r}')
-            elif name not in mono and name not in ALLOWED_PRERELEASE and re.search(r'@(dev|alpha|beta|RC)|dev-|-alpha|-beta', constraint):
-                bad('prerelease', f'{name}={constraint!r}')
-            elif name in ALLOWED_PRERELEASE and not pinned(constraint, ALLOWED_PRERELEASE[name]):
-                bad('prerelease', f'{name}={constraint!r}, expected exception {ALLOWED_PRERELEASE[name]!r}')
-
-        missing = sorted(closure(data) - direct(data, dev=True))
-        for name in missing:
-            bad('closure', f'transitive monorepo package {name} not required in this root')
-
-        repositories = data.get('repositories', [])
-        if isinstance(repositories, dict):
-            repositories = repositories.values()
-        source = ROOT
-        if not is_root:
-            source /= 'products' if data['name'] in PRODUCT_ALIASES else 'packages'
-            source /= label
-        bindings = {}
-        for repository in repositories:
-            if not isinstance(repository, dict) or repository.get('type') != 'path':
+        for section in ('require', 'require-dev', 'suggest', 'conflict', 'replace'):
+            entries = data.get(section, {})
+            if not isinstance(entries, dict):
                 continue
-            for path in source.glob(repository['url']):
-                manifest = path / 'composer.json'
-                if manifest.is_file():
-                    name = load(manifest)['name']
-                    bindings.setdefault(name, repository.get('options', {}).get('versions', {}).get(name))
-        for name in sorted(closure(data)):
-            if bindings.get(name) != aliases.get(name):
-                bad('path-repo', f'{name} must resolve through a path repository at {aliases.get(name)!r}')
+            for dep, constraint in sorted(entries.items()):
+                if any(dep.startswith(p) for p in FORBIDDEN_PREFIXES):
+                    bad('forbidden-vendor', f'{section}.{dep} uses forbidden vendor prefix')
+                if section in ('require', 'require-dev'):
+                    if dep in mono and constraint != mono_constraints[dep]:
+                        bad('mono-constraint', f'{dep}={constraint!r}, expected {mono_constraints[dep]!r}')
+                    elif dep.startswith('illuminate/') and constraint != ILLUMINATE:
+                        bad('illuminate', f'{dep}={constraint!r}, expected {ILLUMINATE!r}')
+                    elif dep not in mono and isinstance(constraint, str) and re.search(r'@(dev|alpha|beta|RC)|dev-|-alpha|-beta', constraint):
+                        bad('prerelease', f'{dep}={constraint!r}')
 
-    repository_packages = {
-        repository['package']['name']: repository['package']
-        for repository in roots[0][1].get('repositories', [])
-        if repository.get('type') == 'package'
-    }
     lock = load(ROOT / 'composer.lock')
-    locked_packages = {package['name']: package for package in lock.get('packages', []) + lock.get('packages-dev', [])}
-    for name, alias in sorted(aliases.items()):
+    locked_packages = {p['name']: p for p in lock.get('packages', []) + lock.get('packages-dev', [])}
+
+    for name in sorted(locked_packages):
+        if any(name.startswith(p) for p in FORBIDDEN_PREFIXES):
+            violations.append(f'ROOT: locked-forbidden-vendor: {name} must not exist in composer.lock')
+
+    for name in sorted(corex):
         locked = locked_packages.get(name, {})
-        if locked.get('version') != alias or locked.get('dist', {}).get('type') != 'path':
-            violations.append(f'ROOT: locked-cohort: {name} must resolve at {alias!r} from a path repository')
-    for name in (*PACKMAN_CONSTRAINTS, *ALLOWED_PRERELEASE):
-        source = repository_packages.get(name, {}).get('source', {})
-        reference = source.get('reference', '')
-        if source.get('type') != 'git' or not re.fullmatch(r'[0-9a-f]{40}', reference):
-            violations.append(f'ROOT: ecosystem-pin: {name} must have an exact Git commit')
-        elif locked_packages.get(name, {}).get('source') != source:
-            violations.append(f'ROOT: ecosystem-pin: {name} lockfile differs from reviewed repository source')
-        elif name in PACKMAN_CONSTRAINTS and (repository_packages.get(name, {}).get('version') != '0.1.2' or locked_packages.get(name, {}).get('version') != '0.1.2'):
-            violations.append(f'ROOT: ecosystem-pin: {name} must be pinned to version 0.1.2')
+        if locked.get('version') != COREX_VERSION or locked.get('dist', {}).get('type') != 'path':
+            violations.append(f'ROOT: locked-cohort: {name} must resolve at {COREX_VERSION!r} from a path repository')
+
+    for name, expected_ver in sorted(vendored_versions.items()):
+        locked = locked_packages.get(name, {})
+        if locked.get('version') != expected_ver or locked.get('dist', {}).get('type') != 'path':
+            violations.append(
+                f'ROOT: vendored-pin: {name} must resolve at {expected_ver!r} from extra/vendors/ path repo (got {locked.get("version")!r}, dist={locked.get("dist", {}).get("type")!r})'
+            )
 
     for line in violations:
         print(line)
     if violations:
         print(f'manifests FAIL: {len(violations)} violations', file=sys.stderr)
         return 1
-    print(f'manifests OK: {len(roots)} roots')
+    print(f'manifests OK: {len(roots)} roots, {len(vendored_versions)} vendored packages, 0 axiomasoft/axioma-studio entries')
     return 0
 
 

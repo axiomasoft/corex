@@ -29,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.4', '8.5']
+        php: ['8.5', '8.6']
         postgres: ['16', '18']
     services:
       postgres:
@@ -95,12 +95,12 @@ jobs:
             python3 scripts/distribution/prove_scenario.py --candidate "$CANDIDATE" --case "$scenario" --php "$PHP_VERSION" --postgres "$PG_MAJOR" --evidence-dir "$EVIDENCE/scenarios/$scenario"
           done
       - name: Prove extension and equipment fixtures
-        if: matrix.php == '8.4' && matrix.postgres == '18'
+        if: matrix.php == '8.5' && matrix.postgres == '18'
         run: |
           python3 scripts/distribution/verify_extension_fixtures.py --candidate "$CANDIDATE" --php "$PHP_VERSION" --postgres "$PG_MAJOR" --receipt "$EVIDENCE/extensions.json"
           python3 scripts/distribution/verify_equipment_consumer.py --candidate "$CANDIDATE" --php "$PHP_VERSION" --postgres "$PG_MAJOR" --receipt "$EVIDENCE/equipment.json"
       - name: Compile Search extension with and without the Fields bridge
-        if: matrix.php != '8.4' || matrix.postgres != '18'
+        if: matrix.php != '8.5' || matrix.postgres != '18'
         run: python3 scripts/distribution/verify_extension_fixtures.py --candidate "$CANDIDATE" --only custom-search-provider --php "$PHP_VERSION" --postgres "$PG_MAJOR" --receipt "$EVIDENCE/search-extension.json"
       - name: Prove public and Octane installations
         if: matrix.postgres == '18'

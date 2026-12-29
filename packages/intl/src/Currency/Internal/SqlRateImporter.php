@@ -78,7 +78,7 @@ final readonly class SqlRateImporter implements RateImporter
         $conflicts = 0;
 
         return $this->connection->transaction(function () use ($scope, $batch, $token, &$imported, &$noop, &$conflicts): RateImportReceipt {
-            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'axiomasoft/corex-intl', kind: 'rate-import', witness: ['batch' => $batch]);
+            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'corex/intl', kind: 'rate-import', witness: ['batch' => $batch]);
             $this->current->assert(scope: $scope, connection: $this->connection);
             $generation = $batch->expectedGeneration;
 

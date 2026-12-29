@@ -138,7 +138,7 @@ final readonly class JsonbFieldValues implements FieldValues
     public function update(DataScope $scope, RecordRef $record, FieldPatch $patch, WriteToken $token): FieldWriteReceipt
     {
         return $this->transaction(scope: $scope, work: function (ConnectionInterface $db) use ($scope, $record, $patch, $token): FieldWriteReceipt {
-            ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'axiomasoft/corex-custom-fields', kind: 'field-write', witness: ['entity' => $record->entity, 'patch' => $patch]);
+            ReferenceWrites::enlist(connection: $db, scope: $scope, producer: 'corex/custom-fields', kind: 'field-write', witness: ['entity' => $record->entity, 'patch' => $patch]);
             $selection = new FieldSelection(array_map(static fn ($op): string => $op->field->value, $patch->operations));
 
             if (! $this->permits(scope: $scope, record: $record, selection: $selection, use: FieldUse::Write)) {

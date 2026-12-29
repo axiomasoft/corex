@@ -69,12 +69,12 @@ final class BuiltinModuleInventoryPgTest extends CoreXTestCase
         }
         $db->statement('DROP SCHEMA IF EXISTS public CASCADE');
         $db->statement('CREATE SCHEMA public');
-        $this->migrateSchemaSets(['axiomasoft/corex:tenant', 'axiomasoft/packman-modules:tenant'], 'pgsql');
+        $this->migrateSchemaSets(['corex/core:tenant', 'packman/modules:tenant'], 'pgsql');
     }
 
     private function schedulerInstallation(): DataScope
     {
-        $scheduler = 'axiomasoft/corex-scheduler';
+        $scheduler = 'corex/scheduler';
         $other = 'fixture/unrelated';
 
         $files = new Filesystem;
@@ -85,7 +85,7 @@ final class BuiltinModuleInventoryPgTest extends CoreXTestCase
         $files->makeDirectory($site.'/bootstrap/cache', 0700, true);
         $metadata = json_decode($files->get(dirname(__DIR__, 2).'/vendor/composer/installed.json'), true, flags: JSON_THROW_ON_ERROR);
         $metadata['packages'] = array_values(array_filter($metadata['packages'], static fn (array $row): bool => in_array($row['name'], [
-            $scheduler, 'axiomasoft/corex', 'axiomasoft/packman', 'axiomasoft/packman-modules', 'axiomasoft/packman-schema',
+            $scheduler, 'corex/core', 'packman/core', 'packman/modules', 'packman/schema',
         ], true)));
         $metadata['packages'][] = ['name' => $other, 'type' => 'packman-module', 'version' => '1.0.0', 'extra' => ['packman' => ['module' => UnrelatedInventoryModule::class]]];
         $files->put($site.'/vendor/composer/installed.json', json_encode($metadata, JSON_THROW_ON_ERROR));
@@ -136,7 +136,7 @@ final class BuiltinModuleInventoryPgTest extends CoreXTestCase
     public function test_an_unrelated_disable_completes_after_native_scheduler_purge_without_scheduler_inspect(): void
     {
         $scope = $this->schedulerInstallation();
-        $scheduler = 'axiomasoft/corex-scheduler';
+        $scheduler = 'corex/scheduler';
         $other = 'fixture/unrelated';
         $native = resolve(ModuleLifecycle::class);
         $plans = resolve(LifecyclePlans::class);

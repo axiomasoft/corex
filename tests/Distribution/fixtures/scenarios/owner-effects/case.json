@@ -19,17 +19,17 @@
         "default_database": "control",
         "http": true,
         "packages": [
-          "axiomasoft/corex-tenancy",
-          "axiomasoft/corex-access",
-          "axiomasoft/corex-media",
-          "axiomasoft/corex-panels",
-          "axiomasoft/corex-operations",
-          "axiomasoft/corex-import-export"
+          "corex/tenancy",
+          "corex/access",
+          "corex/media",
+          "corex/panels",
+          "corex/operations",
+          "corex/import-export"
         ],
         "prerequisites": [
-          "axiomasoft/tenant-laravel",
-          "axiomasoft/vaulter-core",
-          "axiomasoft/vaulter-media"
+          "tenant/laravel",
+          "vaulter/core",
+          "vaulter/media"
         ],
         "extension_fixture": {
           "id": "custom-attribute-source",

@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-search-meilisearch",
+    "package": "corex/search-meilisearch",
     "symbols": {
         "CoreX\\SearchMeilisearch\\Contracts\\MeilisearchCredentialProvider": {
             "kind": "interface",

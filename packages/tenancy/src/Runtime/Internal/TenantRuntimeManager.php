@@ -20,6 +20,7 @@ use Tenant\Contracts\Runtime\TenantRuntime;
 use Tenant\Data\Context\Purpose;
 use Tenant\Data\Context\Selection;
 use Tenant\Data\Runtime\FrameToken;
+use Tenant\Enums\ContextKind;
 use Throwable;
 
 /** @internal Platform projection only: Tenant owns transition, restoration and poison semantics. */
@@ -39,7 +40,7 @@ final class TenantRuntimeManager implements TenancyManager
     {
         $state = $this->runtime->current();
 
-        return $state->kind === 'active' ? $this->mapper->context($state) : null;
+        return $state->kind === ContextKind::Active ? $this->mapper->context($state) : null;
     }
 
     public function initialized(): bool
@@ -89,7 +90,6 @@ final class TenantRuntimeManager implements TenancyManager
         }
 
         $frame = $this->frame;
-        $account = null;
 
         try {
             $account = $this->context()?->account->id;

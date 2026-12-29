@@ -1,6 +1,6 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "axiomasoft/corex-import-export configuration",
+    "title": "corex/import-export configuration",
     "type": "object",
     "properties": {
         "corex-import-export": {

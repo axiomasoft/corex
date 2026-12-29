@@ -31,7 +31,7 @@ test('package docs gate fails a planted missing heading', function (): void {
     $readme = $repoRoot.'/packages/search-intl/README.md';
     $original = (string) file_get_contents($readme);
     $planted = preg_replace('/^## Installation\R/m', "## Unrelated\n", $original, 1);
-    $planted = str_replace("composer require axiomasoft/corex-search-intl\n", '', (string) $planted);
+    $planted = str_replace("composer require corex/search-intl\n", '', (string) $planted);
 
     file_put_contents($readme, $planted);
 
@@ -47,7 +47,7 @@ test('package docs gate fails a planted missing heading', function (): void {
         expect($exitCode)->toBe(1, "gate exit {$exitCode}:\n".implode("\n", $output))
             ->and($joined)->toContain('packages/search-intl/README.md')
             ->and($joined)->toContain('heading=installation')
-            ->and($joined)->toContain('axiomasoft/corex-search-intl ');
+            ->and($joined)->toContain('corex/search-intl ');
     } finally {
         file_put_contents($readme, $original);
     }
@@ -74,7 +74,7 @@ test('package docs gate fails a planted Internal example', function (): void {
             ->and($joined)->toContain('packages/recurrence/README.md')
             ->and($joined)->toContain('CoreX\\Recurrence\\Internal\\HiddenExpander')
             ->and($joined)->toContain('Internal')
-            ->and($joined)->toContain('axiomasoft/corex-recurrence ');
+            ->and($joined)->toContain('corex/recurrence ');
     } finally {
         file_put_contents($readme, $original);
     }

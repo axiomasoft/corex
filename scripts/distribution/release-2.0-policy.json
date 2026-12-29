@@ -42,30 +42,41 @@
   "channels": {
     "packages/access": {
       "distribution": "private",
-      "mirror": "axiomasoft/corex-access",
-      "name": "axiomasoft/corex-access",
+      "mirror": "corex/access",
+      "name": "corex/access",
       "edges": {
         "require": [
-          "axiomasoft/corex"
+          "corex/core"
+        ],
+        "require-dev": []
+      }
+    },
+    "packages/chat": {
+      "distribution": "public",
+      "mirror": "corex/chat",
+      "name": "corex/chat",
+      "edges": {
+        "require": [
+          "corex/core"
         ],
         "require-dev": []
       }
     },
     "packages/custom-fields": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-attributes",
-      "name": "axiomasoft/corex-custom-fields",
+      "mirror": "corex/custom-fields",
+      "name": "corex/custom-fields",
       "edges": {
         "require": [
-          "axiomasoft/corex"
+          "corex/core"
         ],
         "require-dev": []
       }
     },
     "packages/core": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-core",
-      "name": "axiomasoft/corex",
+      "mirror": "corex/core",
+      "name": "corex/core",
       "edges": {
         "require": [],
         "require-dev": []
@@ -73,233 +84,233 @@
     },
     "packages/intl": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-intl",
-      "name": "axiomasoft/corex-intl",
+      "mirror": "corex/intl",
+      "name": "corex/intl",
       "edges": {
         "require": [
-          "axiomasoft/corex"
+          "corex/core"
         ],
         "require-dev": []
       }
     },
     "packages/media": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-media",
-      "name": "axiomasoft/corex-media",
+      "mirror": "corex/media",
+      "name": "corex/media",
       "edges": {
         "require": [
-          "axiomasoft/corex"
+          "corex/core"
         ],
         "require-dev": []
       }
     },
     "packages/notifications": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-notifications",
-      "name": "axiomasoft/corex-notifications",
+      "mirror": "corex/notifications",
+      "name": "corex/notifications",
       "edges": {
         "require": [
-          "axiomasoft/corex"
+          "corex/core"
         ],
         "require-dev": [
-          "axiomasoft/corex-scheduler"
+          "corex/scheduler"
         ]
       }
     },
     "packages/operations": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-operations",
-      "name": "axiomasoft/corex-operations",
+      "mirror": "corex/operations",
+      "name": "corex/operations",
       "edges": {
         "require": [
-          "axiomasoft/corex"
+          "corex/core"
         ],
         "require-dev": [
-          "axiomasoft/corex-webhooks"
+          "corex/webhooks"
         ]
       }
     },
     "packages/panels": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-panels",
-      "name": "axiomasoft/corex-panels",
+      "mirror": "corex/panels",
+      "name": "corex/panels",
       "edges": {
         "require": [
-          "axiomasoft/corex"
+          "corex/core"
         ],
         "require-dev": []
       }
     },
     "packages/recurrence": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-recurrence",
-      "name": "axiomasoft/corex-recurrence",
+      "mirror": "corex/recurrence",
+      "name": "corex/recurrence",
       "edges": {
         "require": [
-          "axiomasoft/corex"
+          "corex/core"
         ],
         "require-dev": []
       }
     },
     "packages/search": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-search",
-      "name": "axiomasoft/corex-search",
+      "mirror": "corex/search",
+      "name": "corex/search",
       "edges": {
         "require": [
-          "axiomasoft/corex"
+          "corex/core"
         ],
         "require-dev": []
       }
     },
     "packages/search-custom-fields": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-search-custom-fields",
-      "name": "axiomasoft/corex-search-custom-fields",
+      "mirror": "corex/search-custom-fields",
+      "name": "corex/search-custom-fields",
       "edges": {
         "require": [
-          "axiomasoft/corex",
-          "axiomasoft/corex-custom-fields",
-          "axiomasoft/corex-search"
+          "corex/core",
+          "corex/custom-fields",
+          "corex/search"
         ],
         "require-dev": []
       }
     },
     "packages/search-intl": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-search-intl",
-      "name": "axiomasoft/corex-search-intl",
+      "mirror": "corex/search-intl",
+      "name": "corex/search-intl",
       "edges": {
         "require": [
-          "axiomasoft/corex",
-          "axiomasoft/corex-intl",
-          "axiomasoft/corex-search"
+          "corex/core",
+          "corex/intl",
+          "corex/search"
         ],
         "require-dev": []
       }
     },
     "packages/search-meilisearch": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-search-meilisearch",
-      "name": "axiomasoft/corex-search-meilisearch",
+      "mirror": "corex/search-meilisearch",
+      "name": "corex/search-meilisearch",
       "edges": {
         "require": [
-          "axiomasoft/corex",
-          "axiomasoft/corex-search"
+          "corex/core",
+          "corex/search"
         ],
         "require-dev": []
       }
     },
     "packages/tasks": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-tasks",
-      "name": "axiomasoft/corex-tasks",
+      "mirror": "corex/tasks",
+      "name": "corex/tasks",
       "edges": {
         "require": [
-          "axiomasoft/corex"
+          "corex/core"
         ],
         "require-dev": []
       }
     },
     "packages/tasks-workflow": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-tasks-workflow",
-      "name": "axiomasoft/corex-tasks-workflow",
+      "mirror": "corex/tasks-workflow",
+      "name": "corex/tasks-workflow",
       "edges": {
         "require": [
-          "axiomasoft/corex",
-          "axiomasoft/corex-tasks",
-          "axiomasoft/corex-workflow"
+          "corex/core",
+          "corex/tasks",
+          "corex/workflow"
         ],
         "require-dev": []
       }
     },
     "packages/recurring-tasks": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-recurring-tasks",
-      "name": "axiomasoft/corex-recurring-tasks",
+      "mirror": "corex/recurring-tasks",
+      "name": "corex/recurring-tasks",
       "edges": {
         "require": [
-          "axiomasoft/corex",
-          "axiomasoft/corex-recurrence",
-          "axiomasoft/corex-tasks"
+          "corex/core",
+          "corex/recurrence",
+          "corex/tasks"
         ],
         "require-dev": [
-          "axiomasoft/corex-scheduler"
+          "corex/scheduler"
         ]
       }
     },
     "packages/tenancy": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-tenancy",
-      "name": "axiomasoft/corex-tenancy",
+      "mirror": "corex/tenancy",
+      "name": "corex/tenancy",
       "edges": {
         "require": [
-          "axiomasoft/corex"
+          "corex/core"
         ],
         "require-dev": [
-          "axiomasoft/corex-scheduler"
+          "corex/scheduler"
         ]
       }
     },
     "packages/import-export": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-import-export",
-      "name": "axiomasoft/corex-import-export",
+      "mirror": "corex/import-export",
+      "name": "corex/import-export",
       "edges": {
         "require": [
-          "axiomasoft/corex"
+          "corex/core"
         ],
         "require-dev": []
       }
     },
     "packages/scheduler": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-scheduler",
-      "name": "axiomasoft/corex-scheduler",
+      "mirror": "corex/scheduler",
+      "name": "corex/scheduler",
       "edges": {
         "require": [
-          "axiomasoft/corex"
+          "corex/core"
         ],
         "require-dev": []
       }
     },
     "packages/workflow": {
       "distribution": "public",
-      "mirror": "axiomasoft/corex-workflow",
-      "name": "axiomasoft/corex-workflow",
+      "mirror": "corex/workflow",
+      "name": "corex/workflow",
       "edges": {
         "require": [
-          "axiomasoft/corex"
+          "corex/core"
         ],
         "require-dev": []
       }
     },
     "packages/tools": {
       "distribution": "private",
-      "mirror": "axiomasoft/corex-tools",
-      "name": "axiomasoft/corex-tools",
+      "mirror": "corex/tools",
+      "name": "corex/tools",
       "edges": {
         "require": [
-          "axiomasoft/corex",
-          "axiomasoft/corex-operations"
+          "corex/core",
+          "corex/operations"
         ],
         "require-dev": [
-          "axiomasoft/corex-import-export"
+          "corex/import-export"
         ]
       }
     },
     "packages/webhooks": {
       "distribution": "private",
-      "mirror": "axiomasoft/corex-webhooks",
-      "name": "axiomasoft/corex-webhooks",
+      "mirror": "corex/webhooks",
+      "name": "corex/webhooks",
       "edges": {
         "require": [
-          "axiomasoft/corex",
-          "axiomasoft/corex-operations"
+          "corex/core",
+          "corex/operations"
         ],
         "require-dev": [
-          "axiomasoft/corex-import-export"
+          "corex/import-export"
         ]
       }
     }

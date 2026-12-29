@@ -1,9 +1,9 @@
 {
     "schema": "packman-error-codes/1",
-    "package": "axiomasoft/corex-search",
+    "package": "corex/search",
     "codes": [
         {
-            "package": "axiomasoft/corex-search",
+            "package": "corex/search",
             "enum": "CoreX\\Search\\Errors\\Enums\\SearchErrorCode",
             "case": "SearchFeatureUnavailable",
             "code": "search.feature_unavailable",
@@ -14,7 +14,7 @@
             "category": "unsupported"
         },
         {
-            "package": "axiomasoft/corex-search",
+            "package": "corex/search",
             "enum": "CoreX\\Search\\Errors\\Enums\\SearchErrorCode",
             "case": "GenerationChanged",
             "code": "search.generation_changed",
@@ -25,7 +25,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-search",
+            "package": "corex/search",
             "enum": "CoreX\\Search\\Errors\\Enums\\SearchErrorCode",
             "case": "IndexNotReady",
             "code": "search.index_not_ready",
@@ -36,7 +36,7 @@
             "category": "unavailable"
         },
         {
-            "package": "axiomasoft/corex-search",
+            "package": "corex/search",
             "enum": "CoreX\\Search\\Errors\\Enums\\SearchErrorCode",
             "case": "InvalidSearchCursor",
             "code": "search.invalid_cursor",
@@ -47,7 +47,7 @@
             "category": "validation"
         },
         {
-            "package": "axiomasoft/corex-search",
+            "package": "corex/search",
             "enum": "CoreX\\Search\\Errors\\Enums\\SearchErrorCode",
             "case": "InvalidSearchConfiguration",
             "code": "search.invalid_search_configuration",
@@ -58,7 +58,7 @@
             "category": "internal"
         },
         {
-            "package": "axiomasoft/corex-search",
+            "package": "corex/search",
             "enum": "CoreX\\Search\\Errors\\Enums\\SearchErrorCode",
             "case": "MetadataDenied",
             "code": "search.metadata_denied",
@@ -69,7 +69,7 @@
             "category": "authorization"
         },
         {
-            "package": "axiomasoft/corex-search",
+            "package": "corex/search",
             "enum": "CoreX\\Search\\Errors\\Enums\\SearchErrorCode",
             "case": "SearchWitnessChanged",
             "code": "search.witness_changed",

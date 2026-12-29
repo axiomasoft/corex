@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-search-intl",
+    "package": "corex/search-intl",
     "symbols": {
         "CoreX\\SearchIntl\\Contracts\\LocalizedSearchValues": {
             "kind": "interface",

@@ -22,7 +22,7 @@ final readonly class FieldModuleReferences implements ModuleReferences
 
     public function owner(): string
     {
-        return 'axiomasoft/corex-custom-fields';
+        return 'corex/custom-fields';
     }
 
     public function scan(ModuleRef $module, DataScope $scope, ?ReferenceCursor $after): ReferencePage

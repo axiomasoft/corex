@@ -31,11 +31,11 @@ it('discovers and compiles installed CoreX modules through the actual Packman co
     try {
         $discovered = resolve(ModuleDiscovery::class)->discover();
         $names = array_map(static fn ($manifest): string => $manifest->composerName, $discovered);
-        expect($names)->toContain('axiomasoft/corex-tasks', 'flex/crm');
+        expect($names)->toContain('corex/tasks', 'flex/crm');
         expect(Artisan::call('modules:compile'))->toBe(0, Artisan::output());
         $this->app->forgetInstance(ModuleRegistry::class);
         $registry = resolve(ModuleRegistry::class);
-        expect($registry->get('axiomasoft/corex-tasks')->composerName)->toBe('axiomasoft/corex-tasks')
+        expect($registry->get('corex/tasks')->composerName)->toBe('corex/tasks')
             ->and(array_map(static fn ($entity): string => $entity->handle, $registry->compiled()->entities))
             ->toContain('tsk.task', 'crm.company');
     } finally {

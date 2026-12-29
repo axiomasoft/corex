@@ -14,7 +14,7 @@ function schemaGateProbe(
     string $scope = 'tenant',
     string $catalogue = 'sys_gate_probe',
     array $allowlist = [],
-    string $package = 'axiomasoft/corex',
+    string $package = 'corex/core',
     string $name = 'tenant',
     string $path = 'packages/core/database/migrations/tenant',
     string $sequence = '01',
@@ -74,15 +74,15 @@ it('requires exactly the adopted version for a schema set identity and path', fu
         ->and($run($version - 1))->toBe($versionHit)
         ->and($run($version + 1))->toBe($versionHit);
 })->with([
-    'Core tenant' => ['axiomasoft/corex', 'tenant', 'tenant', 'packages/core/database/migrations/tenant', '01', 3],
-    'ImportExport tenant' => ['axiomasoft/corex-import-export', 'tenant', 'tenant', 'packages/import-export/database/migrations/tenant', '13', 3],
-    'Media tenant' => ['axiomasoft/corex-media', 'tenant', 'tenant', 'packages/media/database/migrations/tenant', '10', 3],
-    'Operations tenant' => ['axiomasoft/corex-operations', 'tenant', 'tenant', 'packages/operations/database/migrations/tenant', '05', 3],
-    'Operations budget' => ['axiomasoft/corex-operations', 'budget', 'dedicated', 'packages/operations/database/migrations/budget', '05', 2],
-    'Access tenant' => ['axiomasoft/corex-access', 'tenant', 'tenant', 'packages/access/database/migrations/tenant', '03', 2],
+    'Core tenant' => ['corex/core', 'tenant', 'tenant', 'packages/core/database/migrations/tenant', '01', 3],
+    'ImportExport tenant' => ['corex/import-export', 'tenant', 'tenant', 'packages/import-export/database/migrations/tenant', '13', 3],
+    'Media tenant' => ['corex/media', 'tenant', 'tenant', 'packages/media/database/migrations/tenant', '10', 3],
+    'Operations tenant' => ['corex/operations', 'tenant', 'tenant', 'packages/operations/database/migrations/tenant', '05', 3],
+    'Operations budget' => ['corex/operations', 'budget', 'dedicated', 'packages/operations/database/migrations/budget', '05', 2],
+    'Access tenant' => ['corex/access', 'tenant', 'tenant', 'packages/access/database/migrations/tenant', '03', 2],
     'FlexCRM tenant' => ['flex/crm', 'tenant', 'tenant', 'products/flex-crm/database/migrations/tenant', '50', 1],
-    'different ID at the Core tenant path' => ['axiomasoft/corex', 'other', 'tenant', 'packages/core/database/migrations/tenant', '01', 2],
-    'Core tenant ID at a different path' => ['axiomasoft/corex', 'tenant', 'tenant', 'packages/core/database/migrations/other', '01', 2],
+    'different ID at the Core tenant path' => ['corex/core', 'other', 'tenant', 'packages/core/database/migrations/tenant', '01', 2],
+    'Core tenant ID at a different path' => ['corex/core', 'tenant', 'tenant', 'packages/core/database/migrations/other', '01', 2],
 ]);
 
 it('enforces purity enum and ownership even for malformed filenames', function (string $code): void {

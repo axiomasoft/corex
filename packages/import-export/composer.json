@@ -1,13 +1,13 @@
 {
-    "name": "axiomasoft/corex-import-export",
+    "name": "corex/import-export",
     "description": "Bounded CSV/NDJSON import and export of application records for CoreX.",
     "type": "library",
     "license": "MIT",
     "require": {
-        "php": "^8.4",
-        "axiomasoft/corex": "^2.0@dev",
-        "axiomasoft/packman": "^0.1",
-        "axiomasoft/packman-schema": "^0.1",
+        "php": ">=8.5 <8.7",
+        "corex/core": "^2.0",
+        "packman/core": "^0.1",
+        "packman/schema": "^0.1",
         "illuminate/database": "^13.0",
         "illuminate/support": "^13.0",
         "psr/clock": "^1.0"
@@ -56,7 +56,7 @@
             "url": "../core",
             "options": {
                 "versions": {
-                    "axiomasoft/corex": "2.0.x-dev"
+                    "corex/core": "2.0.x-dev"
                 },
                 "reference": "config"
             }

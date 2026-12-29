@@ -20,7 +20,7 @@ use Illuminate\Support\Str;
  * Controllable double for CurrentActor's consumption of the contract
  * — not the real DatabaseImpersonationService (PG/session-bound,
  * corex/tenancy-only, exercised by packages/tenancy/tests/Feature/
- * ImpersonationTest.php instead). This file tests axiomasoft/corex's own branch
+ * ImpersonationTest.php instead). This file tests corex/core's own branch
  * logic in isolation, same spirit as AuditLogTest.php's inline fakes.
  */
 final readonly class FakeImpersonationService implements ImpersonationService
@@ -99,7 +99,7 @@ it('sys_audit_log_actor_ck accepts support in the baseline', function (): void {
     DB::connection('pgsql')->statement('CREATE SCHEMA public');
     DB::purge('pgsql');
 
-    test()->migrateSchemaSets(['axiomasoft/corex:tenant', 'axiomasoft/packman-modules:tenant'], 'pgsql');
+    test()->migrateSchemaSets(['corex/core:tenant', 'packman/modules:tenant'], 'pgsql');
 
     // Outside impersonation — regression (ц): the original vocabulary still writes.
     DB::connection('pgsql')->table('sys_audit_log')->insert([
@@ -138,7 +138,7 @@ it('mod_lifecycle_log_actor_ck accepts support under impersonation', function ()
     DB::connection('pgsql')->statement('CREATE SCHEMA public');
     DB::purge('pgsql');
 
-    test()->migrateSchemaSets(['axiomasoft/corex:tenant', 'axiomasoft/packman-modules:tenant'], 'pgsql');
+    test()->migrateSchemaSets(['corex/core:tenant', 'packman/modules:tenant'], 'pgsql');
 
     // Outside impersonation — regression (ц): the original vocabulary still writes.
     DB::connection('pgsql')->table('mod_lifecycle_log')->insert([

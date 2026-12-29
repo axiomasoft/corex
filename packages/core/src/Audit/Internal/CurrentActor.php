@@ -18,7 +18,7 @@ use Stringable;
  * (context: ip/user_agent/request_id/module). Real agent/api_key actor
  * wiring lands with entity-scoped auth. Under an active impersonation
  * the actor is `support`/staff — resolved from the
- * `ImpersonationService` CONTRACT via the container, never a `axiomasoft/corex-tenancy`
+ * `ImpersonationService` CONTRACT via the container, never a `corex/tenancy`
  * import. This keeps the kernel independent of the cloud package.
  *
  * @internal

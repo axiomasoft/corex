@@ -199,7 +199,7 @@ final class TaskCompletionCaptureTest extends TestCase
 
     protected function defineDatabaseMigrationsAfterDatabaseRefreshed(): void
     {
-        $this->migrateSchemaSets(['axiomasoft/corex-tasks:tenant', 'axiomasoft/corex-workflow:tenant'], DB::getDefaultConnection());
+        $this->migrateSchemaSets(['corex/tasks:tenant', 'corex/workflow:tenant'], DB::getDefaultConnection());
     }
 
     #[Override]
@@ -900,7 +900,7 @@ final class TaskCompletionCaptureTest extends TestCase
                 static fn (ScopePrincipal $actor, DataScope $actual, ModuleRef $target): bool => $actor->kind === 'user' && $actor->id === $scope->principalId
                     && get_object_vars($actual) === get_object_vars($scope) && $target->package === TasksModule::NAME);
         }
-        $this->migrateSchemaSets(['axiomasoft/packman-modules:tenant'], DB::getDefaultConnection());
+        $this->migrateSchemaSets(['packman/modules:tenant'], DB::getDefaultConnection());
     }
 
     private function assertActivationDenied(ModuleLifecycle $lifecycle, string $message): void

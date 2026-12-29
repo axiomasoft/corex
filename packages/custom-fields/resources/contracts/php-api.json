@@ -1,6 +1,6 @@
 {
     "schema": "php-api/1",
-    "package": "axiomasoft/corex-custom-fields",
+    "package": "corex/custom-fields",
     "symbols": {
         "CoreX\\CustomFields\\CustomFieldsServiceProvider": {
             "kind": "class",

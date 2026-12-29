@@ -51,7 +51,7 @@ final readonly class ConversionCoordinator
 
         return $this->connection->transaction(function () use ($fileId, $profile, $digest): MediaConversionRef {
             $scope = $this->operations->currentConversionScope();
-            $this->operations->enlist(...ReferenceWrites::targets(scope: $scope, producer: 'axiomasoft/corex-media', kind: 'conversion-profile', witness: ['profile' => $profile->key, 'digest' => $digest]));
+            $this->operations->enlist(...ReferenceWrites::targets(scope: $scope, producer: 'corex/media', kind: 'conversion-profile', witness: ['profile' => $profile->key, 'digest' => $digest]));
             $identity = $this->operations->conversionIdentity($scope);
             $file = $this->connection->table('med_files')->where('id', $fileId)->where($identity)->lockForUpdate()->first();
 

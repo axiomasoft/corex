@@ -32,7 +32,7 @@ beforeEach(function (): void {
     config(['database.default' => 'pgsql']);
     DB::statement('DROP SCHEMA IF EXISTS public CASCADE');
     DB::statement('CREATE SCHEMA public');
-    $this->migrateSchemaSets(['axiomasoft/packman-panels:tenant'], 'pgsql');
+    $this->migrateSchemaSets(['packman/panels:tenant'], 'pgsql');
 });
 
 it('creates the saved-view scope lock before the composite view foreign key', function (): void {
@@ -65,7 +65,7 @@ it('saves a field search view for the verified service through its native system
     $this->app->instance(ViewAccessPolicy::class, $policy);
 
     $db = DB::connection();
-    $fieldOwner = new ModuleRef('axiomasoft/corex-custom-fields');
+    $fieldOwner = new ModuleRef('corex/custom-fields');
     $inventory = Mockery::mock(SavedViewInventory::class);
     $inventory->shouldReceive('connection')->twice()->withArgs(fn ($current): bool => $current == $scope)->andReturn($db);
     $inventory->shouldReceive('targets')->twice()->withArgs(fn ($current, $context, $operation, $id, $value): bool => $current == $scope

@@ -52,7 +52,7 @@ final class IdempotencyStoreTest extends TestCase
         $this->connection = DB::connection('sqlite');
         Schema::connection('sqlite')->dropIfExists('sys_api_idempotency');
 
-        $this->migrateSchemaSets(['axiomasoft/corex-operations:tenant'], 'sqlite');
+        $this->migrateSchemaSets(['corex/operations:tenant'], 'sqlite');
         Schema::connection('sqlite')->create('idempotency_effects', static function (Blueprint $table): void {
             $table->string('value')->primary();
         });
@@ -242,13 +242,13 @@ final class IdempotencyStoreTest extends TestCase
         Schema::connection('sqlite')->create('idempotency_sentinel', static function (Blueprint $table): void {
             $table->id();
         });
-        $this->rollbackSchemaSet('axiomasoft/corex-operations:tenant', 'sqlite');
+        $this->rollbackSchemaSet('corex/operations:tenant', 'sqlite');
 
         self::assertFalse(Schema::connection('sqlite')->hasTable('sys_api_idempotency'));
         self::assertTrue(Schema::connection('sqlite')->hasTable('idempotency_sentinel'));
 
         Schema::connection('sqlite')->drop('idempotency_sentinel');
-        $this->migrateSchemaSets(['axiomasoft/corex-operations:tenant'], 'sqlite');
+        $this->migrateSchemaSets(['corex/operations:tenant'], 'sqlite');
     }
 
     public function test_provider_binds_store_and_registers_a_tenant_schema(): void
@@ -264,7 +264,7 @@ final class IdempotencyStoreTest extends TestCase
             'tenant' => ['connection' => 'sqlite', 'driver' => 'sqlite', 'database' => ':memory:'],
         ]);
         $sets = $this->app->make(SchemaSets::class);
-        self::assertSame(SchemaScope::Tenant, $sets->get('axiomasoft/corex-operations:tenant')->scope);
+        self::assertSame(SchemaScope::Tenant, $sets->get('corex/operations:tenant')->scope);
     }
 
     #[Group('pg')]
@@ -283,7 +283,7 @@ final class IdempotencyStoreTest extends TestCase
         $this->configurePostgres($database);
         Schema::connection('pgsql')->dropIfExists('sys_api_idempotency');
 
-        $this->migrateSchemaSets(['axiomasoft/corex-operations:tenant'], 'pgsql');
+        $this->migrateSchemaSets(['corex/operations:tenant'], 'pgsql');
 
         $children = [];
 

@@ -57,7 +57,7 @@ final class MaterializationSchedulingTest extends TestCase
     {
         parent::setUp();
         $this->artisan('migrate', ['--force' => true])->assertSuccessful();
-        $this->migrateSchemaSets(['axiomasoft/corex-tasks:tenant', 'axiomasoft/corex-recurring-tasks:tenant', 'axiomasoft/corex-scheduler:tenant']);
+        $this->migrateSchemaSets(['corex/tasks:tenant', 'corex/recurring-tasks:tenant', 'corex/scheduler:tenant']);
         resolve(ModuleRegistry::class)->shouldReceive('compiled')->andReturn(CompiledRegistry::empty());
     }
 

@@ -49,7 +49,7 @@ abstract class TestCase extends Orchestra
 
     protected function defineDatabaseMigrations(): void
     {
-        $this->migrateSchemaSets(['axiomasoft/corex-scheduler:tenant'], DB::getDefaultConnection());
+        $this->migrateSchemaSets(['corex/scheduler:tenant'], DB::getDefaultConnection());
         Schema::create('wakeup_effects', function (Blueprint $table): void {
             $table->string('request_key')->primary();
         });

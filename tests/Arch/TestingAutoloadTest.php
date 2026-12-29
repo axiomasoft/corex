@@ -44,7 +44,7 @@ test('cross-package test imports are checked only in owned test roots', function
     $root = sys_get_temp_dir().'/corex-testing-ownership-'.bin2hex(random_bytes(8));
     $files = new Filesystem;
     $owned = 'packages/media/tests/Feature/Leak.php';
-    $installed = 'packages/media/vendor/axiomasoft/corex/tests/Feature/Valid.php';
+    $installed = 'packages/media/vendor/corex/core/tests/Feature/Valid.php';
 
     try {
         foreach ([$owned, $installed] as $path) {

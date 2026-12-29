@@ -40,7 +40,7 @@
     },
     {
       "id": "DOD-03",
-      "statement": "`axiomasoft/corex` is foundation-only, not a capability warehouse.",
+      "statement": "`corex/core` is foundation-only, not a capability warehouse.",
       "owner": [
         "kernel architecture"
       ],

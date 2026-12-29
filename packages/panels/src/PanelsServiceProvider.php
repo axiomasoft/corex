@@ -35,14 +35,15 @@ final class PanelsServiceProvider extends ServiceProvider
             if (! $this->app->isShared($binding) || ! $this->app->resolved($binding)) {
                 $this->extendedFactories[$binding] = true;
             }
-            $this->app->beforeResolving($this->prepareRepository(...));
+            $this->app->beforeResolving(function (string $binding, array $_, Application $app): void {
+                $this->prepareRepository($binding, $app);
+            });
         }
 
         $this->app->extend(SavedViewRepository::class, $this->decorate(...));
     }
 
-    /** @param array<array-key,mixed> $parameters */
-    private function prepareRepository(string $binding, array $parameters, Application $app): void
+    private function prepareRepository(string $binding, Application $app): void
     {
         if ($this->attaching || $binding !== $app->getAlias(SavedViewRepository::class)) {
             return;

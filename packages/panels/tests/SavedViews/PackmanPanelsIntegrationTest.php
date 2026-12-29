@@ -62,14 +62,14 @@ it('refuses to project a non-user principal as a user', function (PrincipalType 
 })->with([PrincipalType::Agent, PrincipalType::ApiKey]);
 
 it('registers one upstream schema owner and preserves default-deny access', function (): void {
-    $this->migrateSchemaSets(['axiomasoft/packman-panels:tenant']);
+    $this->migrateSchemaSets(['packman/panels:tenant']);
     $sets = resolve(SchemaSets::class)->all();
     $owners = array_values(array_map(static fn ($set): string => $set->package, array_filter(
         $sets,
         static fn ($set): bool => str_contains($set->package, 'panels'),
     )));
 
-    expect($owners)->toBe(['axiomasoft/packman-panels'])
+    expect($owners)->toBe(['packman/panels'])
         ->and(resolve(PanelCatalogue::class))->toBeInstanceOf(PanelCatalogue::class);
 
     expect(fn () => resolve(SavedViewRepository::class)->viewsFor(
@@ -79,7 +79,7 @@ it('registers one upstream schema owner and preserves default-deny access', func
 });
 
 it('saves and compiles through the upstream public repository under the host policy', function (): void {
-    $this->migrateSchemaSets(['axiomasoft/packman-panels:tenant']);
+    $this->migrateSchemaSets(['packman/panels:tenant']);
     app()->instance(ViewSchemaProvider::class, new class implements ViewSchemaProvider
     {
         public function schema(ViewContext $context, string $entityHandle): ViewSchema
@@ -104,7 +104,7 @@ it('saves and compiles through the upstream public repository under the host pol
     $inventory->shouldReceive('connection')->once()->withArgs(fn ($current): bool => $current == $scope)->andReturn(DB::connection());
     // This fixture declares exactly one private note schema on the upstream repository.
     $inventory->shouldReceive('targets')->once()->withArgs(fn ($current, $actor, $operation, $id, $input): bool => $current == $scope && $actor === $context && $operation === 'save' && $id === null && $input->scope->entityHandle === 'sample.note',
-    )->andReturn([new ModuleRef('axiomasoft/packman-panels')]);
+    )->andReturn([new ModuleRef('packman/panels')]);
     $this->app->instance(SavedViewInventory::class, $inventory);
     $repository = resolve(SavedViewRepository::class);
     $view = $repository->save($context, new SaveViewInput(

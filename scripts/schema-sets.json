@@ -1,27 +1,27 @@
 {
     "packages": {
-        "axiomasoft/corex": "01",
-        "axiomasoft/corex-tenancy": "02",
-        "axiomasoft/corex-access": "03",
-        "axiomasoft/corex-operations": "05",
-        "axiomasoft/corex-webhooks": "06",
-        "axiomasoft/corex-panels": "07",
-        "axiomasoft/corex-custom-fields": "08",
-        "axiomasoft/corex-intl": "09",
-        "axiomasoft/corex-media": "10",
-        "axiomasoft/corex-notifications": "11",
-        "axiomasoft/corex-search": "12",
-        "axiomasoft/corex-import-export": "13",
-        "axiomasoft/corex-scheduler": "14",
-        "axiomasoft/corex-workflow": "15",
-        "axiomasoft/corex-tasks": "16",
-        "axiomasoft/corex-recurring-tasks": "17",
+        "corex/core": "01",
+        "corex/tenancy": "02",
+        "corex/access": "03",
+        "corex/operations": "05",
+        "corex/webhooks": "06",
+        "corex/panels": "07",
+        "corex/custom-fields": "08",
+        "corex/intl": "09",
+        "corex/media": "10",
+        "corex/notifications": "11",
+        "corex/search": "12",
+        "corex/import-export": "13",
+        "corex/scheduler": "14",
+        "corex/workflow": "15",
+        "corex/tasks": "16",
+        "corex/recurring-tasks": "17",
         "flex/crm": "50"
     },
     "sets": [
         {
-            "id": "axiomasoft/corex-access:tenant",
-            "package": "axiomasoft/corex-access",
+            "id": "corex/access:tenant",
+            "package": "corex/access",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/access/database/migrations/tenant",
@@ -35,8 +35,8 @@
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-access:tenant-cloud",
-            "package": "axiomasoft/corex-access",
+            "id": "corex/access:tenant-cloud",
+            "package": "corex/access",
             "name": "tenant-cloud",
             "scope": "tenant",
             "path": "packages/access/database/migrations/tenant-cloud",
@@ -46,17 +46,17 @@
             ],
             "lifecycle": "platform",
             "requires": [
-                "axiomasoft/corex-tenancy"
+                "corex/tenancy"
             ],
             "prerequisiteSets": [
-                "axiomasoft/corex-access:tenant",
-                "axiomasoft/corex-tenancy:tenant"
+                "corex/access:tenant",
+                "corex/tenancy:tenant"
             ],
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-custom-fields:tenant",
-            "package": "axiomasoft/corex-custom-fields",
+            "id": "corex/custom-fields:tenant",
+            "package": "corex/custom-fields",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/custom-fields/database/migrations/tenant",
@@ -70,8 +70,8 @@
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-import-export:tenant",
-            "package": "axiomasoft/corex-import-export",
+            "id": "corex/import-export:tenant",
+            "package": "corex/import-export",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/import-export/database/migrations/tenant",
@@ -86,8 +86,8 @@
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-intl:tenant",
-            "package": "axiomasoft/corex-intl",
+            "id": "corex/intl:tenant",
+            "package": "corex/intl",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/intl/database/migrations/tenant",
@@ -102,8 +102,8 @@
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-media:tenant",
-            "package": "axiomasoft/corex-media",
+            "id": "corex/media:tenant",
+            "package": "corex/media",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/media/database/migrations/tenant",
@@ -118,8 +118,8 @@
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-notifications:tenant",
-            "package": "axiomasoft/corex-notifications",
+            "id": "corex/notifications:tenant",
+            "package": "corex/notifications",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/notifications/database/migrations/tenant",
@@ -134,8 +134,8 @@
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-operations:budget",
-            "package": "axiomasoft/corex-operations",
+            "id": "corex/operations:budget",
+            "package": "corex/operations",
             "name": "budget",
             "scope": "dedicated",
             "path": "packages/operations/database/migrations/budget",
@@ -150,8 +150,8 @@
             "connection": "schema_budget"
         },
         {
-            "id": "axiomasoft/corex-operations:tenant",
-            "package": "axiomasoft/corex-operations",
+            "id": "corex/operations:tenant",
+            "package": "corex/operations",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/operations/database/migrations/tenant",
@@ -166,8 +166,8 @@
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-recurring-tasks:tenant",
-            "package": "axiomasoft/corex-recurring-tasks",
+            "id": "corex/recurring-tasks:tenant",
+            "package": "corex/recurring-tasks",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/recurring-tasks/database/migrations/tenant",
@@ -182,8 +182,8 @@
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-scheduler:tenant",
-            "package": "axiomasoft/corex-scheduler",
+            "id": "corex/scheduler:tenant",
+            "package": "corex/scheduler",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/scheduler/database/migrations/tenant",
@@ -198,8 +198,8 @@
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-search:tenant",
-            "package": "axiomasoft/corex-search",
+            "id": "corex/search:tenant",
+            "package": "corex/search",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/search/database/migrations/tenant",
@@ -214,8 +214,8 @@
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-tasks:tenant",
-            "package": "axiomasoft/corex-tasks",
+            "id": "corex/tasks:tenant",
+            "package": "corex/tasks",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/tasks/database/migrations/tenant",
@@ -230,8 +230,8 @@
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-tenancy:root",
-            "package": "axiomasoft/corex-tenancy",
+            "id": "corex/tenancy:root",
+            "package": "corex/tenancy",
             "name": "root",
             "scope": "central",
             "path": "packages/tenancy/database/migrations/root",
@@ -245,8 +245,8 @@
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-tenancy:tenant",
-            "package": "axiomasoft/corex-tenancy",
+            "id": "corex/tenancy:tenant",
+            "package": "corex/tenancy",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/tenancy/database/migrations/tenant",
@@ -257,13 +257,13 @@
             "lifecycle": "platform",
             "requires": [],
             "prerequisiteSets": [
-                "axiomasoft/corex:tenant"
+                "corex/core:tenant"
             ],
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-webhooks:tenant",
-            "package": "axiomasoft/corex-webhooks",
+            "id": "corex/webhooks:tenant",
+            "package": "corex/webhooks",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/webhooks/database/migrations/tenant",
@@ -278,8 +278,8 @@
             "connection": null
         },
         {
-            "id": "axiomasoft/corex-workflow:tenant",
-            "package": "axiomasoft/corex-workflow",
+            "id": "corex/workflow:tenant",
+            "package": "corex/workflow",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/workflow/database/migrations/tenant",
@@ -294,8 +294,8 @@
             "connection": null
         },
         {
-            "id": "axiomasoft/corex:tenant",
-            "package": "axiomasoft/corex",
+            "id": "corex/core:tenant",
+            "package": "corex/core",
             "name": "tenant",
             "scope": "tenant",
             "path": "packages/core/database/migrations/tenant",

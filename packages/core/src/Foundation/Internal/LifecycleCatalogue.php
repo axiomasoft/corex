@@ -36,9 +36,9 @@ final readonly class LifecycleCatalogue
      */
     public function expectedOwners(array $composition): array
     {
-        $owners = ['axiomasoft/corex'];
-        foreach (['access', 'tenancy', 'custom-fields', 'import-export', 'intl', 'media', 'notifications', 'operations', 'recurring-tasks', 'scheduler', 'search', 'tasks', 'webhooks', 'workflow'] as $suffix) {
-            $owner = 'axiomasoft/corex-'.$suffix;
+        $owners = ['corex/core'];
+        foreach (['access', 'chat', 'tenancy', 'custom-fields', 'import-export', 'intl', 'media', 'notifications', 'operations', 'recurring-tasks', 'scheduler', 'search', 'tasks', 'webhooks', 'workflow'] as $suffix) {
+            $owner = 'corex/'.$suffix;
 
             if (isset($composition[$owner])) {
                 $owners[] = $owner;
@@ -49,8 +49,8 @@ final readonly class LifecycleCatalogue
             $owners[] = 'flex/crm';
         }
 
-        if (isset($composition['axiomasoft/packman-panels'])) {
-            $owners[] = 'axiomasoft/packman-panels';
+        if (isset($composition['packman/panels'])) {
+            $owners[] = 'packman/panels';
         }
 
         return $owners;

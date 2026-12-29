@@ -20,11 +20,12 @@ use Tenant\Data\Context\IsolationIdentity;
 use Tenant\Data\Context\ProfileRef;
 use Tenant\Data\Verification\BindingExpectation;
 use Tenant\Data\Verification\VerifiedBinding;
+use Tenant\Enums\IsolationMode;
 
 it('resolves a missing worker account only through the central directory', function (): void {
     DB::statement('DROP SCHEMA IF EXISTS public CASCADE');
     DB::statement('CREATE SCHEMA public');
-    $this->migrateSchemaSets(['axiomasoft/corex-tenancy:root'], 'pgsql');
+    $this->migrateSchemaSets(['corex/tenancy:root'], 'pgsql');
     expect(fn () => resolve(WorkScopeDirectory::class)->account((string) Str::uuid()))->toThrow(ScopeContextMismatch::class)
         ->and(DB::getDefaultConnection())->toBe('pgsql');
 });
@@ -38,7 +39,7 @@ it('compares writer and replica markers to the active Tenant owner proof', funct
     $owner->shouldReceive('verify')->with($scope, $context)->twice()->andReturn($proof);
     $runtime = Mockery::mock(TenantRuntime::class);
     $runtime->shouldReceive('current')->andReturn(ContextState::active(new IsolationContext(
-        'tenant', new IsolationIdentity('cloud', 'a'), new ProfileRef('pg', 1), $expectation,
+        IsolationMode::Tenant, new IsolationIdentity('cloud', 'a'), new ProfileRef('pg', 1), $expectation,
     )));
     $marker = ['protocol' => 'tenant.binding/1', 'owner_id' => 'tenant-postgres', 'resource_ref' => 'resource:1',
         'incarnation' => 'physical:1', 'recovery_generation' => 'recovered:opaque'];

@@ -64,7 +64,7 @@ final class Installation
             foreach ($tables as $table) {
                 foreach (Scenario::connection($role)->table($table)->pluck('id') as $id) {
                     $control->table('scenario_seed_origins')->insert(['physical' => $role === 'control' ? 'central' : 'binding-'.$role,
-                        'owner_table' => $table, 'record' => $id, 'owner' => 'axiomasoft/corex-tenancy']);
+                        'owner_table' => $table, 'record' => $id, 'owner' => 'corex/tenancy']);
                 }
             }
         }
@@ -73,7 +73,7 @@ final class Installation
                 foreach (['enable', 'inspect', 'disable', 'detach', 'purge', 'repair'] as $ability) {
                     FixtureLifecycleOperators::grant($scope, Inventory::MODULE, $ability);
                 }
-                foreach ([Inventory::PROVIDER, 'axiomasoft/packman-panels'] as $provider) {
+                foreach ([Inventory::PROVIDER, 'packman/panels'] as $provider) {
                     FixtureLifecycleOperators::grant($scope, $provider, 'remove-provider', digest: Deployment::digests($provider)[1]);
                 }
                 foreach (['enable', 'inspect', 'disable'] as $action) {

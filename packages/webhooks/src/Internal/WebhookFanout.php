@@ -49,7 +49,7 @@ final readonly class WebhookFanout
         $scope = $message->scope;
         $this->connection->transaction(function () use ($message, $scope): void {
             $this->current->assert(scope: $scope, connection: $this->connection);
-            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'axiomasoft/corex-webhooks', kind: 'webhook-fanout', witness: ['contract' => $message->name, 'source' => $message->source]);
+            ReferenceWrites::enlist(connection: $this->connection, scope: $scope, producer: 'corex/webhooks', kind: 'webhook-fanout', witness: ['contract' => $message->name, 'source' => $message->source]);
 
             if (! $this->inbox->claim(connection: $this->connection, consumer: new ConsumerId(name: self::Consumer, version: 1), message: $message)) {
                 return;

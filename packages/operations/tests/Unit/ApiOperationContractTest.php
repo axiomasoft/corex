@@ -6,6 +6,7 @@ namespace CoreX\Operations\Tests\Unit;
 
 use CoreX\Operations\Definition\Contracts\OperationDefinitionValidator;
 use CoreX\Operations\Definition\Enums\OperationMode;
+use CoreX\Operations\Definition\Internal\CanonicalRegistryFingerprint;
 use CoreX\Operations\Definition\Laravel\OperationFactory;
 use CoreX\Operations\Idempotency\Enums\IdempotencyRequirement;
 use CoreX\Operations\Testing\StubOperationHandler;
@@ -139,14 +140,16 @@ it('projects the same contract hash when declaration order is reversed', functio
             ModuleManifest::make('example/notes')->title('Notes')->tablePrefix('nts')->extends($extenders),
         ], installedPackages: []);
 
+        $fingerprint = CanonicalRegistryFingerprint::of($compiled);
+
         return [
             OperationFactory::fromDeclaration(
                 collect($compiled->api)->first(fn (Api $api): bool => $api->operationId === 'notes.list'),
-                $compiled->fingerprint,
+                $fingerprint,
             ),
             OperationFactory::fromDeclaration(
                 collect($compiled->api)->first(fn (Api $api): bool => $api->operationId === 'notes.create'),
-                $compiled->fingerprint,
+                $fingerprint,
             ),
         ];
     };

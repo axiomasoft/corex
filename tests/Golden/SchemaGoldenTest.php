@@ -29,8 +29,8 @@ final class SchemaGoldenTest extends GoldenTestCase
 
         // Pending historical packages reference the core/tenancy baselines before their own squash.
         if ($scope === SchemaScope::Tenant) {
-            $migrator->migrateSets(['axiomasoft/corex:tenant'], $name);
-            $migrator->migrateSets(['axiomasoft/corex-tenancy:tenant'], $name);
+            $migrator->migrateSets(['corex/core:tenant'], $name);
+            $migrator->migrateSets(['corex/tenancy:tenant'], $name);
         }
         self::assertNotEmpty($migrator->migrate($scope, $override, includeModules: true));
         self::assertSame([], $migrator->migrate($scope, $override, includeModules: true));

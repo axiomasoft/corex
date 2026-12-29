@@ -9,7 +9,7 @@ use Packman\Attributes\SpiKind;
 
 /**
  * Handler of one API operation. Kernel-owned so product modules can ship
- * handlers without depending on axiomasoft/corex-operations, which dispatches them.
+ * handlers without depending on corex/operations, which dispatches them.
  */
 #[Spi(kind: SpiKind::Implement, since: '1.0')]
 interface OperationHandler

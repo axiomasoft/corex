@@ -80,12 +80,12 @@ final readonly class DatabaseSettingsRepository implements SettingsRepository
 
         $db = $this->db();
         $db->transaction(function () use ($db, $namespace, $key, $scopeType, $scopeId, $encoded, $value, $sensitive): void {
-            ReferenceWrites::enlist(connection: $db, scope: ReferenceWrites::current(), producer: 'axiomasoft/corex', kind: 'setting', witness: [
+            ReferenceWrites::enlist(connection: $db, scope: ReferenceWrites::current(), producer: 'corex/core', kind: 'setting', witness: [
                 'namespace' => $namespace, 'key' => $key, 'scope_type' => $scopeType->value, 'scope_id' => $scopeId, 'value' => $value,
             ]);
             $old = $this->find(namespace: $namespace, key: $key, scopeType: $scopeType, scopeId: $scopeId);
             $oldValue = $old instanceof Setting ? $this->decode($old) : null;
-            $changed = ! $old instanceof Setting || ($oldValue === null || JsonDocuments::decode($oldValue) !== JsonDocuments::decode($value));
+            $changed = ! $oldValue instanceof JsonDocument || JsonDocuments::decode($oldValue) !== JsonDocuments::decode($value);
 
             $stored = $sensitive ? json_encode($this->encrypter->encryptString($encoded), JSON_THROW_ON_ERROR) : $encoded;
 
@@ -118,7 +118,7 @@ final readonly class DatabaseSettingsRepository implements SettingsRepository
 
         $db = $this->db();
         $db->transaction(function () use ($db, $namespace, $key, $scopeType, $scopeId): void {
-            ReferenceWrites::enlist(connection: $db, scope: ReferenceWrites::current(), producer: 'axiomasoft/corex', kind: 'setting-delete',
+            ReferenceWrites::enlist(connection: $db, scope: ReferenceWrites::current(), producer: 'corex/core', kind: 'setting-delete',
                 witness: ['namespace' => $namespace, 'key' => $key, 'scope_type' => $scopeType->value, 'scope_id' => $scopeId]);
             Setting::on($this->connection)
                 ->where('namespace', $namespace)

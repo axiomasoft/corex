@@ -22,7 +22,7 @@ final readonly class CoreModuleReferences implements ModuleReferences
 
     public function owner(): string
     {
-        return 'axiomasoft/corex';
+        return 'corex/core';
     }
 
     public function scan(ModuleRef $module, DataScope $scope, ?ReferenceCursor $after): ReferencePage

@@ -55,10 +55,10 @@ use Symfony\Component\Process\Process;
 
 require getcwd().'/vendor/autoload.php';
 
-const TASKS = 'axiomasoft/corex-tasks';
-const WORKFLOW = 'axiomasoft/corex-workflow';
-const BRIDGE = 'axiomasoft/corex-tasks-workflow';
-const RECURRING = 'axiomasoft/corex-recurring-tasks';
+const TASKS = 'corex/tasks';
+const WORKFLOW = 'corex/workflow';
+const BRIDGE = 'corex/tasks-workflow';
+const RECURRING = 'corex/recurring-tasks';
 const PROJECT = 'a0000000-0000-7000-8000-000000000001';
 const IN_PROGRESS = 'a0000000-0000-7000-8000-000000000002';
 const DONE = 'a0000000-0000-7000-8000-000000000003';

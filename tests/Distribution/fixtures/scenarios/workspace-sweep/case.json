@@ -10,8 +10,8 @@
     "database_roles": ["control", "a"],
     "default_database": "a",
     "http": true,
-    "packages": ["axiomasoft/corex", "axiomasoft/corex-scheduler", "axiomasoft/corex-recurring-tasks"],
-    "forbid": [{"package": "axiomasoft/corex-tenancy", "name": "Tenancy"}]
+    "packages": ["corex/core", "corex/scheduler", "corex/recurring-tasks"],
+    "forbid": [{"package": "corex/tenancy", "name": "Tenancy"}]
   },
   "processes": {
     "producer": ["php", "{fixture}/probe.php", "produce"],

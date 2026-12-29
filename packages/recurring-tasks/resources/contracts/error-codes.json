@@ -1,9 +1,9 @@
 {
     "schema": "packman-error-codes/1",
-    "package": "axiomasoft/corex-recurring-tasks",
+    "package": "corex/recurring-tasks",
     "codes": [
         {
-            "package": "axiomasoft/corex-recurring-tasks",
+            "package": "corex/recurring-tasks",
             "enum": "CoreX\\RecurringTasks\\Errors\\Enums\\RecurringTasksErrorCode",
             "case": "MaterializationConflict",
             "code": "recurring-tasks.materialization_conflict",
@@ -14,7 +14,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-recurring-tasks",
+            "package": "corex/recurring-tasks",
             "enum": "CoreX\\RecurringTasks\\Errors\\Enums\\RecurringTasksErrorCode",
             "case": "StaleMaterialization",
             "code": "recurring-tasks.stale_materialization",
@@ -25,7 +25,7 @@
             "category": "conflict"
         },
         {
-            "package": "axiomasoft/corex-recurring-tasks",
+            "package": "corex/recurring-tasks",
             "enum": "CoreX\\RecurringTasks\\Errors\\Enums\\RecurringTasksErrorCode",
             "case": "UnsupportedMaterialization",
             "code": "recurring-tasks.unsupported_materialization",

@@ -148,7 +148,7 @@ beforeEach(function (): void {
     auditPg()->statement('CREATE SCHEMA public');
     DB::purge(AUDIT_TEST_CONNECTION);
 
-    $this->migrateSchemaSets(['axiomasoft/corex:tenant'], AUDIT_TEST_CONNECTION);
+    $this->migrateSchemaSets(['corex/core:tenant'], AUDIT_TEST_CONNECTION);
     DB::setDefaultConnection(AUDIT_TEST_CONNECTION);
     Schema::clearResolvedInstance('db.schema');
     $widgetsMigration = require dirname(__DIR__).'/database/migrations/2026_06_14_100000_create_widgets_table.php';

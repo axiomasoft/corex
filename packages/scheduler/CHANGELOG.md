@@ -8,7 +8,7 @@
 
 ## Unreleased — package boundaries
 
-- Breaking before release: Rename the package to `axiomasoft/corex-scheduler`, namespace to `CoreX\Scheduler`, provider to `SchedulerServiceProvider`, config to `corex-scheduler`, and sweep command to `corex:scheduler:sweep`. Kernel scheduling contracts keep their wakeup vocabulary for one-shot durable requests.
+- Breaking before release: Rename the package to `corex/scheduler`, namespace to `CoreX\Scheduler`, provider to `SchedulerServiceProvider`, config to `corex-scheduler`, and sweep command to `corex:scheduler:sweep`. Kernel scheduling contracts keep their wakeup vocabulary for one-shot durable requests.
 
 ## Unreleased — Packman runtime
 

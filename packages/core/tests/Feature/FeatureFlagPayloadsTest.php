@@ -64,7 +64,7 @@ it('accepts and round-trips scalar, null, and array JSON payloads through Databa
         $packmanBridge->define(new PackmanFeatureFlagDefinition(
             key: $packmanKey,
             default: true,
-            module: 'axiomasoft/corex',
+            module: 'corex/core',
             payload: PackmanJsonDocuments::capture($expected),
         ));
 

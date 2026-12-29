@@ -33,7 +33,7 @@ it('resolves explicit principals across two isolated account databases without a
             DB::setDefaultConnection($connection);
             expect(DB::connection()->getDatabaseName())->toBe($database);
 
-            foreach ([resolve(SchemaSets::class)->get('axiomasoft/corex:tenant')->path, resolve(SchemaSets::class)->get('axiomasoft/corex-tenancy:tenant')->path] as $path) {
+            foreach ([resolve(SchemaSets::class)->get('corex/core:tenant')->path, resolve(SchemaSets::class)->get('corex/tenancy:tenant')->path] as $path) {
                 $this->artisan('migrate', ['--database' => $connection, '--path' => realpath($path), '--realpath' => true, '--force' => true])->assertExitCode(0);
             }
 

@@ -29,7 +29,7 @@ use Tenant\Laravel\TenantServiceProvider;
  * root_* is PG-only DDL on the central connection — no sqlite
  * fallback, mirrors packages/access's self-contained testbench pattern (the
  * root monorepo tests/ suite does not run this package, exception
- * already established for axiomasoft/corex-access).
+ * already established for corex/access).
  */
 abstract class TestCase extends Orchestra
 {
@@ -174,8 +174,8 @@ abstract class TestCase extends Orchestra
         $app['config']->set('corex-tenancy.oidc.redirect_uri', 'https://app.example.test/auth/callback');
 
         // Stands in for the app-configured `auth.provider` a real consumer
-        // would wire to axiomasoft/corex-access's `corex-principal` driver —
-        // axiomasoft/corex-tenancy itself does not depend on axiomasoft/corex-access. The
+        // would wire to corex/access's `corex-principal` driver —
+        // corex/tenancy itself does not depend on corex/access. The
         // seam `OidcLoginController`/`LogoutController` resolve through via
         // `Auth::guard()->loginUsingId()`/`->id()` (parity, premortem C4).
         $app->singleton(StubIdentityProvider::class);
